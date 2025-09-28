@@ -1,0 +1,110 @@
+/* pages/Profile/Message/Message.wxss */
+
+.message-container {
+    height: 100vh;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* 标签页样式 */
+  .tab-container {
+    display: flex;
+    background-color: #fff;
+    padding: 0 32rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 32rpx 0;
+    font-size: 32rpx;
+    color: #666;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .tab-item.active {
+    color: #333;
+    font-weight: 600;
+  }
+  
+  .tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120rpx;
+    height: 6rpx;
+     background-color: #63cec2;
+    border-radius: 3rpx;
+  }
+  
+  /* 内容容器 */
+  .content-container {
+    flex: 1;
+    padding: 20rpx 32rpx;
+  }
+  
+  /* 空状态样式 */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+    padding-top: 40rpx;
+  }
+  
+  /* 插图容器 */
+  .empty-illustration {
+    margin-bottom: 60rpx;
+  }
+  
+  .empty-image {
+    width: 400rpx;
+    height: 300rpx;
+  }
+  
+  
+  /* 空状态文字 */
+  .empty-text {
+    font-size: 26rpx;
+    color: #999;
+    text-align: center;
+    margin-bottom: 60rpx;
+    line-height: 1.5;
+  }
+  
+  /* 邀请按钮 */
+  .invite-button {
+    background-color: #63cec2;
+    color: #ffffff;
+    font-size: 36rpx;
+    font-weight: 600;
+    padding: 24rpx 60rpx;
+    border-radius: 60rpx;
+    text-align: center;
+    /* box-shadow: 0 4rpx 12rpx rgba(255, 204, 0, 0.3); */
+    transition: all 0.3s ease;
+  }
+  
+  .invite-button:active {
+    transform: translateY(2rpx);
+    box-shadow: 0 2rpx 8rpx rgba(255, 204, 0, 0.3);
+  }
+  
+  /* 消息列表样式 */
+  .message-list {
+    padding: 20rpx 0;
+  }
+  
+  .message-item {
+    background-color: #fff;
+    margin-bottom: 20rpx;
+    padding: 32rpx;
+    border-radius: 16rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  }

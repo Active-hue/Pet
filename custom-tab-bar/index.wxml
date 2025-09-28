@@ -1,0 +1,44 @@
+<!--高级UI设计TabBar-->
+<cover-view class="modern-tab-bar" style="background-color: {{backgroundColor}}">
+  
+  <!-- Tab项目 -->
+  <cover-view wx:for="{{list}}" wx:key="index" 
+    class="modern-tab-item {{selected === index ? 'active' : ''}} {{item.isCenter ? 'center-item' : ''}} {{item.isCenter && exchangeClicked ? 'exchange-bounce' : ''}}" 
+    data-path="{{item.pagePath}}" 
+    data-index="{{index}}"
+    data-center="{{item.isCenter}}"
+    bindtap="switchTab">
+    
+    <!-- 中心圆形按钮 -->
+    <cover-view wx:if="{{item.isCenter}}" class="center-button">
+      <cover-view class="center-button-bg"></cover-view>
+      <cover-view class="center-icon">
+        <cover-view class="exchange-icon">
+          <cover-view class="exchange-line line1"></cover-view>
+          <cover-view class="exchange-line line2"></cover-view>
+        </cover-view>
+      </cover-view>
+    </cover-view>
+    
+    <!-- 普通图标 -->
+    <cover-view wx:else class="tab-icon-container">
+      <!-- 首页动画图标 -->
+      <cover-image wx:if="{{index === 0}}"
+        class="tab-bitmap home-animated {{selected === index ? 'home-active' : ''}}" 
+        src="{{selected === index ? item.selectedIconPath : item.iconPath}}"
+        data-index="{{index}}">
+      </cover-image>
+      <!-- 其他静态图标 -->
+      <cover-image wx:else
+        class="tab-bitmap" 
+        src="{{selected === index ? item.selectedIconPath : item.iconPath}}"
+        data-index="{{index}}">
+      </cover-image>
+      <!-- 图标光晕效果 -->
+      <cover-view wx:if="{{selected === index}}" class="icon-glow"></cover-view>
+    </cover-view>
+    
+    <!-- 文字标签 -->
+    <cover-view wx:if="{{!item.isCenter}}" class="tab-label" style="color: {{selected === index ? selectedColor : color}}">{{item.text}}</cover-view>
+  </cover-view>
+</cover-view>

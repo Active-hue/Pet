@@ -1,0 +1,465 @@
+/* pages/Profile/Setting/Setting.wxss */
+
+.setting-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  transition: background-color 0.3s ease;
+}
+
+/* 暗色模式 */
+.setting-container.dark-theme {
+  background-color: #1c1c1e;
+}
+
+/* 顶部用户信息区域 */
+.user-section {
+  background: linear-gradient(to bottom, #8df2e6, #f5f5f5);
+  padding: 60rpx 40rpx 40rpx;
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 30rpx;
+}
+
+.username {
+  display: block;
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.user-id {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 26rpx;
+}
+
+/* 已删除编辑图标样式 */
+
+/* 设置分组 */
+.setting-section {
+  background-color: #ffffff;
+  margin: 20rpx 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark-theme .setting-section {
+  background-color: #2c2c2e;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 30rpx 20rpx;
+  background-color: #fafbfc;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark-theme .section-title {
+  background-color: #38383a;
+  border-bottom-color: #48484a;
+}
+
+.title-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.title-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  transition: color 0.3s ease;
+}
+
+.dark-theme .title-text {
+  color: #ffffff;
+}
+
+/* 设置项 */
+.setting-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-item.arrow:active {
+  background-color: #f8f9fa;
+}
+
+.dark-theme .setting-item {
+  border-bottom-color: #48484a;
+}
+
+.dark-theme .setting-item.arrow:active {
+  background-color: #38383a;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-title {
+  display: block;
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  transition: color 0.3s ease;
+}
+
+.item-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.dark-theme .item-title {
+  color: #ffffff;
+}
+
+.dark-theme .item-desc {
+  color: #8e8e93;
+}
+
+/* 开关样式 */
+.setting-switch {
+  transform: scale(0.8);
+}
+
+/* 箭头图标 */
+.arrow-icon {
+  color: #cccccc;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+/* 退出登录按钮 */
+.logout-section {
+  padding: 60rpx 30rpx 40rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(255, 107, 107, 0.3);
+  transition: all 0.3s ease;
+}
+
+.logout-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(255, 107, 107, 0.4);
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  width: 600rpx;
+  max-height: 80vh;
+  box-shadow: 0 16rpx 40rpx rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease;
+  transition: background-color 0.3s ease;
+}
+
+.dark-theme .modal-content {
+  background-color: #2c2c2e;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  text-align: center;
+  padding: 40rpx 30rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.modal-message {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  text-align: center;
+  padding: 30rpx;
+  transition: color 0.3s ease;
+}
+
+.dark-theme .modal-title {
+  color: #ffffff;
+  border-bottom-color: #48484a;
+}
+
+.dark-theme .modal-message {
+  color: #8e8e93;
+}
+
+/* 语言列表 */
+.language-list {
+  max-height: 400rpx;
+  overflow-y: auto;
+}
+
+.language-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  transition: background-color 0.2s ease;
+}
+
+.language-item:last-child {
+  border-bottom: none;
+}
+
+.language-item:active {
+  background-color: #f8f9fa;
+}
+
+.language-item.selected {
+  background-color: #f0f8ff;
+}
+
+.language-label {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.check-icon {
+  color: #007aff;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 弹窗按钮 */
+.modal-actions {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 88rpx;
+  background-color: transparent;
+  border: none;
+  font-size: 28rpx;
+  font-weight: 500;
+  border-radius: 0;
+  transition: background-color 0.2s ease;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.cancel-btn {
+  color: #666666;
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.cancel-btn:active {
+  background-color: #f8f9fa;
+}
+
+.confirm-btn {
+  color: #007aff;
+  font-weight: 600;
+}
+
+.confirm-btn:active {
+  background-color: #f0f8ff;
+}
+
+.confirm-btn.logout {
+  color: #ff3b30;
+}
+
+.confirm-btn.logout:active {
+  background-color: #fff0f0;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .setting-container {
+    background-color: #1c1c1e;
+  }
+  
+  .setting-section {
+    background-color: #2c2c2e;
+  }
+  
+  .section-title {
+    background-color: #38383a;
+    border-bottom-color: #48484a;
+  }
+  
+  .title-text {
+    color: #ffffff;
+  }
+  
+  .setting-item {
+    border-bottom-color: #48484a;
+  }
+  
+  .setting-item.arrow:active {
+    background-color: #38383a;
+  }
+  
+  .item-title {
+    color: #ffffff;
+  }
+  
+  .item-desc {
+    color: #8e8e93;
+  }
+  
+  .modal-content {
+    background-color: #2c2c2e;
+  }
+  
+  .modal-title {
+    color: #ffffff;
+    border-bottom-color: #48484a;
+  }
+  
+  .modal-message {
+    color: #8e8e93;
+  }
+  
+  .language-item {
+    border-bottom-color: #48484a;
+  }
+  
+  .language-item:active {
+    background-color: #38383a;
+  }
+  
+  .language-item.selected {
+    background-color: #1c3a5e;
+  }
+  
+  .language-label {
+    color: #ffffff;
+  }
+  
+  .modal-actions {
+    border-top-color: #48484a;
+  }
+  
+  .cancel-btn {
+    color: #8e8e93;
+    border-right-color: #48484a;
+  }
+  
+  .cancel-btn:active {
+    background-color: #38383a;
+  }
+  
+  .confirm-btn:active {
+    background-color: #1c3a5e;
+  }
+  
+  .confirm-btn.logout:active {
+    background-color: #4a1a1a;
+  }
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 375px) {
+  .user-section {
+    padding: 50rpx 30rpx 30rpx;
+  }
+  
+  .avatar {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50rpx;
+  }
+  
+  .username {
+    font-size: 32rpx;
+  }
+  
+  .setting-section {
+    margin: 15rpx 20rpx;
+  }
+  
+  .setting-item {
+    padding: 25rpx 20rpx;
+  }
+  
+  .modal-content {
+    width: 540rpx;
+  }
+}

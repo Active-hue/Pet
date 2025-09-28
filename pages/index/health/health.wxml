@@ -1,0 +1,142 @@
+<!-- pages/index/health/health.wxml -->
+<view class="page">
+  <!-- 顶部背景图 -->
+  <image 
+    class="header-bg" 
+    src="https://i.mji.rip/2025/09/09/5693329317a4fa80c69ff78c2edabbe0.png" 
+    mode="aspectFill"
+  ></image>
+
+  <!-- 搜索栏外层容器 -->
+  <view class="search-outer-container">
+    <view class="search-inner-container">
+      <text class="search-icon iconfont icon-sousuo"></text>
+      <input 
+        type="text" 
+        placeholder="请输入关键字进行搜索" 
+        placeholderClass="search-placeholder"
+      />
+    </view>
+  </view>
+
+  <view class="container">
+    <!-- 快捷入口 -->
+    <view class="quick-entry">
+      <view class="entry-item" bindtap="consultDoctor">
+        <view class="entry-content pink">
+          <view class="entry-icon pink">
+            <text class="iconfont icon-maozhao"></text>
+          </view>
+          <view class="entry-text-group">
+            <text class="entry-text">向医师提问</text>
+            <text class="entry-subtitle">立即发布 ></text>
+          </view>
+        </view>
+      </view>
+      <view class="entry-item" bindtap="onlineConsult">
+        <view class="entry-content blue">
+          <view class="entry-icon blue">
+            <text class="iconfont icon-maozhao-copy"></text>
+          </view>
+          <view class="entry-text-group">
+            <text class="entry-text">向医师咨询</text>
+            <text class="entry-subtitle">马上咨询 ></text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 文章模块 -->
+    <view class="article-module">
+      <!-- 导航栏 -->
+      <view class="article-tabs">
+        <text 
+          wx:for="{{tabs}}" 
+          wx:key="*this" 
+          class="article-tab {{currentTab === item ? 'active' : ''}}"
+          data-tab="{{item}}"
+          bindtap="switchTab"
+        >
+          {{item}}
+        </text>
+        <text class="article-tab-more">∨</text>
+      </view>
+
+      <!-- 文章列表 -->
+      <view class="article-list">
+        <block wx:if="{{currentTab === '疾病百科'}}">
+          <view 
+            class="disease-item" 
+            wx:for="{{articles[currentTab]}}" 
+            wx:key="id" 
+            bindtap="viewArticleDetail"
+            data-id="{{item.id}}"
+          >
+            <view class="disease-content">
+              <text class="disease-title">{{item.title}}</text>
+              <text class="disease-description">{{item.description}}</text>
+              <view class="disease-tags">
+                <text wx:for="{{item.tags}}" wx:key="*this" class="disease-tag">{{item}}</text>
+              </view>
+              <view class="disease-info">
+                <text class="disease-date">发布于 {{item.date}}</text>
+                <view class="disease-views">
+                  <text class="iconfont icon-liulan"></text>
+                  <text>{{item.views}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+        <block wx:elif="{{currentTab === '宠物案例'}}">
+          <view 
+            class="case-item" 
+            wx:for="{{articles[currentTab]}}" 
+            wx:key="id" 
+            bindtap="viewArticleDetail"
+            data-id="{{item.id}}"
+          >
+            <view class="case-content">
+              <text class="case-title">{{item.title}}</text>
+              <view class="case-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+                <text wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" class="case-tag">{{tag}}</text>
+              </view>
+              <view class="case-medicine">
+                <text class="medicine-label">对应治疗时用的药：</text>
+                <text class="medicine-content">{{item.medicine}}</text>
+              </view>
+              <view class="case-info">
+                <text class="case-date">发布于 {{item.date}}</text>
+                <view class="case-views">
+                  <text class="iconfont icon-liulan"></text>
+                  <text>{{item.views}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view 
+            class="article-item" 
+            wx:for="{{articles[currentTab]}}" 
+            wx:key="id" 
+            bindtap="viewArticleDetail"
+            data-id="{{item.id}}"
+          >
+            <image class="article-image" src="{{item.image}}" mode="aspectCover"></image>
+            <view class="article-content">
+              <text class="article-title">{{item.title}}</text>
+              <view class="article-info">
+                <text class="article-date">{{item.date}} 发布</text>
+                <view class="article-views">
+                  <text class="iconfont icon-liulan"></text>
+                  <text>{{item.views}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

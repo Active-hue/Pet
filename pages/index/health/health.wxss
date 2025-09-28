@@ -1,0 +1,423 @@
+/* pages/index/health/health.wxss */
+.page {
+    position: relative;
+    min-height: 100vh;
+    background-color: #fff;
+  }
+  
+  /* 顶部背景图 */
+  .header-bg {
+    width: 100%;
+    height: 300rpx;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  
+  /* 搜索栏外层容器 */
+.search-outer-container {
+  position: absolute;
+  top: 260rpx;
+  left: 30rpx;
+  right: 30rpx;
+  z-index: 10;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: 15rpx 0;
+}
+
+.search-inner-container {
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+}
+
+.search-inner-container .search-icon {
+  color: #999;
+  font-size: 36rpx;
+  margin-right: 10rpx;
+}
+
+.search-inner-container input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.search-placeholder {
+  color: #999;
+}
+  
+  .container {
+    position: relative;
+    z-index: 5;
+    padding-top: 380rpx;  /* 增加顶部内边距，避免被搜索框遮挡 */
+  }
+
+  /* 快捷入口 */
+  .quick-entry {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 30rpx 20rpx;
+    gap: 30rpx;  /* 增加间距 */
+  }
+
+  .entry-item {
+    flex: 1;  /* 均匀分配空间 */
+  }
+
+  .entry-content {
+    display: flex;
+    align-items: center;
+    border-radius: 16rpx;
+    padding: 25rpx 20rpx;
+    background-color: #fff;
+    border: 1rpx solid #000;
+    /* width: 100%; */
+  }
+
+  .entry-icon {
+    width: 90rpx;
+    height: 90rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20rpx;
+    flex-shrink: 0;  /* 防止图标被压缩 */
+  }
+
+  .entry-icon.pink {
+    background-color: #FFE5E5;
+  }
+  
+  .entry-icon.blue {
+    background-color: #E5F0FF;
+  }
+  
+  .entry-icon.pink text {
+    color: #FF6B6B;
+  }
+  
+  .entry-icon.blue text {
+    color: #4A90E2;
+  }
+  
+  .entry-icon text {
+    font-size: 48rpx;
+  }
+  
+  .entry-text-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;  /* 处理溢出 */
+  }
+
+  .entry-text {
+    font-size: 32rpx;
+    margin-bottom: 6rpx;
+    color: #333;
+    line-height: 1.2;  /* 调整行高 */
+  }
+
+  .entry-subtitle {
+    font-size: 24rpx;
+    color: #666;
+    line-height: 1.2;  /* 调整行高 */
+  }
+  
+  /* 导航栏 */
+  .nav-tabs {
+    display: flex;
+    justify-content: space-around;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #f0f0f0;
+    position: relative;
+  }
+  
+  .nav-tab {
+    font-size: 28rpx;
+    color: #666;
+  }
+  
+  .nav-tab.active {
+    color: #4CD964;
+    font-weight: bold;
+  }
+  
+  .nav-tab-more {
+    position: absolute;
+    right: 30rpx;
+    color: #666;
+  }
+  
+  /* 文章模块 */
+.article-module {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin: 20rpx 30rpx;
+  border: 1rpx solid #000;
+  overflow: hidden; /* 重新隐藏溢出内容 */
+  width: calc(100% - 60rpx);
+}
+
+/* 导航栏 */
+.article-tabs {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+  background-color: #fff; /* 添加背景色 */
+}
+
+.article-tab {
+  font-size: 28rpx;
+  color: #666;
+  padding: 0 10rpx; /* 调整内边距 */
+  position: relative;
+}
+
+.article-tab.active {
+  /* color: #4CD964; */
+  font-weight: bold;
+}
+
+.article-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  background-color: #4ec6b8; /* 绿色下划线 */
+  border-radius: 3rpx;
+}
+
+/* 疾病百科列表样式 */
+.disease-item {
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background-color: #fff;
+}
+
+.disease-item:last-child {
+  border-bottom: none;
+}
+
+.disease-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.disease-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  line-height: 1.4;
+}
+
+.disease-description {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* 限制两行 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.disease-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 10rpx;
+}
+
+.disease-tag {
+  background-color: #E6F8F6; /* 浅绿色背景 */
+  color: #4ec6b8; /* 绿色文字 */
+  font-size: 24rpx;
+  padding: 5rpx 15rpx;
+  border-radius: 20rpx;
+  margin-right: 15rpx;
+  margin-bottom: 10rpx;
+}
+
+.disease-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.disease-date {
+  flex: 1;
+}
+
+.disease-views {
+  display: flex;
+  align-items: center;
+  color: #4ec6b8;
+}
+
+.disease-views .iconfont {
+  margin-right: 5rpx;
+  color: #4ec6b8; /* 绿色图标 */
+}
+
+/* 宠物健康等其他标签的文章列表样式 */
+.article-list {
+  background-color: #fff;
+}
+
+.article-item {
+  display: flex;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  align-items: center;
+}
+
+.article-item:last-child {
+  border-bottom: none;
+}
+
+.article-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.article-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120rpx;
+}
+
+.article-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 10rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.article-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: auto;
+}
+
+.article-date {
+  flex: 1;
+}
+
+.article-views {
+  display: flex;
+  align-items: center;
+  color: #4ec6b8;
+}
+
+.article-views .iconfont {
+  margin-right: 5rpx;
+  color: #4ec6b8;
+  font-size: 24rpx;
+}
+
+/* 宠物案例特殊样式 */
+.case-item {
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  background-color: #fff;
+}
+
+.case-item:last-child {
+  border-bottom: none;
+}
+
+.case-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+  line-height: 1.4;
+  color: #333;
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 15rpx;
+}
+
+.case-tag {
+  background-color: #E6F8F6;
+  color: #4ec6b8;
+  font-size: 24rpx;
+  padding: 5rpx 15rpx;
+  border-radius: 20rpx;
+  margin-right: 15rpx;
+  margin-bottom: 10rpx;
+}
+
+.case-medicine {
+  margin-bottom: 15rpx;
+  line-height: 1.5;
+}
+
+.medicine-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.medicine-content {
+  font-size: 28rpx;
+  color: #4ec6b8;
+  font-weight: 500;
+}
+
+.case-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.case-date {
+  flex: 1;
+}
+
+.case-views {
+  display: flex;
+  align-items: center;
+  color: #4ec6b8;
+}
+
+.case-views .iconfont {
+  margin-right: 5rpx;
+  color: #4ec6b8;
+  font-size: 24rpx;
+}

@@ -1,0 +1,383 @@
+/* pages/index/Encyclopedia/Encyclopedia.wxss */
+.encyclopedia-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #fff;
+  }
+  
+  .top-nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: white;
+    padding-bottom: 20rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #f0f0f0;
+    border-radius: 50rpx;
+    margin: 20rpx 30rpx 10rpx;
+    padding: 15rpx 30rpx;
+  }
+  
+  .search-input {
+    flex: 1;
+    font-size: 30rpx;
+    color: #333;
+    margin-left: 20rpx;
+  }
+  
+  .search-icon {
+    font-size: 36rpx;
+    color: #999;
+  }
+  
+  .tab-bar {
+    white-space: nowrap;
+    padding: 0 30rpx;
+    position: relative;
+    height: 80rpx;
+    display: flex;
+    align-items: center;
+  }
+  
+  .tab-item {
+    display: inline-block;
+    padding: 0 20rpx;
+    font-size: 30rpx;
+    color: #666;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    margin-right: 40rpx;
+    transition: color 0.3s ease;
+  }
+  
+  .tab-item.active {
+    color: #4ec6b8;
+    font-weight: bold;
+  }
+  
+  .tab-underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 6rpx;
+    background-color: #4ec6b8;
+    border-radius: 3rpx;
+    transition: left 0.3s ease, width 0.3s ease;
+  }
+  
+  .content-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20rpx 30rpx;
+  }
+  
+  .section-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30rpx;
+    margin-top: 40rpx;
+  }
+  
+  /* 基础信息 Tab */
+  .category-scroll-view {
+    white-space: nowrap;
+    margin-bottom: 40rpx;
+  }
+  
+  .category-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 160rpx;
+    height: 160rpx;
+    background-color: white;
+    border-radius: 20rpx;
+    margin-right: 20rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+    border: 2rpx solid #000;
+    margin-bottom: 10rpx;
+  }
+  
+  .category-card:active {
+    transform: translateY(2rpx);
+  }
+  
+  .category-image {
+    width: 90rpx;
+    height: 90rpx;
+    border-radius: 50%;
+    margin-bottom: 10rpx;
+  }
+  
+  .category-name {
+    font-size: 26rpx;
+    color: #333;
+  }
+  
+  .pet-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30rpx;
+    padding-bottom: 20rpx;
+  }
+  
+  .pet-card {
+    background-color: white;
+    border-radius: 20rpx;
+    overflow: hidden;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s ease;
+    box-sizing: border-box; /* 添加 box-sizing */
+    border: 2rpx solid #000;
+  }
+  
+  .pet-card:active {
+    transform: translateY(2rpx);
+  }
+  
+  .pet-image {
+    width: 100%;
+    height: 200rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+  }
+  
+  .pet-info {
+      
+    padding: 20rpx;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    /* align-items: flex-start; */ /* 移除，让 margin: auto 居中生效 */
+    box-sizing: border-box; /* 添加 box-sizing */
+  }
+  
+  .pet-name {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10rpx;
+  }
+  
+  .pet-description {
+    font-size: 26rpx;
+    color: #666;
+    margin-bottom: 20rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  /* 删除 .button-wrapper 和 .detail-button 的旧样式 */
+  
+  .detail-button-custom {
+    background-color: #4ec6b8;
+    color: white;
+    font-size: 26rpx;
+    border-radius: 40rpx;
+    width: 290rpx; /* 设置固定宽度 */
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    box-sizing: border-box;
+    margin: 20rpx auto 0 auto; /* 水平居中 */
+    display: block; /* 确保宽度和外边距生效 */
+  }
+  
+  .empty-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100rpx;
+  }
+  
+  .empty-list .iconfont {
+    font-size: 120rpx;
+    color: #ccc;
+    margin-bottom: 20rpx;
+  }
+  
+  .empty-text {
+    font-size: 32rpx;
+    color: #999;
+  }
+  
+  /* 养护指南、行为训练、急救手册通用样式 */
+  .care-section, .behavior-section, .first-aid-section {
+    background-color: white;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 40rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+    border: 2rpx solid #000;
+  }
+  
+  .care-item, .behavior-item, .first-aid-item {
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #eee;
+  }
+  
+  .care-item:last-child, .behavior-item:last-child, .first-aid-item:last-child {
+    border-bottom: none;
+  }
+  
+  .care-item-title, .behavior-item-title, .first-aid-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10rpx;
+  }
+  
+  .care-item-content, .behavior-item-content, .first-aid-content {
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.6;
+  }
+  
+  .care-item-image-text, .first-aid-item-image-text {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #eee;
+  }
+  
+  .care-image, .first-aid-image {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 10rpx;
+    margin-right: 20rpx;
+    flex-shrink: 0;
+  }
+  
+  .care-text, .first-aid-text {
+    flex: 1;
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.6;
+  }
+  
+  /* 行为训练 Tab */
+  .training-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .training-card {
+    background-color: white;
+    border-radius: 20rpx;
+    overflow: hidden;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20rpx;
+    border: 2rpx solid #000;
+  }
+  
+  .training-image {
+    width: 100%;
+    height: 200rpx;
+    margin-bottom: 15rpx;
+  }
+  
+  .training-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+  }
+  
+  /* 趣味知识 Tab */
+  .fun-fact-list, .ranking-list, .recommendation-list {
+    background-color: white;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 40rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+    border: 2rpx solid #000;
+  }
+  
+  .fun-fact-item, .ranking-item {
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #eee;
+  }
+  
+  .fun-fact-item:last-child, .ranking-item:last-child {
+    border-bottom: none;
+  }
+  
+  .fun-fact-text {
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.6;
+  }
+  
+  .ranking-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10rpx;
+  }
+  
+  .ranking-content {
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.6;
+  }
+  
+  .recommendation-item {
+    display: flex;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #eee;
+    align-items: center;
+  }
+  
+  .recommendation-item:last-child {
+    border-bottom: none;
+  }
+  
+  .recommendation-image {
+    width: 160rpx;
+    height: 120rpx;
+    border-radius: 10rpx;
+    margin-right: 20rpx;
+    flex-shrink: 0;
+  }
+  
+  .recommendation-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .recommendation-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .recommendation-source {
+    font-size: 26rpx;
+    color: #999;
+  }

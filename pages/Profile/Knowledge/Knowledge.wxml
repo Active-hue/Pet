@@ -1,0 +1,32 @@
+<!--pages/Profile/Knowledge/Knowledge.wxml-->
+<view class="knowledge-container">
+  
+  <!-- 知识列表 -->
+  <view class="knowledge-list">
+    <view 
+      wx:for="{{knowledgeList}}" 
+      wx:key="id" 
+      class="knowledge-item"
+      data-id="{{item.id}}"
+      bindtap="onKnowledgeItemTap"
+    >
+      <view class="knowledge-content">
+        <view class="knowledge-info">
+          <view class="knowledge-title">
+            <text class="pet-type-icon">{{item.petType}}</text>
+            <text class="title-text">{{item.title}}</text>
+          </view>
+          <view class="knowledge-description">{{item.description}}</view>
+        </view>
+        <view class="knowledge-image-container">
+          <image 
+            class="knowledge-image" 
+            src="{{item.image}}"
+            mode="aspectFill"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+  
+</view>

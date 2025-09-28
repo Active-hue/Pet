@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="profile-top-content">
+    <!-- 集成的导航栏图标 -->
+    <view class="integrated-navbar-icons">
+      <text class="iconfont icon-gengduo navbar-icon"></text>
+      <text class="iconfont icon-luyinzanting navbar-icon"></text>
+    </view>
+    <view class="header">
+      <view class="switch-account" bindtap="switchAccount">
+        <text class="iconfont icon-qiehuanzhanghao"></text>
+        <text class="switch-account-text">切换账号</text>
+      </view>
+      <view class="avatar-section">
+        <button class="avatar-container" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+          <image 
+            class="avatar" 
+            src="{{avatarUrl || '/images/default-user-avatar.png'}}" 
+            mode="aspectFill"
+          ></image>
+          <text wx:if="{{avatarUrl === '/images/default-user-avatar.png'}}" class="upload-text">点击上传头像</text>
+        </button>
+        <view class="user-info">
+          <input 
+            type="nickname" 
+            class="username-input" 
+            placeholder="请输入昵称" 
+            value="{{username}}" 
+            bindinput="onNicknameInput"
+          />
+          <view class="nursery-official-btn" bindtap="navigateToNurseryOfficial">
+            <text class="nursery-official-text">铲屎官主页</text>
+            <text class="nursery-official-arrow">></text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats-section">
+      <view class="stat-item" bindtap="navigateToPetPage">
+        <text class="stat-number">{{petCount}}</text>
+        <text class="stat-label">宠物</text>
+      </view>
+      <view class="stat-item" bindtap="navigateToRecord">
+        <text class="stat-number">{{recordCount}}</text>
+        <text class="stat-label">记录</text>
+      </view>
+      <view class="stat-item" bindtap="navigateToReminder">
+        <text class="stat-number">{{reminderCount}}</text>
+        <text class="stat-label">提醒</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常用功能模块 -->
+  <view class="functions-section">
+    <view class="functions-title">常用功能</view>
+    <view class="functions-grid">
+      <view class="function-item" bindtap="navigateToFamily">
+        <view class="iconfont icon-jiatingguanli"></view>
+        <text class="function-label">家庭</text>
+      </view>
+      <view class="function-item" bindtap="navigateToMessage">
+        <view class="iconfont icon-xiaoxi"></view>
+        <text class="function-label">消息</text>
+      </view>
+      <view class="function-item" bindtap="navigateToKnowledge">
+        <view class="iconfont icon-zhishiku12"></view>
+        <text class="function-label">养宠知识</text>
+      </view>
+      <view class="function-item" bindtap="navigateToSettings">
+        <view class="iconfont icon-shezhi"></view>
+        <text class="function-label">设置</text>
+      </view>
+    </view>
+  </view>
+</view>

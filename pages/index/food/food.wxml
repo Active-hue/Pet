@@ -1,0 +1,250 @@
+<!--pages/index/food/food.wxml-->
+<view class="container">
+  <!-- 顶部区域 -->
+  <view class="top-section">
+    <!-- 搜索框 -->
+    <view class="search-bar">
+      <text class="icon-sousuo search-icon"></text>
+      <input type="text" placeholder="输入食材 / 菜谱名称" bindinput="onSearchInput" />
+    </view>
+
+    <!-- 筛选 Tab -->
+    <view class="filter-tabs">
+      <scroll-view 
+        scroll-x 
+        class="tab-scroll-view" 
+        scroll-into-view="{{toView}}" 
+        scroll-with-animation="true"
+      >
+        <view 
+          wx:for="{{functionCategories}}" 
+          wx:key="index" 
+          id="tab-{{index}}" 
+          class="tab-item {{item === activeFunctionCategory ? 'active' : ''}}" 
+          data-category="{{item}}" 
+          data-index="{{index}}" 
+          bindtap="onFunctionCategoryChange"
+        >
+          {{item}}
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 推荐食谱区（轮播/横滑卡片） -->
+  <view class="recommended-recipes">
+    <!-- 日常餐推荐 -->
+    <block wx:if="{{activeFunctionCategory === '日常餐'}}">
+      <view class="section-title">今日推荐</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{todayRecommended}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="section-title">热门菜谱</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{hotRecipes}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </block>
+
+    <!-- 补钙餐推荐 -->
+    <block wx:if="{{activeFunctionCategory === '补钙餐'}}">
+      <view class="section-title">今日推荐</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{calciumRecommended}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="section-title">热门菜谱</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{calciumHotRecipes}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </block>
+
+    <!-- 增肥餐推荐 -->
+    <block wx:if="{{activeFunctionCategory === '增肥餐'}}">
+      <view class="section-title">今日推荐</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{weightGainRecommended}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="section-title">热门菜谱</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{weightGainHotRecipes}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </block>
+
+    <!-- 低脂餐推荐 -->
+    <block wx:if="{{activeFunctionCategory === '低脂餐'}}">
+      <view class="section-title">今日推荐</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{lowFatRecommended}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="section-title">热门菜谱</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{lowFatHotRecipes}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </block>
+
+    <!-- 特殊护理餐推荐 -->
+    <block wx:if="{{activeFunctionCategory === '特殊护理餐'}}">
+      <view class="section-title">今日推荐</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{specialCareRecommended}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="section-title">热门菜谱</view>
+      <scroll-view scroll-x class="recipe-carousel">
+        <view class="recipe-card" wx:for="{{specialCareHotRecipes}}" wx:key="id">
+          <image src="{{item.image}}" class="recipe-image"></image>
+          <view class="recipe-name">{{item.name}}</view>
+          <view class="pet-type">适合：{{item.petType}}</view>
+          <view class="recipe-tags">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </block>
+  </view>
+
+  <!-- 食谱列表（卡片式） -->
+  <view class="recipe-list">
+    <view class="section-title">综合食谱</view>
+    <!-- 日常餐综合食谱 -->
+    <block wx:if="{{activeFunctionCategory === '日常餐'}}">
+      <view class="recipe-item" wx:for="{{recipeList}}" wx:key="id">
+        <image src="{{item.cover}}" class="item-cover"></image>
+        <view class="item-info">
+          <view class="item-title">
+            <text class="name">{{item.name}}</text>
+            <text wx:for="{{item.functionTags}}" wx:key="*this" class="function-tag">{{item}}</text>
+          </view>
+          <view class="item-desc">{{item.description}}</view>
+          <button class="view-detail-btn">查看详情</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 补钙餐综合食谱 -->
+    <block wx:if="{{activeFunctionCategory === '补钙餐'}}">
+      <view class="recipe-item" wx:for="{{calciumRecipeList}}" wx:key="id">
+        <image src="{{item.cover}}" class="item-cover"></image>
+        <view class="item-info">
+          <view class="item-title">
+            <text class="name">{{item.name}}</text>
+            <text wx:for="{{item.functionTags}}" wx:key="*this" class="function-tag">{{item}}</text>
+          </view>
+          <view class="item-desc">{{item.description}}</view>
+          <button class="view-detail-btn">查看详情</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 增肥餐综合食谱 -->
+    <block wx:if="{{activeFunctionCategory === '增肥餐'}}">
+      <view class="recipe-item" wx:for="{{weightGainRecipeList}}" wx:key="id">
+        <image src="{{item.cover}}" class="item-cover"></image>
+        <view class="item-info">
+          <view class="item-title">
+            <text class="name">{{item.name}}</text>
+            <text wx:for="{{item.functionTags}}" wx:key="*this" class="function-tag">{{item}}</text>
+          </view>
+          <view class="item-desc">{{item.description}}</view>
+          <button class="view-detail-btn">查看详情</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 低脂餐综合食谱 -->
+    <block wx:if="{{activeFunctionCategory === '低脂餐'}}">
+      <view class="recipe-item" wx:for="{{lowFatRecipeList}}" wx:key="id">
+        <image src="{{item.cover}}" class="item-cover"></image>
+        <view class="item-info">
+          <view class="item-title">
+            <text class="name">{{item.name}}</text>
+            <text wx:for="{{item.functionTags}}" wx:key="*this" class="function-tag">{{item}}</text>
+          </view>
+          <view class="item-desc">{{item.description}}</view>
+          <button class="view-detail-btn">查看详情</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 特殊护理餐综合食谱 -->
+    <block wx:if="{{activeFunctionCategory === '特殊护理餐'}}">
+      <view class="recipe-item" wx:for="{{specialCareRecipeList}}" wx:key="id">
+        <image src="{{item.cover}}" class="item-cover"></image>
+        <view class="item-info">
+          <view class="item-title">
+            <text class="name">{{item.name}}</text>
+            <text wx:for="{{item.functionTags}}" wx:key="*this" class="function-tag">{{item}}</text>
+          </view>
+          <view class="item-desc">{{item.description}}</view>
+          <button class="view-detail-btn">查看详情</button>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

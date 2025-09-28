@@ -1,0 +1,170 @@
+<!--pages/Profile/person/edit/edit.wxml-->
+<view class="container">
+  <view class="main-content">
+    <!-- 头像编辑区域 -->
+    <view class="avatar-section">
+      <view class="avatar-container">
+        <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+          <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+          <!-- 编辑图标 -->
+          <view class="edit-icon">
+            <text>✏️</text>
+          </view>
+        </button>
+      </view>
+    </view>
+
+  <!-- 表单区域 --> 
+  <view class="form-section">
+    <!-- 宠物昵称 -->
+    <view class="form-item" bindtap="onEditNickname">
+      <view class="form-label">宠物昵称</view>
+      <view class="form-content">
+        <text class="form-value">{{userInfo.nickname}}</text>
+        <text class="arrow-right">></text>
+      </view>
+    </view>
+
+    <!-- 生日 -->
+    <view class="form-item" bindtap="onEditBirthday">
+      <view class="form-label">生日</view>
+      <view class="form-content">
+        <text class="form-value">{{userInfo.birthday || '请选择生日'}}</text>
+        <text class="arrow-right">></text>
+      </view>
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-item" bindtap="onEditGender">
+      <view class="form-label">性别</view>
+      <view class="form-content">
+        <text class="form-value">{{userInfo.gender || '未知'}}</text>
+        <text class="arrow-right">></text>
+      </view>
+    </view>
+
+    <!-- 地区 -->
+    <view class="form-item" bindtap="onEditLocation">
+      <view class="form-label">地区</view>
+      <view class="form-content">
+        <text class="form-value {{!userInfo.location ? 'placeholder' : ''}}">{{userInfo.location || '请选择地区'}}</text>
+        <text class="arrow-right">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ID和手机号区域 -->
+  <view class="info-section">
+    <!-- ID -->
+    <view class="info-item">
+      <view class="info-label">ID</view>
+      <view class="info-value">{{userInfo.id || '11118976'}}</view>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="info-item" bindtap="onEditPhone">
+      <view class="info-label">手机号</view>
+      <view class="info-value">{{userInfo.phone || '15267648941'}}</view>
+    </view>
+  </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-section">
+      <button class="save-btn" bindtap="onSave">保存编辑</button>
+    </view>
+  </view>
+
+  <!-- 性别选择弹窗 -->
+  <view class="gender-modal {{showGenderModal ? 'show' : ''}}" bindtap="hideGenderModal">
+    <view class="gender-modal-content" catchtap="stopPropagation">
+      <view class="gender-modal-header">
+        <text class="gender-modal-cancel" bindtap="hideGenderModal">取消</text>
+      </view>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="picker-container">
+        <picker-view class="picker-view" value="{{pickerValue}}" bindchange="onPickerChange">
+          <picker-view-column>
+            <view wx:for="{{genderOptions}}" wx:key="index" class="picker-item">
+              {{item}}
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="gender-modal-footer">
+        <button class="gender-confirm-btn" bindtap="confirmGender">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生日选择弹窗 -->
+  <view class="birthday-modal {{showBirthdayModal ? 'show' : ''}}" bindtap="hideBirthdayModal">
+    <view class="birthday-modal-content" catchtap="stopPropagation">
+      <view class="birthday-modal-header">
+        <text class="birthday-modal-cancel" bindtap="hideBirthdayModal">取消</text>
+        <text class="birthday-modal-title">选择生日</text>
+      </view>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="birthday-picker-container">
+        <picker-view class="birthday-picker-view" value="{{birthdayPickerValue}}" bindchange="onBirthdayPickerChange">
+          <picker-view-column>
+            <view wx:for="{{yearOptions}}" wx:key="index" class="birthday-picker-item">
+              {{item}}年
+            </view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{monthOptions}}" wx:key="index" class="birthday-picker-item">
+              {{item}}月
+            </view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{dayOptions}}" wx:key="index" class="birthday-picker-item">
+              {{item}}日
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="birthday-modal-footer">
+        <button class="birthday-confirm-btn" bindtap="confirmBirthday">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 地区选择弹窗 -->
+  <view class="location-modal {{showLocationModal ? 'show' : ''}}" bindtap="hideLocationModal">
+    <view class="location-modal-content" catchtap="stopPropagation">
+      <view class="location-modal-header">
+        <text class="location-modal-cancel" bindtap="hideLocationModal">取消</text>
+        <text class="location-modal-title">选择城市</text>
+      </view>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="location-picker-container">
+        <picker-view class="location-picker-view" value="{{locationPickerValue}}" bindchange="onLocationPickerChange">
+          <picker-view-column>
+            <view wx:for="{{provinceOptions}}" wx:key="index" class="location-picker-item">
+              {{item.name}}
+            </view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{cityOptions}}" wx:key="index" class="location-picker-item">
+              {{item.name}}
+            </view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{districtOptions}}" wx:key="index" class="location-picker-item">
+              {{item.name}}
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="location-modal-footer">
+        <button class="location-confirm-btn" bindtap="confirmLocation">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

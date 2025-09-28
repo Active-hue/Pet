@@ -1,0 +1,194 @@
+<view class="container">
+    <view class="avatar-section">
+      <view class="avatar-container" bindtap="chooseAvatar">
+        <image 
+          class="avatar" 
+          src="{{avatarUrl}}" 
+          mode="aspectFill"
+        ></image>
+        <view class="avatar-overlay">
+          <text class="upload-text">点击上传头像</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="pet-name-container">
+      <text class="label">宠物名称</text>
+      <input class="input" placeholder="填写宠物名字" bindinput="inputPetName" value="{{petName}}"></input>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item">
+        <text class="label">宠物品种</text>
+        <text class="right-text" bindtap="showPetBreedPicker">
+          {{selectedBreed && selectedBreed.name ? selectedBreed.name : '请选择 >'}}
+        </text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">宠物性别</text>
+        <view class="radio-group">
+          <text class="radio-btn {{gender === 'male' ? 'active' : ''}}" data-gender="male" bindtap="selectGender">男生</text>
+          <text class="radio-btn {{gender === 'female' ? 'active' : ''}}" data-gender="female" bindtap="selectGender">女生</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">绝育状态</text>
+        <view class="radio-group">
+          <text class="radio-btn {{sterilization === 'unsterilized' ? 'active' : ''}}" data-sterilization="unsterilized" bindtap="selectSterilization">未绝育</text>
+          <text class="radio-btn {{sterilization === 'sterilized' ? 'active' : ''}}" data-sterilization="sterilized" bindtap="selectSterilization">已绝育</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">宠物体重</text>
+        <view class="weight-display" bindtap="showWeightPicker">
+          <text class="weight-value">{{petWeight}}</text>
+          <text class="weight-unit">kg</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">目标体重</text>
+        <view class="weight-display" bindtap="showTargetWeightPicker">
+          <text class="weight-value">{{targetWeight}}</text>
+          <text class="weight-unit">kg</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">到家日期</text>
+        <text class="right-text" bindtap="showDatePicker">{{selectedDate}} ></text>
+      </view>
+
+      <!-- 日期选择弹窗 -->
+      <view class="date-picker-mask" wx:if="{{showDatePicker}}" bindtap="hideDatePicker"></view>
+      <view class="date-picker-panel" wx:if="{{showDatePicker}}">
+        <view class="date-picker-header">
+          <text class="date-picker-cancel" bindtap="hideDatePicker">取消</text>
+          <text class="date-picker-confirm" bindtap="confirmDate">确定</text>
+        </view>
+        <view class="date-picker-content">
+          <picker-view indicator-style="height: 50px;" style="width: 100%; height: 300px;" value="{{datePickerValue}}" bindchange="onDateChange">
+            <picker-view-column>
+              <view wx:for="{{years}}" wx:key="item" style="line-height: 50px; text-align: center;">{{item}}年</view>
+            </picker-view-column>
+            <picker-view-column>
+              <view wx:for="{{months}}" wx:key="item" style="line-height: 50px; text-align: center;">{{item}}月</view>
+            </picker-view-column>
+            <picker-view-column>
+              <view wx:for="{{days}}" wx:key="item" style="line-height: 50px; text-align: center;">{{item}}日</view>
+            </picker-view-column>
+          </picker-view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">出生日期</text>
+        <text class="right-text" bindtap="showBirthDatePicker">{{birthDate}} ></text>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item">
+        <text class="label">日常模板</text>
+        <text class="right-text">默认选择官方日常 ></text>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item">
+        <text class="left-text">自我介绍</text>
+        <input 
+          class="intro-input" 
+          placeholder="请输入宠物介绍" 
+          bindinput="onPetIntroInput"
+          value="{{petIntro}}"
+          maxlength="500"
+        />
+      </view>
+    </view>
+
+    <view class="submit-button-wrapper">
+      <button class="submit-btn" bindtap="onSubmit">提交</button>
+    </view>
+
+    <!-- 体重选择弹窗 -->
+    <view class="weight-picker-mask" wx:if="{{showWeightPicker}}" bindtap="hideWeightPicker"></view>
+    <view class="weight-picker-panel" wx:if="{{showWeightPicker}}">
+      <view class="picker-header">
+        <text class="picker-title">更改体重单位?</text>
+        <icon type="clear" size="20" bindtap="hideWeightPicker"></icon>
+      </view>
+      <view class="ruler-picker-wrap">
+        <scroll-view scroll-x class="ruler-scroll" scroll-left="{{scrollLeft}}" bindscroll="onRulerScroll">
+          <view class="ruler-scale">
+            <block wx:for="{{rulerNumbers}}" wx:key="item">
+              <view class="ruler-tick {{item % 10 === 0 ? 'large' : (item % 5 === 0 ? 'medium' : '')}}">
+                <view class="ruler-line"></view>
+                <text wx:if="{{item % 10 === 0}}" class="ruler-num">{{item}}</text>
+              </view>
+            </block>
+          </view>
+        </scroll-view>
+        <view class="ruler-indicator"></view>
+      </view>
+      <view class="current-weight">
+        <text class="current-weight-value">{{selectedWeight}}</text>
+        <text class="current-weight-unit">kg</text>
+      </view>
+      <button class="manual-input-btn" bindtap="saveSelectedWeight">保存</button>
+    </view>
+
+    <!-- 宠物品种选择弹窗 -->
+    <view class="pet-breed-mask" wx:if="{{showPetBreedPicker}}" bindtap="hidePetBreedPicker"></view>
+    <view class="pet-breed-panel" wx:if="{{showPetBreedPicker}}">
+      <view class="pet-breed-header">
+        <text class="pet-breed-title">品种选择</text>
+      </view>
+      <view class="pet-breed-content">
+        <scroll-view scroll-y class="pet-breed-categories">
+          <view 
+            wx:for="{{petCategories}}" 
+            wx:key="item" 
+            class="category-item {{selectedCategory === item ? 'active' : ''}}"
+            bindtap="selectCategory"
+            data-category="{{item}}"
+          >
+            {{item}}
+          </view>
+        </scroll-view>
+        <view class="pet-breed-main">
+          <view class="pet-breed-search">
+            <input 
+              class="pet-breed-search-input" 
+              placeholder="搜索宠物品种" 
+              bindinput="searchPetBreed"
+              value="{{searchBreedText}}"
+            ></input>
+          </view>
+          <scroll-view class="breed-scroll" scroll-y="{{true}}" scroll-into-view="{{scrollToView}}" scroll-with-animation="{{true}}">
+            <view wx:for="{{filteredBreedsGrouped}}" wx:for-item="group" wx:for-index="idx" wx:key="letter" id="group-{{group.letter}}">
+              <view class="breed-group-letter">{{group.letter}}</view>
+              <view wx:for="{{group.breeds}}" wx:for-item="breed" wx:key="name" class="breed-item" bindtap="selectBreed" data-breed-name="{{breed.name}}">
+                <!-- <image class="breed-avatar" src="{{breed.avatar}}" mode="aspectFill" /> -->
+                <text class="breed-name">{{breed.name}}</text>
+              </view>
+            </view>
+          </scroll-view>
+          <view class="alphabet-index">
+            <view 
+              wx:for="{{alphabet}}" 
+              wx:key="item" 
+              class="index-item"
+              bindtap="scrollToLetter"
+              data-letter="{{item}}"
+            >
+              {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>

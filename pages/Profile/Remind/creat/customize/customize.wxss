@@ -1,0 +1,1000 @@
+  /* pages/Profile/Remind/creat/customize/customize.wxss */
+  .container {
+    padding: 32rpx 40rpx 140rpx 40rpx;
+    background-color: #f7f7f7;
+    min-height: 100vh;
+  }
+  
+  /* 表单模块 */
+  .form-section {
+    background-color: #fff;
+    border-radius: 16rpx;
+    margin-bottom: 0rpx;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .form-section:last-of-type {
+    margin-bottom: 0rpx;
+  }
+
+  /* 单独控制每个模块的间距 - 使用负边距拉近 */
+  .basic-info-section {
+    /* margin-bottom: -10rpx; */
+  }
+
+  .time-setting-section {
+    /* margin-bottom: -40rpx; */
+    /* margin-top: -20rpx; */
+  }
+
+  .tips-section {
+    margin-bottom: 300rpx;
+    /* margin-top: -20rpx; */
+  }
+  
+  /* 确保温馨提示模块显示 */
+  .tip-section {
+    display: block !important;
+    visibility: visible !important;
+  }
+  
+  /* 表单项 */
+  .form-item {
+    padding: 32rpx 24rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1rpx solid #f5f5f5;
+  }
+  
+  .form-item.last-item {
+    border-bottom: none;
+  }
+  
+  .form-label {
+    font-size: 32rpx;
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .form-value {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  
+  .value-text {
+    font-size: 32rpx;
+    color: #333;
+    margin-right: 16rpx;
+  }
+  
+  .value-text.placeholder {
+    color: #999;
+  }
+  
+  .value-input {
+    font-size: 32rpx;
+    color: #333;
+    text-align: right;
+    flex: 1;
+    margin-right: 16rpx;
+  }
+  
+  .arrow {
+    font-size: 28rpx;
+    color: #ccc;
+  }
+  
+  /* 时间选择器 */
+  .time-selector {
+    display: flex;
+    gap: 24rpx;
+  }
+  
+  .time-btn {
+    background-color: #f5f5f5;
+    border-radius: 12rpx;
+    padding: 16rpx 32rpx;
+    border: 2rpx solid transparent;
+  }
+  
+  .time-btn.active {
+    background-color: #e8f5f3;
+    border-color: #4ec6b8;
+  }
+  
+  .time-btn text {
+    font-size: 28rpx;
+    color: #666;
+  }
+  
+  .time-btn.active text {
+    color: #4ec6b8;
+  }
+  
+  /* 提醒预览 */
+  .reminder-preview {
+    padding: 32rpx 24rpx;
+    text-align: center;
+  }
+  
+  .preview-text {
+    font-size: 28rpx;
+    color: #ff7043;
+  }
+  
+  /* 温馨提示 */
+  .tip-content-wrapper {
+    padding: 32rpx 24rpx;
+    min-height: 60rpx;
+  }
+  
+  .tip-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16rpx;
+  }
+  
+  .tip-dot {
+    width: 12rpx;
+    height: 12rpx;
+    background-color: #ff7043;
+    border-radius: 50%;
+    margin-right: 16rpx;
+  }
+  
+  .tip-title {
+    font-size: 28rpx;
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .tip-content {
+    font-size: 26rpx;
+    color: #666;
+    line-height: 1.6;
+  }
+  
+  /* 保存按钮 */
+  .save-btn {
+    background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+    border-radius: 50rpx;
+    padding: 32rpx;
+    text-align: center;
+    position: fixed;
+    bottom: 60rpx;
+    left: 20rpx;
+    right: 20rpx;
+    box-shadow: 0 8rpx 20rpx rgba(134, 206, 176, 0.3);
+  }
+  
+  .save-btn text {
+    font-size: 36rpx;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* 宠物选择弹框样式 */
+  .pet-selector-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+
+  .pet-selector-modal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    border-radius: 24rpx 24rpx 0 0;
+    z-index: 1001;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .pet-selector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32rpx 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+  }
+
+  .cancel-btn {
+    font-size: 32rpx;
+    color: #666;
+  }
+
+  .modal-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .pet-selector-content {
+    padding: 32rpx 40rpx 60rpx 40rpx;
+  }
+
+  .pet-selector-subtitle {
+    font-size: 28rpx;
+    color: #666;
+    margin-bottom: 32rpx;
+    display: block;
+  }
+
+  .pet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+  }
+
+  .pet-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    padding: 16rpx 0;
+  }
+
+  .selection-indicator-left {
+    margin-right: 24rpx;
+    display: flex;
+    align-items: center;
+  }
+
+  .checkmark-circle {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: 24rpx;
+    border: 3rpx solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    box-sizing: border-box;
+  }
+
+  .checkmark-circle.selected {
+    background-color: #f0c040;
+    border-color: #f0c040;
+  }
+
+  .checkmark {
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: bold;
+  }
+
+  .pet-avatar-container {
+    margin-right: 24rpx;
+  }
+
+  .pet-avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 40rpx;
+  }
+
+  .pet-name {
+    font-size: 32rpx;
+    color: #333;
+    flex: 1;
+  }
+
+  /* 空状态样式 */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80rpx 40rpx;
+    text-align: center;
+  }
+
+  .empty-icon {
+    font-size: 80rpx;
+    margin-bottom: 32rpx;
+    opacity: 0.6;
+  }
+
+  .empty-text {
+    font-size: 32rpx;
+    color: #666;
+    margin-bottom: 16rpx;
+    font-weight: 500;
+  }
+
+  .empty-desc {
+    font-size: 28rpx;
+    color: #999;
+    margin-bottom: 48rpx;
+  }
+
+  .add-pet-btn {
+    background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+    border-radius: 40rpx;
+    padding: 24rpx 48rpx;
+    box-shadow: 0 4rpx 12rpx rgba(78, 198, 184, 0.3);
+  }
+
+  .add-pet-btn text {
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: 600;
+  }
+
+  /* 宠物选择弹框底部确定按钮 */
+  .pet-selector-confirm-btn {
+    background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+    border-radius: 50rpx;
+    padding: 32rpx;
+    margin: 32rpx 40rpx 40rpx 40rpx;
+    text-align: center;
+    box-shadow: 0 8rpx 20rpx rgba(78, 198, 184, 0.3);
+  }
+
+  .pet-selector-confirm-btn text {
+    font-size: 36rpx;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* 提醒类型选择弹框样式 - 使用picker-view */
+  .reminder-type-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .reminder-type-modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .reminder-type-modal-content {
+    width: 100%;
+    background: white;
+    border-radius: 20rpx 20rpx 0 0;
+    position: absolute;
+    bottom: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .reminder-type-modal.show .reminder-type-modal-content {
+    transform: translateY(0);
+  }
+
+  .reminder-type-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30rpx 40rpx 20rpx 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+    position: relative;
+  }
+
+  .reminder-type-modal-cancel {
+    font-size: 32rpx;
+    color: #999;
+    position: absolute;
+    left: 40rpx;
+  }
+
+  .reminder-type-modal-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .reminder-type-selector-subtitle {
+    font-size: 28rpx;
+    color: #666;
+    margin: 20rpx 0;
+    display: block;
+    text-align: center;
+    padding: 0 40rpx;
+  }
+
+  /* 滚动选择器容器 */
+  .reminder-type-picker-container {
+    position: relative;
+    height: 480rpx;
+    margin: 20rpx 0;
+    padding: 30rpx 0;
+  }
+
+  .reminder-type-picker-view {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 隐藏picker-view默认的分割线 */
+  .reminder-type-picker-view picker-view-column {
+    border: none !important;
+  }
+
+  .reminder-type-picker-view picker-view-column::after,
+  .reminder-type-picker-view picker-view-column::before {
+    display: none !important;
+  }
+
+  .reminder-type-picker-item {
+    height: 120rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    color: #333;
+    border: none !important;
+    position: relative;
+    background: transparent !important;
+  }
+
+  .reminder-type-picker-item::after,
+  .reminder-type-picker-item::before {
+    display: none !important;
+    border: none !important;
+  }
+
+  /* 移除外侧指示器线 */
+  .picker-indicator {
+    display: none;
+  }
+
+  .reminder-type-modal-footer {
+    padding: 40rpx 20rpx;
+    padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  }
+
+  .reminder-type-confirm-btn {
+    background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+    border-radius: 50rpx;
+    padding: 32rpx;
+    margin: 0 20rpx;
+    text-align: center;
+    box-shadow: 0 8rpx 20rpx rgba(78, 198, 184, 0.3);
+    border: none !important;
+    width: calc(100% - 40rpx) !important;
+    box-sizing: border-box;
+  }
+
+  .reminder-type-confirm-btn text {
+    font-size: 36rpx;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .reminder-type-confirm-btn::after {
+    border: none !important;
+  }
+
+  /* 日期选择弹框样式 */
+  .date-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .date-modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .date-modal-content {
+    width: 100%;
+    background: white;
+    border-radius: 20rpx 20rpx 0 0;
+    position: absolute;
+    bottom: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .date-modal.show .date-modal-content {
+    transform: translateY(0);
+  }
+
+  .date-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30rpx 40rpx 20rpx 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+    position: relative;
+  }
+
+  .date-modal-cancel {
+    font-size: 32rpx;
+    color: #999;
+    position: absolute;
+    left: 40rpx;
+  }
+
+  .date-modal-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #333;
+  }
+
+  /* 日期滚动选择器容器 */
+  .date-picker-container {
+    position: relative;
+    height: 480rpx;
+    margin: 20rpx 0;
+    padding: 30rpx 0;
+  }
+
+  .date-picker-view {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 隐藏picker-view默认的分割线 */
+  .date-picker-view picker-view-column {
+    border: none !important;
+  }
+
+  .date-picker-view picker-view-column::after,
+  .date-picker-view picker-view-column::before {
+    display: none !important;
+  }
+
+  .date-picker-item {
+    height: 120rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    color: #333;
+    border: none !important;
+    position: relative;
+    background: transparent !important;
+  }
+
+  .date-picker-item::after,
+  .date-picker-item::before {
+    display: none !important;
+    border: none !important;
+  }
+
+  .date-modal-footer {
+    padding: 40rpx 20rpx;
+    padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  }
+
+  .date-confirm-btn {
+    background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+    border-radius: 50rpx;
+    padding: 32rpx;
+    margin: 0 20rpx;
+    text-align: center;
+    box-shadow: 0 8rpx 20rpx rgba(78, 198, 184, 0.3);
+    border: none !important;
+    width: calc(100% - 40rpx) !important;
+    box-sizing: border-box;
+  }
+
+  .date-confirm-btn text {
+    font-size: 36rpx;
+    color: #fff;
+    font-weight: 600;
+  }
+
+.date-confirm-btn::after {
+  border: none !important;
+}
+
+/* 周期选择弹框样式 */
+.cycle-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.cycle-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cycle-modal-content {
+  width: 100%;
+  background: white;
+  border-radius: 20rpx 20rpx 0 0;
+  position: absolute;
+  bottom: 0;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.cycle-modal.show .cycle-modal-content {
+  transform: translateY(0);
+}
+
+.cycle-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 40rpx 20rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+}
+
+.cycle-modal-cancel {
+  font-size: 32rpx;
+  color: #999;
+  position: absolute;
+  left: 40rpx;
+}
+
+.cycle-modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 周期滚动选择器容器 */
+.cycle-picker-container {
+  position: relative;
+  height: 480rpx;
+  margin: 20rpx 0;
+  padding: 30rpx 0;
+}
+
+.cycle-picker-view {
+  width: 100%;
+  height: 100%;
+}
+
+/* 隐藏picker-view默认的分割线 */
+.cycle-picker-view picker-view-column {
+  border: none !important;
+}
+
+.cycle-picker-view picker-view-column::after,
+.cycle-picker-view picker-view-column::before {
+  display: none !important;
+}
+
+.cycle-picker-item {
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #333;
+  border: none !important;
+  position: relative;
+  background: transparent !important;
+}
+
+.cycle-picker-item::after,
+.cycle-picker-item::before {
+  display: none !important;
+  border: none !important;
+}
+
+.cycle-modal-footer {
+  padding: 40rpx 20rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.cycle-confirm-btn {
+  background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+  border-radius: 50rpx;
+  padding: 32rpx;
+  margin: 0 20rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 20rpx rgba(78, 198, 184, 0.3);
+  border: none !important;
+  width: calc(100% - 40rpx) !important;
+  box-sizing: border-box;
+}
+
+.cycle-confirm-btn text {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.cycle-confirm-btn::after {
+  border: none !important;
+}
+
+/* 提前天数选择弹框样式 */
+.advance-days-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.advance-days-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.advance-days-modal-content {
+  width: 100%;
+  background: white;
+  border-radius: 20rpx 20rpx 0 0;
+  position: absolute;
+  bottom: 0;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.advance-days-modal.show .advance-days-modal-content {
+  transform: translateY(0);
+}
+
+.advance-days-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 40rpx 20rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+}
+
+.advance-days-modal-cancel {
+  font-size: 32rpx;
+  color: #999;
+  position: absolute;
+  left: 40rpx;
+}
+
+.advance-days-modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 提前天数滚动选择器容器 */
+.advance-days-picker-container {
+  position: relative;
+  height: 480rpx;
+  margin: 20rpx 0;
+  padding: 30rpx 0;
+}
+
+.advance-days-picker-view {
+  width: 100%;
+  height: 100%;
+}
+
+/* 隐藏picker-view默认的分割线 */
+.advance-days-picker-view picker-view-column {
+  border: none !important;
+}
+
+.advance-days-picker-view picker-view-column::after,
+.advance-days-picker-view picker-view-column::before {
+  display: none !important;
+}
+
+.advance-days-picker-item {
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #333;
+  border: none !important;
+  position: relative;
+  background: transparent !important;
+}
+
+.advance-days-picker-item::after,
+.advance-days-picker-item::before {
+  display: none !important;
+  border: none !important;
+}
+
+.advance-days-modal-footer {
+  padding: 40rpx 20rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.advance-days-confirm-btn {
+  background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+  border-radius: 50rpx;
+  padding: 32rpx;
+  margin: 0 20rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 20rpx rgba(78, 198, 184, 0.3);
+  border: none !important;
+  width: calc(100% - 40rpx) !important;
+  box-sizing: border-box;
+}
+
+.advance-days-confirm-btn text {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.advance-days-confirm-btn::after {
+  border: none !important;
+}
+
+/* 时间选择弹框样式 */
+.time-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.time-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.time-modal-content {
+  width: 100%;
+  background: white;
+  border-radius: 20rpx 20rpx 0 0;
+  position: absolute;
+  bottom: 0;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.time-modal.show .time-modal-content {
+  transform: translateY(0);
+}
+
+.time-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 40rpx 20rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+}
+
+.time-modal-cancel {
+  font-size: 32rpx;
+  color: #999;
+  position: absolute;
+  left: 40rpx;
+}
+
+.time-modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 时分标签 */
+.time-labels {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0 10rpx 0;
+  margin: 0 80rpx;
+}
+
+.time-label {
+  font-size: 32rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 时间滚动选择器容器 */
+.time-picker-container {
+  position: relative;
+  height: 480rpx;
+  margin: 20rpx 0;
+  padding: 30rpx 0;
+}
+
+.time-picker-view {
+  width: 100%;
+  height: 100%;
+}
+
+/* 隐藏picker-view默认的分割线 */
+.time-picker-view picker-view-column {
+  border: none !important;
+}
+
+.time-picker-view picker-view-column::after,
+.time-picker-view picker-view-column::before {
+  display: none !important;
+}
+
+.time-picker-item {
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #333;
+  border: none !important;
+  position: relative;
+  background: transparent !important;
+  font-weight: 500;
+}
+
+.time-picker-item::after,
+.time-picker-item::before {
+  display: none !important;
+  border: none !important;
+}
+
+.time-modal-footer {
+  padding: 40rpx 20rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.time-confirm-btn {
+  background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+  border-radius: 50rpx;
+  padding: 32rpx;
+  margin: 0 20rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 20rpx rgba(78, 198, 184, 0.3);
+  border: none !important;
+  width: calc(100% - 40rpx) !important;
+  box-sizing: border-box;
+}
+
+.time-confirm-btn text {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.time-confirm-btn::after {
+  border: none !important;
+}

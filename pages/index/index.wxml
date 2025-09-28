@@ -1,0 +1,182 @@
+<view class="index-container">
+  <!-- 集成的导航栏图标 -->
+  <view class="integrated-navbar-icons">
+    <text class="iconfont icon-shezh navbar-icon"></text>
+    <text class="iconfont icon-sousu navbar-icon"></text>
+  </view>
+
+<view class="add-header">
+  <!-- 没有宠物时显示"我的宠物" -->
+  <block wx:if="{{!petList || petList.length === 0}}">
+    <text class="add-title">我的宠物</text>
+  </block>
+  
+  <!-- 有宠物时显示宠物名字列表 -->
+  <block wx:else>
+    <scroll-view class="pet-names-scroll" scroll-x="true">
+      <view 
+        class="pet-name-item {{index === currentPetIndex ? 'active' : ''}}"
+        wx:for="{{petList}}" 
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="switchToPet"
+      >
+        <text class="pet-name-text">{{item.name}}</text>
+      </view>
+      <!-- 将加号放在宠物名字列表内部，作为最后一个项目 -->
+      <view class="pet-name-item add-pet-item">
+        <text class="iconfont icon-tianjia add-plus-inline" bindtap="navigateToAddPet"></text>
+      </view>
+    </scroll-view>
+  </block>
+  
+  <!-- 没有宠物时保留原来的加号位置 -->
+  <text wx:if="{{!petList || petList.length === 0}}" class="iconfont icon-tianjia add-plus" bindtap="navigateToAddPet"></text>
+</view>
+
+<!-- 有宠物时显示宠物卡片（横向滑动） -->
+<view wx:if="{{petList && petList.length > 0}}" class="pet-cards">
+  <swiper class="pet-swiper" indicator-dots="{{petList.length > 1}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#4ec6b8" current="{{currentPetIndex}}" bindchange="onPetSwiperChange">
+    <swiper-item wx:for="{{petList}}" wx:key="id">
+      <view class="pet-card" bindtap="navigateToPetDetail" data-pet-id="{{item.id}}">
+        <view class="pet-content">
+          <image class="pet-avatar" src="{{item.avatar}}"></image>
+          <view class="pet-info">
+            <view class="pet-name-container">
+              <text class="pet-name">{{item.name}}</text>
+            </view>
+            <view class="pet-details-row">
+              <text class="pet-breed">{{item.breed}}</text>
+              <text class="pet-age">{{item.ageText}}</text>
+              <text class="pet-constellation">{{item.constellation}}</text>
+            </view>
+          </view>
+          <view class="pet-arrow">
+            <text class="iconfont icon-right">›</text>
+          </view>
+        </view>
+        <view class="pet-days">
+          <text>我们一起生活的第 {{item.daysTogether}} 天</text>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+</view>
+
+<!-- 没有宠物时显示添加宠物卡片 -->
+<view wx:else class="add-pet-card" bindtap="navigateToAddPet">
+  <view class="add-pet-content">
+    <image class="add-pet-avatar" src="https://gd-hbimg.huaban.com/be6bb2020ee279f7c51694664e0e71ce83cd38f42835-67Bkpo_fw480webp"></image>
+    <view class="add-pet-info">
+      <text class="add-pet-title">添加我的宠物</text>
+      <text class="add-pet-desc">补充品种  补充年龄</text>
+    </view>
+    <view class="pet-arrow">
+      <text class="iconfont icon-right">›</text>
+    </view>
+  </view>
+  <view class="add-pet-days">
+    <text>我们一起生活的第一天从这里开始</text>
+  </view>
+</view>
+
+<view class="pet-menu">
+  <view class="pet-menu-item" bindtap="navigateToEncyclopedia">
+    <image class="pet-menu-image" src="https://i.mji.rip/2025/09/05/dd22c79cf4352580b8187665c5dcd724.png"></image>
+    <text class="pet-menu-text">宠物百科</text>
+  </view>
+  <navigator url="/pages/index/food/food">
+    <view class="pet-menu-item">
+    <image class="pet-menu-image" src="https://i.mji.rip/2025/09/05/859f105263fd69ff451714bdc7df264c.png"></image>
+    <text class="pet-menu-text">宠物食谱</text>
+  </view>
+  </navigator>
+  
+  <navigator url="/pages/index/health/health">
+    <view class="pet-menu-item">
+    <image class="pet-menu-image" src="https://i.mji.rip/2025/09/05/b0fbc5c8571f62daf0a12232f55620c1.png"></image>
+    <text class="pet-menu-text">健康状况</text>
+  </view>
+  </navigator>
+ 
+ <navigator url="/pages/index/Interaction/Interaction">
+    <view class="pet-menu-item">
+    <image class="pet-menu-image" src="https://i.mji.rip/2025/09/05/badd2d753ded4eac33192f1ae1e30201.png"></image>
+    <text class="pet-menu-text">互动目标</text>
+  </view>
+ </navigator>
+  
+</view>
+
+<view class="today-reminders" bindtap="navigateToReminders">
+  <view class="reminders-header">
+    <text class="reminders-title">今日待办/提醒</text>
+  </view>
+  
+  <view wx:if="{{reminders.length > 0}}" class="reminders-list">
+    <view wx:for="{{reminders}}" wx:key="index" class="reminder-item {{item.priority === 'high' ? 'high-priority' : 'normal-priority'}}">
+      <view class="reminder-icon">
+        <!-- 显示宠物头像，如果有宠物的话 -->
+        <image wx:if="{{petList && petList.length > 0}}" 
+               class="reminder-pet-avatar" 
+               src="{{petList[currentPetIndex].avatar}}" 
+               mode="aspectFill"></image>
+        <!-- 没有宠物时显示原来的图标 -->
+        <text wx:else class="iconfont {{item.icon}}"></text>
+      </view>
+      <view class="reminder-content">
+        <text class="reminder-text">{{item.text}}</text>
+        <text class="reminder-time">{{item.time}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view wx:else class="no-reminders">
+    <text class="iconfont icon-ok"></text>
+    <text class="no-reminders-text">今天一切正常，好好享受吧~</text>
+  </view>
+</view>
+
+<view class="pet-mood-activity" bindtap="navigateToEmotion">
+  <view class="mood-header">
+    <text class="mood-title">宠物情绪与活跃度</text>
+  </view>
+  
+  <view class="mood-content">
+    <!-- 有宠物时显示宠物信息 -->
+    <view wx:if="{{petList && petList.length > 0}}" class="pet-mood-card">
+      <view class="pet-mood-avatar">
+        <image src="{{petList[currentPetIndex].avatar}}"></image>
+        <text class="pet-name">{{petList[currentPetIndex].name}}</text>
+      </view>
+      
+      <view class="pet-mood-details">
+        <view class="mood-status">
+          <text class="mood-emoji">😄</text>
+          <text class="mood-text">今天超级开心，跳跃次数达到15次！</text>
+        </view>
+        
+        <view class="mood-status">
+          <text class="mood-emoji">🏃</text>
+          <text class="mood-text">精力充沛，玩耍时间比平常长30分钟！</text>
+        </view>
+        
+        <view class="activity-bar">
+          <view class="activity-label">活跃度</view>
+          <view class="activity-progress">
+            <view class="activity-level" style="width: {{currentPetActivity}}%;"></view>
+          </view>
+          <text class="activity-percentage">{{currentPetActivity}}%</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 没有宠物时显示空状态 -->
+    <view wx:else class="empty-mood-state">
+      <view class="empty-mood-icon">🐾</view>
+      <text class="empty-mood-title">暂无宠物信息</text>
+      <text class="empty-mood-subtitle">添加宠物后即可查看情绪与活跃度</text>
+    </view>
+  </view>
+</view>
+</view>

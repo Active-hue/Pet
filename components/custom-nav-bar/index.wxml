@@ -1,0 +1,15 @@
+<!--自定义导航栏-->
+<view class="custom-nav-bar" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px; background-color: {{bgColor}}; {{customStyle}}">
+  <view class="nav-bar-content" style="height: {{navBarHeight}}px;">
+    <view class="nav-back" wx:if="{{showBack}}" bindtap="onBack">
+      <view class="back-icon">
+        <text class="back-arrow">←</text>
+      </view>
+    </view>
+    <view class="nav-title" bindtap="onTitleTap" style="color: {{textColor}};">
+      {{title}}
+    </view>
+    <view class="nav-placeholder" wx:if="{{showBack}}"></view>
+  </view>
+</view>
+<view style="height: {{statusBarHeight + navBarHeight}}px;"></view>

@@ -1,0 +1,21 @@
+# 微信小程序
+.DS_Store
+node_modules/
+dist/
+
+# 服务器端文件（不应包含在小程序中）
+server/
+
+# 日志文件
+*.log
+
+# 临时文件
+.tmp/
+.temp/
+
+# IDE文件
+.vscode/
+.idea/
+
+# 系统文件
+Thumbs.db

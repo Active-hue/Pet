@@ -1,0 +1,89 @@
+<!--pages/Profile/record/Allrecords/Allrecords.wxml-->
+<view class="container">
+  <!-- 记录列表 -->
+  <view class="records-list" wx:if="{{records.length > 0}}">
+    <view class="record-item {{item.type === 'weight' ? 'weight-record' : ''}}" wx:for="{{records}}" wx:key="id" data-index="{{index}}">
+      <!-- 时间轴左侧 -->
+      <view class="timeline-left">
+        <view class="timeline-dot"></view>
+        <view class="timeline-line" wx:if="{{index < records.length - 1}}"></view>
+      </view>
+
+      <!-- 记录内容 -->
+      <view class="record-content">
+        <!-- 记录头部：类型标签 + 时间 -->
+        <view class="record-header">
+          <view class="record-type-tag">{{item.typeLabel}}</view>
+          <view class="record-time">今天 {{item.time}}</view>
+        </view>
+
+        <!-- 记录卡片 -->
+        <view class="record-card">
+          <!-- 体重记录 -->
+          <block wx:if="{{item.type === 'weight'}}">
+            <!-- 第一行：宠物头像 + 宠物名字 + 月份 -->
+            <view class="weight-info">
+              <image class="pet-avatar" src="{{item.petAvatar}}" mode="aspectFill"></image>
+              <text class="pet-name">{{item.petName}}</text>
+              <text class="month-text">{{item.month}}</text>
+            </view>
+
+            <!-- 第二行：体重数据 -->
+            <view class="weight-data">
+              <text class="weight-label">体重：</text>
+              <text class="weight-value">{{item.weight}}</text>
+            </view>
+          </block>
+
+          <!-- 其他记录（大事记等） -->
+          <block wx:else>
+            <!-- 第一行：宠物头像 + 宠物名字 -->
+            <view class="pet-info">
+              <image class="pet-avatar" src="{{item.petAvatar}}" mode="aspectFill"></image>
+              <text class="pet-name">{{item.petName}}</text>
+            </view>
+
+            <!-- 第二行：记录内容 -->
+            <view class="record-text">
+              <text>{{item.content}}</text>
+            </view>
+          </block>
+
+          <!-- 第三行：用户信息 + 操作按钮 -->
+          <view class="record-footer">
+            <view class="user-info">
+              <text class="user-name">{{item.userName}}</text>
+              <text class="publish-text">发布</text>
+            </view>
+
+            <view class="action-buttons">
+              <!-- 评论按钮 -->
+              <view class="action-btn" bindtap="showComments" data-index="{{index}}">
+                <text class="iconfont icon-zixun2"></text>
+                <text class="action-text">评论</text>
+              </view>
+
+              <!-- 点赞按钮 -->
+              <view class="action-btn like-btn {{item.isLiked ? 'liked' : ''}}" 
+                    bindtap="toggleLike" data-index="{{index}}">
+                <text class="iconfont icon-qingganshuxing {{item.isLiked ? 'icon-like-filled' : 'icon-like-outline'}}"></text>
+                <text class="action-text">点赞</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{records.length === 0}}">
+    <image 
+      class="empty-pet-image"
+      src="https://i.mji.rip/2025/09/07/26be4fa8ee3036c3df9f2ce0685f4224.png" 
+      mode="aspectFit"
+    ></image>
+    <text class="empty-text">暂无记录</text>
+    <text class="empty-tip">快去添加你的第一只宠物吧～</text>
+  </view>
+</view>

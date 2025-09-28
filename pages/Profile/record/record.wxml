@@ -1,0 +1,142 @@
+<!--pages/Profile/record/record.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="header-title">全部宠物</text>
+  </view>
+  
+  <!-- 记录类型选择 -->
+  <view class="record-types">
+    <view class="type-card {{currentType === 'all' ? 'active' : ''}}" 
+          bindtap="selectType" data-type="all">
+      <text class="type-text">全部记录</text>
+      <text class="iconfont icon-aixin1"></text>
+    </view>
+    
+    <view class="type-card {{currentType === 'casual' ? 'active' : ''}}" 
+          bindtap="selectType" data-type="casual">
+      <text class="type-text">随手记</text>
+      <text class="iconfont icon-jilu"></text>
+    </view>
+    
+    <view class="type-card {{currentType === 'important' ? 'active' : ''}}" 
+          bindtap="selectType" data-type="important">
+      <text class="type-text">大事记</text>
+      <text class="iconfont icon-jilu1"></text>
+    </view>
+  </view>
+  
+  <!-- 健康记录模块 -->
+  <view class="section">
+    <view class="section-title">健康记录</view>
+    
+    <view class="record-category-grid">
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="health">
+        <text class="category-text">喂保健品</text>
+        <text class="iconfont2 icon-a-yongyaolan"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="abnormal">
+        <text class="category-text">异常</text>
+        <text class="iconfont2 icon-a-yichang3"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="deworming">
+        <text class="category-text">驱虫</text>
+        <text class="iconfont2 icon-quchong"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="vaccine">
+        <text class="category-text">疫苗</text>
+        <text class="iconfont2 icon-weiyao"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="antibody">
+        <text class="category-text">抗体水平</text>
+        <text class="iconfont2 icon-hesuanhekangtijiancechaxun-01"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="checkup">
+        <text class="category-text">体检</text>
+        <text class="iconfont2 icon-tijianbaogao"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="illness">
+        <text class="category-text">看病</text>
+        <text class="iconfont2 icon-chakanbingli"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="medicine">
+        <text class="category-text">给药</text>
+        <text class="iconfont2 icon-zhuyuanxiyao"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="hospital">
+        <text class="category-text">住院</text>
+        <text class="iconfont2 icon-zhuyuanpeihu"></text>
+      </view>
+      
+      <view class="category-card health-card" bindtap="navigateToHealthCategory" data-category="surgery">
+        <text class="category-text">手术</text>
+        <text class="iconfont2 icon-yiliao_shoushuzhong"></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 清洁记录模块 -->
+  <view class="section">
+    <view class="section-title">清洁记录</view>
+    
+    <view class="record-category-grid">
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="disinfect">
+        <text class="category-text">消毒</text>
+        <text class="iconfont2 icon-xiaodu"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="clean">
+        <text class="category-text">清洁</text>
+        <text class="iconfont2 icon-jiazhengqingjie"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="litter">
+        <text class="category-text">换猫砂</text>
+        <text class="iconfont2 icon-maoshakabeifen"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="litterbox">
+        <text class="category-text">洗猫砂盆</text>
+        <text class="iconfont2 icon-maoshapenqingjie"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="foodbowl">
+        <text class="category-text">洗食盆</text>
+        <text class="iconfont2 icon-meishi"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="waterbowl">
+        <text class="category-text">洗水盆</text>
+        <text class="iconfont2 icon-xishouye"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="toys">
+        <text class="category-text">洗玩具</text>
+        <text class="iconfont2 icon-wanju"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="cage">
+        <text class="category-text">洗笼子</text>
+        <text class="iconfont2 icon-PetBox"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="filter">
+        <text class="category-text">换滤芯</text>
+        <text class="iconfont2 icon-jiankangqingjie"></text>
+      </view>
+      
+      <view class="category-card clean-card" bindtap="navigateToCleanCategory" data-category="desiccant">
+        <text class="category-text">换干燥剂</text>
+        <text class="iconfont2 icon-zizhu-xiaodu"></text>
+      </view>
+    </view>
+  </view>
+</view>

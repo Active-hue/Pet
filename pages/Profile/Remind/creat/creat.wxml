@@ -1,0 +1,62 @@
+<!--pages/Profile/Remind/creat/creat.wxml-->
+<view class="container">
+  <!-- 顶部添加自定义提醒按钮 -->
+  <view class="custom-reminder-btn" bindtap="addCustomReminder">
+    <text class="add-icon">+</text>
+    <text class="btn-text">添加自定义提醒</text>
+  </view>
+  
+  <!-- 提示文字 -->
+  <view class="tips">
+    <text class="tips-text">或从预设提醒事项中选择</text>
+    <text class="tips-subtext">提醒名称可修改</text>
+  </view>
+  
+  <!-- 日常事项 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="section-line"></view>
+      <text class="section-text">日常事项</text>
+    </view>
+    <view class="reminder-grid">
+      <view class="reminder-item" wx:for="{{dailyItems}}" wx:key="id" bindtap="selectReminder" data-item="{{item}}">
+        <view class="reminder-icon">
+          <text class="iconfont2 {{item.icon}}"></text>
+        </view>
+        <text class="reminder-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 健康事项 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="section-line"></view>
+      <text class="section-text">健康事项</text>
+    </view>
+    <view class="reminder-grid">
+      <view class="reminder-item" wx:for="{{healthItems}}" wx:key="id" bindtap="selectReminder" data-item="{{item}}">
+        <view class="reminder-icon">
+          <text class="iconfont2 {{item.icon}}"></text>
+        </view>
+        <text class="reminder-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 洗护事项 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="section-line"></view>
+      <text class="section-text">洗护事项</text>
+    </view>
+    <view class="reminder-grid">
+      <view class="reminder-item" wx:for="{{careItems}}" wx:key="id" bindtap="selectReminder" data-item="{{item}}">
+        <view class="reminder-icon">
+          <text class="iconfont2 {{item.icon}}"></text>
+        </view>
+        <text class="reminder-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

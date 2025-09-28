@@ -1,0 +1,390 @@
+/* pages/Pets/addPost/addPost.wxss */
+page {
+  background-color: #ffffff;
+}
+
+.addpost-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow-x: hidden; /* 防止水平溢出 */
+}
+
+/* 内容滚动区域 */
+.content-scroll {
+  flex: 1;
+  padding: 30rpx 24rpx 0 24rpx;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden; /* 防止水平溢出 */
+  height: calc(100vh - 220rpx); /* 再次增加底部空间，确保充足的滚动区域 */
+  overflow-y: scroll; /* 强制显示滚动条 */
+  -webkit-overflow-scrolling: touch; /* iOS平滑滚动 */
+}
+
+/* 用户信息卡片 */
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+}
+
+.user-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  border: 2rpx solid #000000;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a202c;
+  margin-bottom: 4rpx;
+}
+
+.user-desc {
+  font-size: 24rpx;
+  color: #718096;
+}
+
+/* 通用区域样式 */
+.input-section, .upload-section, .tag-section, .privacy-section {
+  margin-bottom: 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.section-header, .input-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 24rpx 16rpx 24rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.section-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a202c;
+  flex: 1;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-left: auto;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #7ee3d7;
+  margin-left: 12rpx;
+  background: rgba(126, 227, 215, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 文本输入区域 */
+.text-input-area {
+  position: relative;
+  padding: 24rpx;
+}
+
+.content-input {
+  width: 100%;
+  min-height: 180rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #1a202c;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+}
+
+.input-placeholder {
+  color: #a0aec0;
+}
+
+.char-count {
+  position: absolute;
+  bottom: 16rpx;
+  right: 24rpx;
+  font-size: 22rpx;
+  color: #a0aec0;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4rpx 8rpx;
+  border-radius: 8rpx;
+  backdrop-filter: blur(4rpx);
+}
+
+.char-count.warning {
+  color: #f56565;
+  background: rgba(245, 101, 101, 0.1);
+}
+
+/* 图片上传区域 */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  padding: 24rpx;
+}
+
+.image-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 16rpx;
+  overflow: hidden;
+  border: 1rpx solid #000000;
+}
+
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.uploaded-image:active {
+  transform: scale(0.95);
+}
+
+.delete-btn {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 44rpx;
+  height: 44rpx;
+  background: #ff6b6b;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #000000;
+}
+
+.delete-icon {
+  color: white;
+  font-size: 20rpx;
+  font-weight: bold;
+}
+
+.add-image-btn {
+  aspect-ratio: 1;
+  border: 2rpx dashed #000000;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.add-image-btn:active {
+  transform: scale(0.95);
+  border-color: #000000;
+  background: #f5f5f5;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: #000000;
+  margin-bottom: 8rpx;
+  font-weight: 300;
+}
+
+.add-text {
+  font-size: 22rpx;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* 标签区域 */
+.tag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 24rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tag-item {
+  position: relative;
+  padding: 12rpx 20rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  flex-shrink: 0; /* 防止标签被压缩 */
+  max-width: calc(50% - 6rpx); /* 限制最大宽度，确保一行最多两个 */
+  box-sizing: border-box;
+}
+
+.tag-item.selected {
+  background: #4ECDC4;
+  border: 1rpx solid #4ECDC4;
+}
+
+.tag-text {
+  position: relative;
+  font-size: 26rpx;
+  color: #000000;
+  font-weight: 500;
+  z-index: 1;
+  transition: color 0.3s ease;
+  white-space: nowrap; /* 防止文字换行 */
+  overflow: hidden;
+  text-overflow: ellipsis; /* 超长文字显示省略号 */
+}
+
+.tag-item.selected .tag-text {
+  color: white;
+  font-weight: 600;
+}
+
+.tag-item:active {
+  transform: scale(0.95);
+}
+
+/* 隐私设置区域 */
+.setting-list {
+  padding: 24rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  flex: 1;
+  margin-right: 24rpx;
+}
+
+.setting-label {
+  font-size: 28rpx;
+  color: #1a202c;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.setting-desc {
+  font-size: 24rpx;
+  color: #718096;
+  line-height: 1.4;
+}
+
+.setting-switch {
+  transform: scale(0.9);
+}
+
+/* 底部区域 */
+.bottom-placeholder {
+  height: 240rpx; /* 再次增加底部占位高度，给用户更多滚动空间 */
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 30rpx 30rpx calc(40rpx + env(safe-area-inset-bottom)) 30rpx;
+  z-index: 999;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.publish-status {
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #a0aec0;
+}
+
+.publish-btn {
+  width: 100%;
+  height: 88rpx;
+  background: #4ECDC4;
+  color: white;
+  border: none;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.publish-btn.active {
+  background: #4ECDC4;
+  color: white;
+  box-shadow: none;
+  transform: none;
+}
+
+.publish-btn.disabled {
+  background: #E0E0E0;
+  color: #999999;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-hover {
+  opacity: 0.8 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-icon {
+  margin-right: 8rpx;
+  font-size: 28rpx;
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 500;
+}

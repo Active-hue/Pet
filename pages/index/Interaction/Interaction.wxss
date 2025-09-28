@@ -1,0 +1,707 @@
+/* pages/index/Interaction/Interaction.wxss */
+.page {
+    background: #ffffff;
+    min-height: 100vh;
+    padding: 20rpx;
+    box-sizing: border-box;
+  }
+  
+  /* 宠物切换区 */
+  .pet-switcher {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 25rpx 20rpx 20rpx 20rpx;
+    margin-bottom: 20rpx;
+    border: 1rpx solid #000000;
+    overflow: visible;
+  }
+  
+  .pet-list {
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 5rpx 0;
+    margin: 0;
+  }
+  
+  .pet-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 15rpx 20rpx;
+    margin-right: 15rpx;
+    border-radius: 15rpx;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2rpx solid #e0e0e0;
+    transition: all 0.3s ease;
+    min-width: 200rpx;
+    max-width: 300rpx;
+    height: 90rpx;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+    vertical-align: top;
+  }
+  
+  .pet-item.active {
+    background: rgba(78, 198, 184, 0.2);
+    border-color: #4ECDC4;
+    border-width: 3rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05), 0 0 0 2rpx rgba(78, 205, 196, 0.2);
+  }
+  
+  .pet-avatar {
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    margin-right: 15rpx;
+    border: 2rpx solid #4ec6b8;
+  }
+  
+  .pet-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .pet-name {
+    font-size: 28rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5rpx;
+  }
+  
+  .pet-breed {
+    font-size: 22rpx;
+    color: #666;
+  }
+  
+  /* 添加宠物按钮（在宠物列表中） */
+  .add-pet-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 15rpx 20rpx;
+    margin-right: 15rpx;
+    border-radius: 15rpx;
+    background: rgba(78, 198, 184, 0.05);
+    border: 2rpx dashed #4ECDC4;
+    min-width: 200rpx;
+    max-width: 300rpx;
+    height: 90rpx;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+    vertical-align: top;
+  }
+  
+  .add-pet-item:active {
+    background: rgba(78, 198, 184, 0.15);
+    transform: scale(0.95);
+  }
+  
+  .add-pet-avatar {
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    margin-right: 15rpx;
+    border: 2rpx dashed #4ECDC4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(78, 198, 184, 0.1);
+  }
+  
+  .add-pet-icon {
+    font-size: 32rpx;
+    color: #4ECDC4;
+    font-weight: bold;
+    line-height: 1;
+  }
+  
+  .add-pet-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .add-pet-text {
+    font-size: 28rpx;
+    color: #4ECDC4;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  
+  /* 空状态样式 */
+  .empty-pet-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60rpx 40rpx;
+    text-align: center;
+  }
+  
+  .empty-icon {
+    font-size: 120rpx;
+    margin-bottom: 30rpx;
+    opacity: 0.6;
+  }
+  
+  .empty-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15rpx;
+  }
+  
+  .empty-subtitle {
+    font-size: 26rpx;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 40rpx;
+    max-width: 500rpx;
+  }
+  
+  .add-first-pet-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4ec6b8, #44b3a5);
+    color: white;
+    border: none;
+    border-radius: 50rpx;
+    padding: 25rpx 50rpx;
+    font-size: 28rpx;
+    box-shadow: 0 8rpx 20rpx rgba(78, 198, 184, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .add-first-pet-btn:active {
+    transform: scale(0.95);
+  }
+  
+  .add-first-pet-btn .btn-icon {
+    font-size: 32rpx;
+    font-weight: bold;
+    margin-right: 10rpx;
+  }
+  
+  .add-first-pet-btn .btn-text {
+    font-size: 28rpx;
+  }
+  
+  /* 通用区域样式 */
+  .goals-section,
+  .suggestions-section,
+  .statistics-section,
+  .reminders-section {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 25rpx;
+    margin-bottom: 20rpx;
+    border: 1rpx solid #000000;
+    position: relative;
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20rpx;
+    padding-bottom: 15rpx;
+    border-bottom: 2rpx solid #f0f0f0;
+  }
+  
+  .section-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .view-more {
+    font-size: 24rpx;
+    color: #4ec6b8;
+  }
+  
+  .add-goal-btn {
+    width: 60rpx;
+    height: 60rpx;
+    background: linear-gradient(135deg, #4ec6b8, #44b3a5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4rpx 12rpx rgba(78, 198, 184, 0.3);
+  }
+  
+  .add-goal-btn .icon-add {
+    color: white;
+    font-size: 32rpx;
+    font-weight: bold;
+  }
+  
+  /* 目标清单样式 */
+  .goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15rpx;
+  }
+  
+  .goal-item {
+    display: flex;
+    align-items: center;
+    padding: 20rpx;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15rpx;
+    border: 2rpx solid #f0f0f0;
+    transition: all 0.3s ease;
+    min-height: 80rpx;
+  }
+  
+  .goal-item.completed {
+    background: rgba(78, 198, 184, 0.1);
+    border-color: #4ec6b8;
+  }
+  
+  .goal-item.completed .goal-title {
+    text-decoration: line-through;
+    color: #999;
+  }
+  
+  .goal-checkbox {
+    width: 50rpx;
+    height: 50rpx;
+    border: 3rpx solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20rpx;
+    background: white;
+    transition: all 0.3s ease;
+  }
+  
+  .goal-item.completed .goal-checkbox {
+    background: #4ec6b8;
+    border-color: #4ec6b8;
+  }
+  
+  .checkbox-icon {
+    color: white;
+    font-size: 24rpx;
+    font-weight: bold;
+  }
+  
+  .goal-content {
+    flex: 1;
+  }
+  
+  .goal-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8rpx;
+  }
+  
+  .goal-icon {
+    font-size: 32rpx;
+    margin-right: 15rpx;
+  }
+  
+  .goal-title {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+  }
+  
+  .goal-duration {
+    font-size: 22rpx;
+    color: #4ec6b8;
+    background: rgba(78, 198, 184, 0.1);
+    padding: 5rpx 12rpx;
+    border-radius: 12rpx;
+  }
+  
+  .goal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8rpx;
+  }
+  
+  .goal-description {
+    font-size: 24rpx;
+    color: #666;
+    flex: 1;
+  }
+  
+  .goal-actions {
+    display: flex;
+    align-items: center;
+  }
+  
+  .delete-btn {
+    font-size: 32rpx;
+    padding: 10rpx;
+    opacity: 0.6;
+  }
+  
+  /* 互动建议样式 */
+  .suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .suggestion-item {
+    padding: 20rpx;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15rpx;
+    border: 2rpx solid #f0f0f0;
+  }
+  
+  .suggestion-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15rpx;
+  }
+  
+  .suggestion-icon {
+    font-size: 40rpx;
+    margin-right: 15rpx;
+  }
+  
+  .suggestion-info {
+    flex: 1;
+  }
+  
+  .suggestion-title {
+    font-size: 28rpx;
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 5rpx;
+  }
+  
+  .suggestion-description {
+    font-size: 24rpx;
+    color: #666;
+  }
+  
+  .activities-container {
+    margin-top: 10rpx;
+  }
+  
+  .activities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10rpx;
+  }
+  
+  .activity-tag {
+    background: linear-gradient(135deg, #4ec6b8, #44b3a5);
+    border-radius: 15rpx;
+    box-shadow: 0 2rpx 8rpx rgba(78, 198, 184, 0.3);
+    height: 40rpx;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12rpx;
+    box-sizing: border-box;
+  }
+  
+  .activity-text {
+    color: white;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    white-space: nowrap;
+  }
+  
+  /* 统计数据样式 */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15rpx;
+  }
+  
+  .stat-item {
+    padding: 20rpx;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15rpx;
+    border: 2rpx solid #f0f0f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .stat-item:hover, .stat-item:active {
+    background: rgba(78, 198, 184, 0.1);
+    transform: translateY(-2rpx);
+    box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .stat-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15rpx;
+  }
+  
+  .stat-icon {
+    font-size: 32rpx;
+    margin-right: 10rpx;
+  }
+  
+  .stat-label {
+    font-size: 24rpx;
+    color: #666;
+    font-weight: 500;
+  }
+  
+  /* 运动进度条 */
+  .exercise-progress {
+    grid-column: 1 / -1;
+  }
+  
+  .progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10rpx;
+  }
+  
+  .progress-bar {
+    height: 12rpx;
+    background: #f0f0f0;
+    border-radius: 6rpx;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4ec6b8, #44b3a5);
+    border-radius: 6rpx;
+    transition: width 0.6s ease;
+  }
+  
+  .progress-text {
+    font-size: 24rpx;
+    color: #4ec6b8;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  /* 计数显示 */
+  .count-display,
+  .rate-display,
+  .streak-display {
+    text-align: center;
+  }
+  
+  .count-number,
+  .rate-number,
+  .streak-number {
+    font-size: 48rpx;
+    font-weight: bold;
+    color: #4ec6b8;
+    display: block;
+  }
+  
+  .count-target {
+    font-size: 28rpx;
+    color: #999;
+  }
+  
+  .streak-unit {
+    font-size: 24rpx;
+    color: #666;
+  }
+  
+  /* 提醒设置样式 */
+  .reminders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15rpx;
+  }
+  
+  .reminder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15rpx;
+    border: 2rpx solid #f0f0f0;
+  }
+  
+  .reminder-info {
+    flex: 1;
+  }
+  
+  .reminder-title {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #333;
+    display: block;
+    margin-bottom: 5rpx;
+  }
+  
+  .reminder-time {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #4ec6b8;
+    display: block;
+    margin-bottom: 5rpx;
+  }
+  
+  .reminder-repeat {
+    font-size: 22rpx;
+    color: #666;
+  }
+  
+  .reminder-switch {
+    transform: scale(1.2);
+  }
+  
+  /* 弹窗样式 */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .modal-content {
+    background: white;
+    border-radius: 20rpx;
+    width: 600rpx;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+  }
+  
+  .modal-overlay.show .modal-content {
+    transform: scale(1);
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30rpx;
+    border-bottom: 2rpx solid #f0f0f0;
+  }
+  
+  .modal-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .modal-close {
+    font-size: 48rpx;
+    color: #999;
+    line-height: 1;
+  }
+  
+  .modal-body {
+    padding: 30rpx;
+  }
+  
+  .input-group {
+    margin-bottom: 30rpx;
+  }
+  
+  .input-label {
+    font-size: 28rpx;
+    color: #333;
+    display: block;
+    margin-bottom: 15rpx;
+    font-weight: 500;
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: 20rpx;
+    border: 2rpx solid #f0f0f0;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    background: #fafafa;
+    box-sizing: border-box;
+    height: 70rpx;
+    line-height: 30rpx;
+  }
+  
+  .input-field:focus {
+    border-color: #4ec6b8;
+    background: white;
+  }
+  
+  .modal-footer {
+    display: flex;
+    gap: 20rpx;
+    padding: 30rpx;
+    border-top: 2rpx solid #f0f0f0;
+  }
+  
+  .cancel-btn,
+  .confirm-btn {
+    flex: 1;
+    padding: 20rpx;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    border: none;
+  }
+  
+  .cancel-btn {
+    background: #f5f5f5;
+    color: #666;
+  }
+  
+  .confirm-btn {
+    background: linear-gradient(135deg, #4ec6b8, #44b3a5);
+    color: white;
+    box-shadow: 0 4rpx 12rpx rgba(78, 198, 184, 0.3);
+  }
+  
+  /* 动画效果 */
+  @keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    40%, 43% {
+      transform: translate3d(0, -8rpx, 0);
+    }
+    70% {
+      transform: translate3d(0, -4rpx, 0);
+    }
+    90% {
+      transform: translate3d(0, -2rpx, 0);
+    }
+  }
+  
+  .goal-item.completed {
+    animation: bounce 0.6s ease-in-out;
+  }
+  
+  /* 响应式设计 */
+  @media (max-width: 750rpx) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .exercise-progress {
+      grid-column: auto;
+    }
+  }

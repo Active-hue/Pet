@@ -1,0 +1,995 @@
+/* 页面容器样式 */
+.pets-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 160rpx;
+  }
+  
+  /* 自定义导航栏样式 */
+  .custom-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--status-bar-height, 44rpx) + 120rpx);
+    background: linear-gradient(180deg, #88f5e8 0%, #c3ddda 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 30rpx 10rpx 30rpx;
+    box-sizing: border-box;
+    z-index: 1000;
+  }
+  
+  .navbar-content {
+    display: flex;
+    align-items: center;
+  }
+  
+  .navbar-icons {
+    display: flex;
+    gap: 30rpx;
+  }
+  
+  .navbar-icon {
+    font-size: 40rpx;
+    color: rgba(51, 51, 51, 0.8);
+  }
+  
+  .category {
+      width: 100%;
+      padding-top: calc(var(--status-bar-height, 44rpx) + 140rpx + 20rpx);
+      box-sizing: border-box;
+      min-height: 100vh;
+    }
+    
+    /* 导航栏中的社区/关注按钮样式 */
+    .custom-navbar .shequ, 
+    .custom-navbar .guanzhu {
+        font-size: 32rpx;
+        color: #666;
+        padding: 8rpx 16rpx 12rpx 16rpx;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+    
+    .custom-navbar .shequ.active,
+    .custom-navbar .guanzhu.active {
+        font-size: 36rpx;
+        color: #333;
+        font-weight: bold;
+    }
+    
+    /* 下划线效果 */
+    .custom-navbar .shequ.active::after,
+    .custom-navbar .guanzhu.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40rpx;
+        height: 4rpx;
+        background-color: #333;
+        border-radius: 2rpx;
+    }
+    
+    .custom-navbar .guanzhu {
+        margin-left: 40rpx;
+    }
+    
+    
+    .topic {
+      width: 90%;
+      height: 50rpx;
+      margin: 0 auto;
+      margin-top: -20rpx;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .topic-left {
+      /* width: 200rpx; */
+      display: flex;
+      align-items: center;
+      /* margin-left: 30rpx; */ /* 移除左侧外边距，使其回到原位 */
+    }
+    
+    .topic-left .hottopic {
+      font-size: 29rpx;
+      /* padding-bottom: 10px; */ /* 移除此属性 */
+    }
+  
+    .topic-left .iconfont.icon-huoyan {
+      font-size: 40rpx;
+      margin-left: 15rpx; /* 增加与文字的左侧间距 */
+      margin-top: 0;
+      /* color: #ff6b6b; */
+    }
+  
+    .topic-left image {
+      width: 40rpx;
+      height: 40rpx;
+      margin-left: 10rpx;
+      margin-bottom: -10rpx;
+    }
+    
+    .gengduo {
+      font-size: 24rpx;
+      color: #505558;
+    }
+    
+    /* huadong */
+    .qa-slider {
+      padding: 15rpx 0;
+    }
+    
+    .scroll-container {
+      width: 100%;
+    }
+    
+    .card-list {
+      display: flex;
+      padding: 0 35rpx;
+    }
+    
+    .qa-card {
+      flex-shrink: 0;
+      width: 240rpx;
+      /* 进一步减小卡片宽度 */
+      height: 160rpx;
+      /* 进一步减小卡片高度 */
+      border-radius: 12rpx;
+      margin-right: 20rpx;
+      padding: 15rpx;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .qa-card:last-child {
+      margin-right: 15rpx;
+    }
+    
+    .card-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .card-title {
+      font-size: 28rpx;
+      /* 更小的标题字号 */
+      font-weight: bold;
+      margin-bottom: 8rpx;
+      color: #333;
+    }
+    
+    .card-desc {
+      font-size: 22rpx;
+      /* 更小的描述文字 */
+      color: #666;
+      line-height: 1.3;
+      /* flex: 1; */
+    }
+    
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      /* margin-top: 8rpx; */
+    }
+    
+    .user-avatars {
+      display: flex;
+      align-items: center;
+    }
+    
+    .avatar {
+      width: 32rpx;
+      /* 更小的头像 */
+      height: 32rpx;
+      border-radius: 50%;
+      border: 2rpx solid #fff;
+      margin-left: -8rpx;
+    }
+    
+    .avatar:first-child {
+      margin-left: 0;
+    }
+    
+    .participant-count {
+      font-size: 20rpx;
+      /* 更小的参与人数字号 */
+      color: #666;
+    }
+    
+    /* huadong */
+    .topic-bottom {
+      width: 95%;
+      height: 180rpx;
+      /* background-color: aquamarine; */
+      float: right;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25rpx;
+    }
+    
+    .topic-bottom .huati1 {
+      width: 270rpx;
+      height: 180rpx;
+      border-radius: 15rpx;
+    }
+    
+    .topic-bottom .huati2 {
+      width: 220rpx;
+      height: 180rpx;
+      border-radius: 15rpx;
+    }
+    
+    .topic-bottom .huati3 {
+      width: 100rpx;
+      height: 180rpx;
+      border-radius: 15rpx;
+    }
+    
+    .recommend {
+      width: 100%;
+      /* height: 450px; */
+      background-color: transparent;
+      margin-bottom: 20rpx; /* 添加底部间距 */
+    }
+  
+    .recommend navigator {
+      background-color: #ffffff;
+      box-shadow: 0 8rpx 32rpx 0 rgba(0, 0, 0, 0.1);
+      border-radius: 10rpx;
+      width: 90%; /* 模块宽度调整为90% */
+      margin: 20rpx auto; /* 自动居中并设置顶部/底部外边距 */
+      padding: 20rpx; /* 增加内部所有方向的内边距 */
+    }
+  
+    .recommend-top {
+      width: 90%;
+      height: 60rpx;
+      margin: 0 auto;
+      /* background-color: aqua; */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .recommend-top-left {
+      width: 200rpx;
+    }
+    
+    .faxian {
+      font-size: 25rpx;
+      color: #505558;
+      padding-left: 30rpx;
+    }
+    
+    .zuixin {
+      font-size: 22rpx;
+      color: #7ee3d7;
+      padding-right: 20rpx;
+    }
+    
+    .zuire {
+      font-size: 22rpx;
+    }
+    
+    .user-top {
+      /* width: 90%; */ /* 移除宽度限制 */
+      height: 80rpx;
+      /* background-color: aqua; */
+      /* margin: 0 auto; */ /* 移除自动居中 */
+      margin-top: 10rpx;
+      display: flex;
+    }
+    
+    .user-top image {
+      width: 70rpx;
+      height: 70rpx;
+      border-radius: 100%;
+    }
+    
+    .uxer-left {
+      display: flex;
+      flex-direction: column;
+      padding-left: 20rpx;
+    }
+    
+    .uxer-left .name {
+      font-size: 26rpx;
+    }
+    
+    .uxer-left .time {
+      font-size: 22rpx;
+      color: #505558;
+      padding-top: 7rpx;
+    }
+    
+    .user-right {
+      margin: auto;
+      margin-right: 10rpx;
+    }
+    
+    .user-right .guanzhu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #7ee3d7;
+      padding: 6rpx 16rpx;
+      color: #7ee3d7;
+      background-color: #ffffff;
+      border-radius: 18rpx;
+      font-size: 24rpx;
+      min-width: 80rpx;
+      height: 42rpx;
+      line-height: 5rpx;
+      box-sizing: border-box; 
+      transition: all 0.3s ease;
+    }
+    
+    .user-right .guanzhu.followed {
+      background-color: #7ee3d7;
+      color: white;
+      border-color: #7ee3d7;
+    }
+    
+    .content {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 10rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+    }
+    
+    .content-bottom {
+      margin-top: 10rpx;
+    }
+    
+    .content-bottom .neirong {
+      color: #9c9c9c;
+      font-size: 25rpx;
+    }
+    
+    .picture {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 0; /* 移除外边距 */
+      display: flex;
+      justify-content: space-between;
+      padding-top: 10rpx;
+    }
+    
+    .picture image {
+      width: 320rpx;
+      height: 290rpx;
+      border-radius: 15rpx;
+    }
+    
+    .seek {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 20rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+      display: flex;
+    }
+    
+    .seek-one {
+      width: 130rpx;
+      border: 1px solid white;
+      padding: 0rpx 8rpx;
+      background-color: #ece7fd;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .seek .iconfont {
+      color: #7E73FF;
+      font-size: 27rpx;
+    }
+    
+    .seek-name {
+      font-size: 20rpx;
+      color: #7E73FF;
+      margin-left: 5rpx;
+    }
+    
+    .seek-two {
+      margin-left: 20rpx;
+      width: 100rpx;
+      border: 1px solid white;
+      padding: 0rpx 5rpx;
+      background-color: #ece7fd;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .seek-three {
+      margin-left: 20rpx;
+      width: 190rpx;
+      border: 1px solid white;
+      padding: 0rpx 8rpx;
+      background-color: #fff2d8;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .seek-three .iconfont {
+      color: #f7c575;
+      font-size: 25rpx;
+    }
+    
+    .seek-three .seek-namee {
+      font-size: 22rpx;
+      color: #f7c575;
+      margin-left: 5rpx;
+    }
+    
+    .bottom {
+      /* width: 75%; */ /* 移除宽度限制 */
+      margin: 30rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+      display: flex;
+      justify-content: space-around;
+    }
+    
+    .bottom .order-itemm {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .bottom .iconfont2 {
+      font-size: 30rpx;
+    }
+    
+    .bottom text {
+      color: #8a8a8a;
+      font-size: 26rpx;
+      margin-left: 6rpx;
+    }
+    
+    .question {
+      /* height: 430rpx; */
+      width: 90%; /* 模块宽度调整为90% */
+      margin: 20rpx auto; /* 自动居中并设置顶部/底部外边距 */
+      background-color: #ffffff; /* 改为白色背景 */
+      border-radius: 10rpx; /* 统一圆角 */
+      box-shadow: 0 8rpx 32rpx 0 rgba(0, 0, 0, 0.1); /* 添加阴影 */
+      padding: 20rpx; /* 增加内部所有方向的内边距 */
+    }
+    
+    .question-top {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 0; /* 移除自动居中 */
+      padding-top: 0; /* 移除顶部内边距，让父元素的 padding 控制 */
+    }
+    
+    .question-top .wen {
+      border: 1px solid white;
+      padding: 5rpx 10rpx;
+      background-color: #ffc857;
+      border-radius: 15rpx;
+      color: white;
+    }
+    
+    .question-top .beikao {
+      padding-left: 15rpx;
+    }
+    
+    .question-two {
+      /* width: 90%; */ /* 移除宽度限制 */
+      height: 60rpx;
+      /* background-color: yellow; */
+      /* margin: 30rpx auto; */ /* 移除自动居中 */
+      margin-top: 30rpx;
+      display: flex;
+    }
+    
+    .question-two image {
+      width: 60rpx;
+      height: 60rpx;
+      border-radius: 100%;
+    }
+    
+    .question-two .question-two-qne {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* 改为从起始位置对齐 */
+      flex-grow: 1; /* 让它占据更多空间 */
+    }
+  
+    .question-two .feiyan {
+      margin: auto 15rpx;
+      font-size: 25rpx;
+      white-space: nowrap; /* 防止昵称换行 */
+    }
+  
+    .question-two .time {
+      /* margin-left: 425rpx; */ /* 移除固定左边距 */
+      margin-left: 20rpx; /* 设置一个小的左边距 */
+      color: #8a8a8a;
+      font-size: 24rpx;
+      white-space: nowrap; /* 防止时间换行 */
+    }
+    
+    .question-three {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 0; /* 移除自动居中 */
+    }
+    
+    .question-three .neirong {
+      color: #9c9c9c;
+      font-size: 25rpx;
+    }
+    
+    .question-four {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 20rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+      display: flex;
+    }
+    
+    .question-four .seek-two {
+      width: 100rpx;
+      border: 1px solid white;
+      padding: 0rpx 5rpx;
+      background-color: #ece7fd;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .question-four .seek-two .iconfont {
+      color: #7E73FF;
+      font-size: 27rpx;
+    }
+    
+    .question-four .seek-two .seek-name {
+      font-size: 20rpx;
+      color: #7E73FF;
+      margin-left: 5rpx;
+    }
+    
+    .question-four .seek-three {
+      margin-left: 20rpx;
+      width: 190rpx;
+      border: 1px solid white;
+      padding: 0rpx 8rpx;
+      background-color: #fff2d8;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .question-four .seek-three .iconfont {
+      color: #f7c575;
+      font-size: 25rpx;
+    }
+    
+    .question-four .seek-three .seek-namee {
+      font-size: 22rpx;
+      color: #f7c575;
+      margin-left: 5rpx;
+    }
+    
+    .question-five {
+      /* width: 75%; */ /* 移除宽度限制 */
+      margin: 30rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+      display: flex;
+      justify-content: space-around;
+    }
+    
+    .question-five .order-item {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .question-five .iconfont2 {
+      font-size: 30rpx;
+    }
+    
+    .question-five text {
+      color: #8a8a8a;
+      font-size: 26rpx;
+      margin-left: 6rpx;
+    }
+    
+    .recommend-two {
+      /* height: 400px; */
+      width: 90%; /* 模块宽度调整为90% */
+      background-color: #ffffff;
+      margin: 20rpx auto; /* 自动居中并设置顶部/底部外边距 */
+      box-shadow: 0 8rpx 32rpx 0 rgba(0, 0, 0, 0.1);
+      border-radius: 10rpx; /* 统一圆角 */
+      padding: 20rpx; /* 增加内部所有方向的内边距 */
+    }
+  
+    /* 移除之前错误的样式 */
+    .recommend-two .user {
+      background-color: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .recommend-two .user-top {
+      /* width: 90%; */ /* 移除宽度限制 */
+      height: 80rpx;
+      /* background-color: aqua; */
+      margin: 0; /* 移除自动居中 */
+      padding-top: 0; /* 移除顶部内边距，让父元素的 padding 控制 */
+      display: flex;
+    }
+    
+    .recommend-two .user-top image {
+      width: 70rpx;
+      height: 70rpx;
+      border-radius: 100%;
+    }
+    
+    .recommend-two .user-top .uxer-left {
+      display: flex;
+      flex-direction: column;
+      padding-left: 20rpx;
+    }
+    
+    .recommend-two .user-top .uxer-left .name {
+      font-size: 26rpx;
+    }
+    
+    .recommend-two .user-top .uxer-left .time {
+      font-size: 22rpx;
+      color: #505558;
+      padding-top: 7rpx;
+    }
+    
+    .recommend-two .user-top .user-right {
+      margin: auto;
+      margin-right: 10rpx;
+    }
+    
+    .recommend-two .contentt {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 10rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+    }
+    
+    .recommend-two .contentt .contentt-bottom {
+      margin-top: 10rpx;
+    }
+    
+    .recommend-two .contentt .contentt-bottom .neirongg {
+      color: #9c9c9c;
+      font-size: 25rpx;
+    }
+    
+    .recommend-two .pictures {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 20rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .recommend-two .pictures image {
+      width: 200rpx;
+      height: 200rpx;
+      border-radius: 15rpx;
+    }
+    
+    .recommend-two .pictures .picture-three {
+      position: relative;
+    }
+    
+    .recommend-two .pictures .picture-three .wenzi {
+      color: white;
+      font-size: 50rpx;
+      position: absolute;
+      left: 35%;
+      top: 35%;
+    }
+    
+    .recommend-two .seekk {
+      /* width: 90%; */ /* 移除宽度限制 */
+      margin: 20rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+      display: flex;
+    }
+    
+    .recommend-two .seekk .seekk-one {
+      width: 130rpx;
+      border: 1px solid white;
+      padding: 0rpx 8rpx;
+      background-color: #ece7fd;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .recommend-two .seekk .iconfont {
+      color: #7E73FF;
+      font-size: 27rpx;
+    }
+    
+    .recommend-two .seekk .seek-name {
+      font-size: 20rpx;
+      color: #7E73FF;
+      margin-left: 5rpx;
+    }
+    
+    .recommend-two .seekk .seekk-two {
+      margin-left: 20rpx;
+      width: 100rpx;
+      border: 1px solid white;
+      padding: 0rpx 5rpx;
+      background-color: #ece7fd;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .recommend-two .seekk .seekk-three {
+      margin-left: 20rpx;
+      width: 190rpx;
+      border: 1px solid white;
+      padding: 0rpx 8rpx;
+      background-color: #fff2d8;
+      text-align: center;
+      border-radius: 12rpx;
+    }
+    
+    .recommend-two .seekk .seekk-three .iconfont {
+      color: #f7c575;
+      font-size: 25rpx;
+    }
+    
+    .recommend-two .seekk .seekk-three .seekk-namee {
+      font-size: 22rpx;
+      color: #f7c575;
+      margin-left: 5rpx;
+    }
+    
+    .recommend-two .bottom {
+      /* width: 75%; */ /* 移除宽度限制 */
+      margin: 30rpx 0; /* 调整垂直外边距，移除水平自动居中 */
+      display: flex;
+      justify-content: space-around;
+    }
+    
+    .recommend-two .bottom .order-itemm {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .recommend-two .bottom .iconfont2 {
+      font-size: 30rpx;
+    }
+    
+    .recommend-two .bottom text {
+      color: #8a8a8a;
+      font-size: 26rpx;
+      margin-left: 6rpx;
+    }
+  
+    .followed-item {
+      background-color: #ffffff;
+      box-shadow: 0 8rpx 32rpx 0 rgba(0, 0, 0, 0.1);
+      border-radius: 10rpx;
+      width: 90%;
+      margin: 20rpx auto;
+      padding: 20rpx;
+    }
+  
+    .followed-container {
+      /* 移除之前的外边距，让 .followed-item 的 margin 控制 */
+      margin: 0;
+    }
+    
+    /* 调整 .followed-item 内部的元素样式，使其不再有宽度和水平外边距的限制 */
+    .followed-item .user-top,
+    .followed-item .content,
+    .followed-item .picture,
+    .followed-item .seek,
+    .followed-item .bottom,
+    .followed-item .question-top,
+    .followed-item .question-two,
+    .followed-item .question-three,
+    .followed-item .question-four,
+    .followed-item .question-five {
+      width: auto; /* 恢复自动宽度 */
+      margin-left: 0; /* 移除水平外边距 */
+      margin-right: 0; /* 移除水平外边距 */
+      padding-left: 0; /* 移除内边距 */
+      padding-right: 0; /* 移除内边距 */
+    }
+  
+    .followed-item .user-top {
+      padding-top: 0; /* 让父元素的padding控制 */
+    }
+  
+    .followed-item .question-two {
+      margin-top: 30rpx;
+      padding-top: 0;
+    }
+  
+    .followed-item .question-top {
+      padding-top: 0;
+    }
+  
+    .followed-item .question-three {
+      margin: 0;
+    }
+  
+    .followed-item .question-four {
+      margin: 20rpx 0;
+    }
+  
+     .followed-item .question-five {
+       margin: 30rpx 0;
+     }
+
+/* 右下角浮动添加按钮 */
+/* 动态帖子样式 */
+.dynamic-post {
+  background-color: #ffffff;
+  box-shadow: 0 8rpx 32rpx 0 rgba(0, 0, 0, 0.1);
+  border-radius: 10rpx;
+  width: 90%;
+  margin: 20rpx auto;
+  padding: 20rpx;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin: 20rpx 0;
+  padding: 0;
+}
+
+.tag-item-display {
+  padding: 4rpx 12rpx;
+  background: #c9faf4;
+  border-radius: 12rpx;
+  border: 1rpx solid #c9faf4;
+  display: flex;
+  align-items: center;
+}
+
+.tag-item-display .iconfont {
+  font-size: 22rpx;
+  color: #4ECDC4;
+  margin-right: 4rpx;
+}
+
+.tag-text-display {
+  font-size: 22rpx;
+  color: #4ECDC4;
+  font-weight: 500;
+}
+
+.floating-add-btn {
+  position: fixed;
+  right: 60rpx;
+  bottom: 200rpx;
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #98f2e7, #4ec6b8);
+  border-radius: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8rpx 20rpx rgba(152, 242, 231, 0.3);
+  z-index: 100;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: white;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* 帖子菜单按钮样式 */
+.post-menu-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.post-menu-btn:active {
+  background-color: #f0f0f0;
+}
+
+.post-menu-btn .iconfont {
+  font-size: 32rpx;
+  color: #666666;
+}
+
+/* 删除弹窗样式 */
+.delete-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.delete-modal {
+  width: 600rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  animation: modalShow 0.3s ease-out;
+}
+
+@keyframes modalShow {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  padding: 40rpx 40rpx 20rpx 40rpx;
+  text-align: center;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.modal-content {
+  padding: 40rpx;
+  text-align: center;
+}
+
+.modal-text {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  transition: background-color 0.2s ease;
+}
+
+.cancel-btn {
+  color: #666666;
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.cancel-btn:active {
+  background-color: #f8f8f8;
+}
+
+.confirm-btn {
+  color: #ff4444;
+  font-weight: 600;
+}
+
+.confirm-btn:active {
+  background-color: #fff5f5;
+}

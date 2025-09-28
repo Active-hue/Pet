@@ -1,0 +1,473 @@
+/* 现代化TabBar容器 */
+.modern-tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 110rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10rpx 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 999;
+    background: #ffffff;
+    border-top: 1rpx solid rgba(0,0,0,0.08);
+    /* 防止初始化闪烁并强制GPU加速 */
+    opacity: 1;
+    visibility: visible;
+    transform: translateZ(0);
+    will-change: transform;
+    /* 强制重新渲染 */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  
+  /* 移除TabBar背景动画，避免影响整体 */
+  
+  /* 底部发光效果 */
+  /* 移除发光与指示条以贴近原样式 */
+  
+  /* Tab项目 */
+  .modern-tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s ease-out; /* 缩短过渡时间，使状态切换更即时 */
+    padding: 8rpx 0;
+    /* 强制GPU加速 */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  /* 移除过度的背景涟漪效果，专注于图标跳动 */
+  
+  /* 中心项目特殊布局 */
+  .center-item {
+    margin-top: -30rpx;
+  }
+  
+  /* 中心圆形按钮 */
+  .center-button {
+    position: relative;
+    width: 120rpx;
+    height: 120rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .center-button-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+    border-radius: 50%;
+    box-shadow: 0 8rpx 32rpx rgba(59, 130, 246, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+  
+  .center-button-bg::before {
+    content: '';
+    position: absolute;
+    inset: 4rpx;
+    background: linear-gradient(135deg, #1E40AF 0%, #7C3AED 100%);
+    border-radius: 50%;
+  }
+  
+  /* Exchange图标 */
+  .exchange-icon {
+    position: relative;
+    width: 48rpx;
+    height: 48rpx;
+    z-index: 2;
+  }
+  
+  .exchange-line {
+    position: absolute;
+    background: white;
+    border-radius: 2rpx;
+    transition: all 0.3s ease;
+  }
+  
+  .line1 {
+    top: 18rpx;
+    left: 8rpx;
+    width: 32rpx;
+    height: 4rpx;
+    transform: rotate(-20deg);
+  }
+  
+  .line1::after {
+    content: '';
+    position: absolute;
+    right: -2rpx;
+    top: -4rpx;
+    width: 0;
+    height: 0;
+    border-left: 8rpx solid white;
+    border-top: 6rpx solid transparent;
+    border-bottom: 6rpx solid transparent;
+  }
+  
+  .line2 {
+    top: 26rpx;
+    left: 8rpx;
+    width: 32rpx;
+    height: 4rpx;
+    transform: rotate(20deg);
+  }
+  
+  .line2::before {
+    content: '';
+    position: absolute;
+    left: -2rpx;
+    top: -4rpx;
+    width: 0;
+    height: 0;
+    border-right: 8rpx solid white;
+    border-top: 6rpx solid transparent;
+    border-bottom: 6rpx solid transparent;
+  }
+  
+  /* Exchange按钮弹动动画 */
+  .exchange-bounce .center-button {
+    animation: exchangeBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  @keyframes exchangeBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.85); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  /* 普通图标容器 */
+  .tab-icon-container {
+    position: relative;
+    width: 56rpx;
+    height: 56rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8rpx;
+  }
+  
+  /* 位图图标（兼容所有机型） */
+  .tab-bitmap {
+    width: 48rpx;
+    height: 48rpx;
+    transition: all 0.15s ease-out; /* 大幅缩短过渡时间 */
+    will-change: transform, filter, opacity;
+    opacity: 0.6;
+    /* 强制GPU加速 */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* 首页动画图标样式 */
+  .home-animated {
+    transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+
+  .home-animated.home-active {
+    animation: homeIconPulse 2s infinite ease-in-out;
+  }
+
+  /* 首页图标脉冲动画 */
+  @keyframes homeIconPulse {
+    0%, 100% {
+      transform: scale(1.2) translateY(-6rpx);
+    }
+    50% {
+      transform: scale(1.3) translateY(-8rpx);
+    }
+  }
+
+  /* 首页图标呼吸光效 */
+  .modern-tab-item:first-child.active .icon-glow {
+    animation: homeGlow 2s infinite ease-in-out;
+  }
+
+  @keyframes homeGlow {
+    0%, 100% {
+      box-shadow: 0 0 20rpx rgba(126,115,255,0.3);
+    }
+    50% {
+      box-shadow: 0 0 30rpx rgba(126,115,255,0.6);
+    }
+  }
+  
+  .modern-tab-item.active .tab-bitmap {
+    transform: scale(1.2) translateY(-6rpx);
+    filter: drop-shadow(0 6rpx 12rpx rgba(126,115,255,0.3)) 
+            brightness(1.1) 
+            saturate(1.2) 
+            hue-rotate(5deg);
+    opacity: 1;
+  }
+  
+  .modern-tab-item.active .tab-bitmap.bounce-animation {
+    /* 跳动动画时不应用常规的激活样式 */
+    transform: none !important;
+    filter: none !important;
+  }
+  
+  /* 首页图标特殊效果 */
+  .modern-tab-item:first-child .tab-bitmap {
+    position: relative;
+  }
+  
+  .modern-tab-item:first-child.active .tab-bitmap {
+    transform: scale(1.15) translateY(-4rpx);
+    filter: drop-shadow(0 6rpx 12rpx rgba(126,115,255,0.3)) brightness(1.1);
+  }
+  
+  .modern-tab-item:first-child.active .tab-bitmap.bounce-animation {
+    /* 跳动动画时覆盖常规样式 */
+    transform: none !important;
+    filter: none !important;
+  }
+  
+  /* 移除额外效果，专注于图标跳动 */
+  
+  /* 首页跳动动画 - 精简版本，只有图标本身跳动 */
+  .tab-bitmap.bounce-animation {
+    animation: simpleBounceIcon 0.5s ease-out !important;
+    transform-origin: center center !important;
+    z-index: 999 !important;
+  }
+  
+  @keyframes simpleBounceIcon {
+    0% { 
+      transform: translateY(0) scale(1.0); 
+    }
+    50% { 
+      transform: translateY(-15rpx) scale(1.1); 
+    }
+    100% { 
+      transform: translateY(0) scale(1.0); 
+    }
+  }
+  
+  @keyframes pulseGlow {
+    0% { 
+      opacity: 0; 
+      transform: scale(1); 
+    }
+    50% { 
+      opacity: 0.8; 
+      transform: scale(1.5); 
+    }
+    100% { 
+      opacity: 0; 
+      transform: scale(2.0); 
+    }
+  }
+  
+  /* 移除光环效果，保持简洁 */
+  
+  /* 旧的 SVG 绘制方案已移除，改用位图，避免 cover-view 兼容问题 */
+  
+  /* 移除图标光晕动画，避免视觉干扰 */
+  .icon-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(126,115,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  
+  /* Home图标 - 使用CSS绘制 */
+  .home-icon {
+    position: relative;
+    background: #6B7280;
+    transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+    border-radius: 8rpx;
+  }
+  
+  .home-icon::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 14rpx solid transparent;
+    border-right: 14rpx solid transparent;
+    border-bottom: 12rpx solid white;
+  }
+  
+  .home-icon::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20rpx;
+    height: 16rpx;
+    background: white;
+  }
+  
+  .modern-tab-item.active .home-icon {
+    background: #3B82F6;
+  }
+  
+  /* Wallet图标 - 使用CSS绘制 */
+  .wallet-icon {
+    position: relative;
+    background: #6B7280;
+    transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+    border-radius: 8rpx;
+  }
+  
+  .wallet-icon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28rpx;
+    height: 20rpx;
+    background: white;
+    border-radius: 4rpx;
+    border: 3rpx solid white;
+  }
+  
+  .wallet-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 8rpx;
+    transform: translateY(-50%);
+    width: 8rpx;
+    height: 8rpx;
+    background: white;
+    border-radius: 50%;
+  }
+  
+  .modern-tab-item.active .wallet-icon {
+    background: #3B82F6;
+  }
+  
+  /* Markets图标 - 使用CSS绘制 */
+  .markets-icon {
+    position: relative;
+    background: #6B7280;
+    transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+    border-radius: 8rpx;
+  }
+  
+  .markets-icon::before {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    left: 20%;
+    width: 8rpx;
+    height: 12rpx;
+    background: white;
+    border-radius: 1rpx;
+  }
+  
+  .markets-icon::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    right: 20%;
+    width: 8rpx;
+    height: 20rpx;
+    background: white;
+    border-radius: 1rpx;
+  }
+  
+  .markets-middle {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8rpx;
+    height: 16rpx;
+    background: white;
+    border-radius: 1rpx;
+  }
+  
+  .modern-tab-item.active .markets-icon {
+    background: #3B82F6;
+  }
+  
+  /* Profile图标 - 使用CSS绘制 */
+  .profile-icon {
+    position: relative;
+    background: #6B7280;
+    transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+    border-radius: 8rpx;
+  }
+  
+  .profile-icon::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12rpx;
+    height: 12rpx;
+    background: white;
+    border-radius: 50%;
+  }
+  
+  .profile-icon::after {
+    content: '';
+    position: absolute;
+    bottom: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24rpx;
+    height: 16rpx;
+    background: white;
+    border-radius: 12rpx 12rpx 0 0;
+  }
+  
+  .modern-tab-item.active .profile-icon {
+    background: #3B82F6;
+  }
+  
+  /* 文字标签 */
+  .tab-label {
+    font-size: 24rpx;
+    font-weight: 500;
+    transition: all 0.15s ease-out; /* 大幅缩短过渡时间 */
+    margin-top: 4rpx;
+    opacity: 0.6;
+    /* 强制GPU加速 */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  .modern-tab-item.active .tab-label {
+    transform: scale(1.08) translateY(-2rpx);
+    font-weight: 600;
+    opacity: 1;
+    text-shadow: 0 2rpx 4rpx rgba(126,115,255,0.2);
+  }
+  
+  
+  /* Tab项目悬停效果增强 - 合并到上面的定义中 */
+  
+  .modern-tab-item:not(.active):hover {
+    transform: translateY(-2rpx);
+  }
+  
+  .modern-tab-item:not(.active):hover .tab-bitmap {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+  
+  .modern-tab-item:not(.active):hover .tab-label {
+    opacity: 0.8;
+  }
+  

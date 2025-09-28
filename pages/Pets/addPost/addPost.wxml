@@ -1,0 +1,120 @@
+<!--pages/Pets/addPost/addPost.wxml-->
+<view class="addpost-container">
+  <scroll-view class="content-scroll" scroll-y="true" enhanced="true">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.name}}</text>
+        <text class="user-desc">分享你的宠物故事</text>
+      </view>
+    </view>
+
+    <!-- 内容输入区域 -->
+    <view class="input-section">
+      <view class="input-header">
+        <text class="section-icon">✏️</text>
+        <text class="section-title">写点什么...</text>
+      </view>
+      <view class="text-input-area">
+        <textarea 
+          class="content-input" 
+          placeholder="记录你和毛孩子的美好时光，分享养宠心得，或是寻求帮助..."
+          placeholder-class="input-placeholder"
+          value="{{postContent}}"
+          bindinput="onContentInput"
+          maxlength="500"
+          auto-height
+          show-confirm-bar="false"
+        ></textarea>
+        <view class="char-count {{postContent.length > 450 ? 'warning' : ''}}">
+          {{postContent.length}}/500
+        </view>
+      </view>
+    </view>
+
+    <!-- 图片上传区域 -->
+    <view class="upload-section">
+      <view class="section-header">
+        <text class="section-icon">📷</text>
+        <text class="section-title">添加图片</text>
+        <text class="section-count" wx:if="{{imageList.length > 0}}">({{imageList.length}}/9)</text>
+      </view>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{imageList}}" wx:key="index">
+          <image class="uploaded-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">
+            <text class="delete-icon">×</text>
+          </view>
+        </view>
+        <view class="add-image-btn" wx:if="{{imageList.length < 9}}" bindtap="chooseImage">
+          <view class="add-icon">+</view>
+          <text class="add-text">添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标签选择区域 -->
+    <view class="tag-section">
+      <view class="section-header">
+        <text class="section-icon">🏷️</text>
+        <text class="section-title">选择标签</text>
+        <text class="section-subtitle">让更多人看到你的内容</text>
+      </view>
+      <view class="tag-grid">
+        <view 
+          class="tag-item {{item.selected ? 'selected' : ''}}" 
+          wx:for="{{tagList}}" 
+          wx:key="id"
+          bindtap="toggleTag"
+          data-index="{{index}}"
+        >
+          <text class="tag-text">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 隐私设置 -->
+    <view class="privacy-section">
+      <view class="section-header">
+        <text class="section-icon">⚙️</text>
+        <text class="section-title">隐私设置</text>
+      </view>
+      <view class="setting-list">
+        <view class="setting-item">
+          <view class="setting-info">
+            <text class="setting-label">开启评论</text>
+            <text class="setting-desc">允许其他用户评论你的帖子</text>
+          </view>
+          <switch class="setting-switch" checked="{{allowComments}}" bindchange="onCommentSwitchChange"></switch>
+        </view>
+        <view class="setting-item">
+          <view class="setting-info">
+            <text class="setting-label">开启转发</text>
+            <text class="setting-desc">允许其他用户转发你的帖子</text>
+          </view>
+          <switch class="setting-switch" checked="{{allowShare}}" bindchange="onShareSwitchChange"></switch>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位空间 -->
+    <view class="bottom-placeholder"></view>
+  </scroll-view>
+
+  <!-- 底部发布按钮 -->
+  <view class="bottom-bar">
+    <view class="publish-status" wx:if="{{!canPublish}}">
+      <text class="status-text">{{postContent.length > 0 || imageList.length > 0 ? '内容准备中...' : '添加内容或图片后即可发布'}}</text>
+    </view>
+    <button 
+      class="publish-btn {{canPublish ? 'active' : 'disabled'}}" 
+      bindtap="publishPost" 
+      disabled="{{!canPublish}}"
+      hover-class="btn-hover"
+    >
+      <text class="btn-icon" wx:if="{{canPublish}}">🚀</text>
+      <text class="btn-text">{{canPublish ? '发布' : '发布'}}</text>
+    </button>
+  </view>
+</view>

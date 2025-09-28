@@ -1,0 +1,58 @@
+<!--pages/Profile/Family/Family.wxml-->
+<view class="family-container">
+  <!-- 温馨提示 -->
+  <view class="tip-card">
+    <view class="tip-header">
+      <view class="tip-icon"></view>
+      <text class="tip-title">温馨提示</text>
+    </view>
+    <view class="tip-content">
+      <text>一起养宠物的人为家人，可以添加记录和提醒</text>
+      <text>喜欢宠物的可以成为亲友，亲友可以对记录点赞评论</text>
+    </view>
+  </view>
+
+  <!-- 家庭成员列表 -->
+  <view class="members-list" wx:if="{{familyMembers.length > 0}}">
+    <view wx:for="{{familyMembers}}" wx:key="id" class="member-item" data-pet-id="{{item.id}}" bindtap="onMemberTap">
+      <view class="member-avatar">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" class="avatar-img"></image>
+        <view wx:else class="default-avatar">
+          <view class="avatar-placeholder"></view>
+        </view>
+      </view>
+      <view class="member-info">
+        <view class="stats-container">
+          <view class="info-item">
+            <text class="count">{{item.coOwners}}</text>
+            <text class="label">共养家人</text>
+          </view>
+          <view class="divider"></view>
+          <view class="info-item">
+            <text class="count">{{item.friendGroups}}</text>
+            <text class="label">亲友团</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无宠物提示 -->
+  <view class="no-pets-tip" wx:if="{{familyMembers.length === 0}}">
+    <image class="no-pets-icon" src="https://i.mji.rip/2025/09/07/26be4fa8ee3036c3df9f2ce0685f4224.png" mode="aspectFit"></image>
+    <text class="no-pets-text">还没有添加宠物</text>
+    <text class="no-pets-desc">请先添加宠物后再查看家庭成员</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons">
+    <view class="invite-btn family-btn" bindtap="inviteFamily">
+      <text class="btn-text">邀请家人</text>
+      <text class="btn-subtitle">(所有宠物)</text>
+    </view>
+    <view class="invite-btn friends-btn" bindtap="inviteFriends">
+      <text class="btn-text">邀请亲友</text>
+      <text class="btn-subtitle">(所有宠物)</text>
+    </view>
+  </view>
+</view>

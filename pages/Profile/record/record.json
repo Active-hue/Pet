@@ -1,0 +1,6 @@
+{
+    "usingComponents": {},
+    "navigationBarTitleText": "宠物记录",
+    "enablePullDownRefresh": true,
+    "backgroundColor": "#f8f9fa"
+  }

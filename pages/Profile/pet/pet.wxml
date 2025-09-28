@@ -1,0 +1,110 @@
+<!--pages/Profile/pet/pet.wxml-->
+<view class="container">
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 'mine' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="mine"
+    >
+      我的
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'followed' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="followed"
+    >
+      关注
+    </view>
+    <view 
+      class="tab-underline"
+      style="left: {{underlineLeft}}px; width: {{underlineWidth}}px;"
+    ></view>
+  </view>
+
+  <!-- 当没有宠物时显示空状态 -->
+  <view 
+    class="content-section"
+    wx:if="{{(currentTab === 'mine' && minePets.length === 0) || (currentTab === 'followed' && followedPets.length === 0)}}"
+  >
+    <image 
+      class="empty-pet-image"
+      src="https://i.mji.rip/2025/09/07/26be4fa8ee3036c3df9f2ce0685f4224.png" 
+      mode="aspectFit"
+    ></image>
+    <text class="empty-pet-text">{{currentTab === 'mine' ? '暂无宠物' : '暂无关注宠物'}}</text>
+  </view>
+
+  <!-- 显示宠物列表 -->
+  <view class="pets-list" wx:if="{{currentTab === 'mine' && minePets.length > 0}}">
+    <view wx:for="{{minePets}}" wx:key="id" class="pet-card">
+      <view class="pet-card-top">
+        <image class="pet-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="pet-info">
+          <view class="pet-name">{{item.name}}</view>
+          <view class="pet-subtitle">{{item.breed}}</view>
+        </view>
+        <view class="pet-arrow">></view>
+      </view>
+      <view class="pet-card-divider"></view>
+      <view class="pet-card-bottom">
+      <navigator url="/pages/Profile/Family/Family">
+        <view class="enter-home-btn">
+          进入家庭
+        </view>
+      </navigator>
+        
+        <view class="more-options" bindtap="showPetOptions" data-pet-id="{{item.id}}">
+          <text class="dots">⋯</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 显示关注的宠物列表 -->
+  <view class="pets-list" wx:if="{{currentTab === 'followed' && followedPets.length > 0}}">
+    <view wx:for="{{followedPets}}" wx:key="id" class="pet-card">
+      <view class="pet-card-top">
+        <image class="pet-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="pet-info">
+          <view class="pet-name">{{item.name}}</view>
+          <view class="pet-subtitle">{{item.breed}}</view>
+        </view>
+        <view class="pet-arrow">></view>
+      </view>
+      <view class="pet-card-divider"></view>
+      <view class="pet-card-bottom">
+        <view class="enter-home-btn">
+          进入家庭
+        </view>
+        <view class="more-options" bindtap="showPetOptions" data-pet-id="{{item.id}}">
+          <text class="dots">⋯</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加宠物按钮 -->
+  <view class="add-pet-section" wx:if="{{currentTab === 'mine'}}">
+    <button class="add-pet-btn" bindtap="navigateToAddPet">
+      添加宠物
+    </button>
+  </view>
+
+  <!-- 底部操作弹窗 -->
+  <view class="action-sheet-mask" wx:if="{{showActionSheet}}" bindtap="hideActionSheet"></view>
+  <view class="action-sheet" wx:if="{{showActionSheet}}">
+    <view class="action-sheet-content">
+      <view class="action-item" bindtap="editPetProfile">
+        <view class="action-icon edit-icon">✎</view>
+        <text class="action-text">编辑档案</text>
+      </view>
+      <view class="action-item" bindtap="deletePetProfile">
+        <view class="action-icon delete-icon">🗑</view>
+        <text class="action-text">删除档案</text>
+      </view>
+    </view>
+    <view class="action-cancel" bindtap="hideActionSheet">
+      <text>取消</text>
+    </view>
+  </view>
+</view>

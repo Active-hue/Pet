@@ -1,0 +1,340 @@
+<!--pages/Profile/Setting/Setting.wxml-->
+<view class="setting-container {{themeClass}}">
+  <!-- 顶部用户信息区域 -->
+  <view class="user-section">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+    <view class="user-info">
+      <text class="username">{{userInfo.username}}</text>
+      <text class="user-id">ID: {{userInfo.username}}</text>
+    </view>
+  </view>
+
+  <!-- 通知设置 -->
+  <view class="setting-section">
+    <view class="section-title">
+      <text class="title-icon">🔔</text>
+      <text class="title-text">通知设置</text>
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">推送通知</text>
+        <text class="item-desc">接收应用推送消息</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{notificationSettings.pushNotifications}}"
+        data-type="pushNotifications"
+        bindchange="onNotificationSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">声音提醒</text>
+        <text class="item-desc">通知时播放提示音</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{notificationSettings.soundEnabled}}"
+        data-type="soundEnabled"
+        bindchange="onNotificationSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">震动提醒</text>
+        <text class="item-desc">通知时手机震动</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{notificationSettings.vibrationEnabled}}"
+        data-type="vibrationEnabled"
+        bindchange="onNotificationSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">喂食提醒</text>
+        <text class="item-desc">定时提醒宠物喂食</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{notificationSettings.feedReminder}}"
+        data-type="feedReminder"
+        bindchange="onNotificationSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">健康提醒</text>
+        <text class="item-desc">宠物健康检查提醒</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{notificationSettings.healthReminder}}"
+        data-type="healthReminder"
+        bindchange="onNotificationSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">用药提醒</text>
+        <text class="item-desc">宠物用药时间提醒</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{notificationSettings.medicineReminder}}"
+        data-type="medicineReminder"
+        bindchange="onNotificationSwitchChange"
+      />
+    </view>
+  </view>
+
+  <!-- 隐私设置 -->
+  <view class="setting-section">
+    <view class="section-title">
+      <text class="title-icon">🔒</text>
+      <text class="title-text">隐私设置</text>
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">公开资料</text>
+        <text class="item-desc">允许其他用户查看我的资料</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{privacySettings.profileVisible}}"
+        data-type="profileVisible"
+        bindchange="onPrivacySwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">公开宠物信息</text>
+        <text class="item-desc">在社区中展示我的宠物</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{privacySettings.petsVisible}}"
+        data-type="petsVisible"
+        bindchange="onPrivacySwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">位置信息</text>
+        <text class="item-desc">允许应用获取位置信息</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{privacySettings.locationVisible}}"
+        data-type="locationVisible"
+        bindchange="onPrivacySwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">允许搜索</text>
+        <text class="item-desc">允许其他用户搜索到我</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{privacySettings.allowSearch}}"
+        data-type="allowSearch"
+        bindchange="onPrivacySwitchChange"
+      />
+    </view>
+  </view>
+
+  <!-- 通用设置 -->
+  <view class="setting-section">
+    <view class="section-title">
+      <text class="title-icon">⚙️</text>
+      <text class="title-text">通用设置</text>
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">自动保存</text>
+        <text class="item-desc">自动保存草稿和数据</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{generalSettings.autoSave}}"
+        data-type="autoSave"
+        bindchange="onGeneralSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">数据同步</text>
+        <text class="item-desc">在不同设备间同步数据</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{generalSettings.dataSync}}"
+        data-type="dataSync"
+        bindchange="onGeneralSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">高清图片</text>
+        <text class="item-desc">上传和显示高质量图片</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{generalSettings.highQualityImages}}"
+        data-type="highQualityImages"
+        bindchange="onGeneralSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-info">
+        <text class="item-title">暗色模式</text>
+        <text class="item-desc">使用深色主题</text>
+      </view>
+      <switch 
+        class="setting-switch" 
+        checked="{{generalSettings.darkMode}}"
+        data-type="darkMode"
+        bindchange="onGeneralSwitchChange"
+      />
+    </view>
+    
+    <view class="setting-item arrow" bindtap="showLanguageSelector">
+      <view class="item-info">
+        <text class="item-title">语言设置</text>
+        <text class="item-desc">{{generalSettings.language === 'zh-CN' ? '简体中文' : generalSettings.language === 'zh-TW' ? '繁體中文' : 'English'}}</text>
+      </view>
+      <text class="arrow-icon">></text>
+    </view>
+  </view>
+
+  <!-- 应用设置 -->
+  <view class="setting-section">
+    <view class="section-title">
+      <text class="title-icon">📱</text>
+      <text class="title-text">应用设置</text>
+    </view>
+    
+    <view class="setting-item arrow" bindtap="clearCache">
+      <view class="item-info">
+        <text class="item-title">清除缓存</text>
+        <text class="item-desc">清理应用缓存数据</text>
+      </view>
+      <text class="arrow-icon">></text>
+    </view>
+    
+    <view class="setting-item arrow" bindtap="checkUpdate">
+      <view class="item-info">
+        <text class="item-title">检查更新</text>
+        <text class="item-desc">当前版本 {{appInfo.version}}</text>
+      </view>
+      <text class="arrow-icon">></text>
+    </view>
+  </view>
+
+  <!-- 帮助与支持 -->
+  <view class="setting-section">
+    <view class="section-title">
+      <text class="title-icon">❓</text>
+      <text class="title-text">帮助与支持</text>
+    </view>
+    
+    <view class="setting-item arrow" bindtap="feedback">
+      <view class="item-info">
+        <text class="item-title">意见反馈</text>
+        <text class="item-desc">告诉我们您的建议</text>
+      </view>
+      <text class="arrow-icon">></text>
+    </view>
+    
+    <view class="setting-item arrow" bindtap="aboutUs">
+      <view class="item-info">
+        <text class="item-title">关于我们</text>
+        <text class="item-desc">了解应用信息</text>
+      </view>
+      <text class="arrow-icon">></text>
+    </view>
+    
+    <view class="setting-item arrow" bindtap="privacyPolicy">
+      <view class="item-info">
+        <text class="item-title">隐私政策</text>
+        <text class="item-desc">查看隐私政策</text>
+      </view>
+      <text class="arrow-icon">></text>
+    </view>
+    
+    <view class="setting-item arrow" bindtap="userAgreement">
+      <view class="item-info">
+        <text class="item-title">用户协议</text>
+        <text class="item-desc">查看用户协议</text>
+      </view>
+      <text class="arrow-icon">></text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="showLogoutConfirm">退出登录</button>
+  </view>
+
+  <!-- 语言选择弹窗 -->
+  <view class="modal-overlay" wx:if="{{showLanguageModal}}" bindtap="closeLanguageModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">选择语言</view>
+      <view class="language-list">
+        <view 
+          class="language-item {{generalSettings.language === item.value ? 'selected' : ''}}"
+          wx:for="{{languageOptions}}"
+          wx:key="value"
+          data-value="{{item.value}}"
+          bindtap="selectLanguage"
+        >
+          <text class="language-label">{{item.label}}</text>
+          <text class="check-icon" wx:if="{{generalSettings.language === item.value}}">✓</text>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <button class="modal-btn cancel-btn" bindtap="closeLanguageModal">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 清除缓存确认弹窗 -->
+  <view class="modal-overlay" wx:if="{{showClearCacheModal}}">
+    <view class="modal-content">
+      <view class="modal-title">清除缓存</view>
+      <view class="modal-message">确定要清除应用缓存吗？此操作不会删除您的个人数据。</view>
+      <view class="modal-actions">
+        <button class="modal-btn cancel-btn" bindtap="cancelClearCache">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="confirmClearCache">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录确认弹窗 -->
+  <view class="modal-overlay" wx:if="{{showLogoutModal}}">
+    <view class="modal-content">
+      <view class="modal-title">退出登录</view>
+      <view class="modal-message">确定要退出当前账号吗？</view>
+      <view class="modal-actions">
+        <button class="modal-btn cancel-btn" bindtap="cancelLogout">取消</button>
+        <button class="modal-btn confirm-btn logout" bindtap="confirmLogout">退出</button>
+      </view>
+    </view>
+  </view>
+</view>

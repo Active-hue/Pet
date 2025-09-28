@@ -1,0 +1,96 @@
+/* pages/Profile/Knowledge/Knowledge.wxss */
+
+.knowledge-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20rpx;
+}
+
+/* 知识列表 */
+.knowledge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.knowledge-item {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.knowledge-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.12);
+}
+
+.knowledge-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.knowledge-info {
+  flex: 1;
+  margin-right: 24rpx;
+}
+
+.knowledge-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+}
+
+.pet-type-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.title-text {
+  flex: 1;
+}
+
+.knowledge-description {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.knowledge-image-container {
+  flex-shrink: 0;
+}
+
+.knowledge-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background: #f0f0f0;
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 400px) {
+  .knowledge-item {
+    padding: 24rpx;
+  }
+  
+  .knowledge-title {
+    font-size: 30rpx;
+  }
+  
+  .knowledge-description {
+    font-size: 24rpx;
+  }
+  
+  .knowledge-image {
+    width: 100rpx;
+    height: 100rpx;
+  }
+}

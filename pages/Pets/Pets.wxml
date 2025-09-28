@@ -1,0 +1,428 @@
+<view class="pets-container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <text class="shequ {{currentTab === 'community' ? 'active' : ''}}" bindtap="switchTab" data-tab="community">社区</text>
+      <text class="guanzhu {{currentTab === 'followed' ? 'active' : ''}}" bindtap="switchTab" data-tab="followed">关注</text>
+    </view>
+    <view class="navbar-icons">
+      <text class="iconfont icon-shezh navbar-icon"></text>
+      <text class="iconfont icon-sousu navbar-icon"></text>
+    </view>
+  </view>
+
+  <view class="category">
+
+    <block wx:if="{{currentTab === 'community'}}">
+      <view class="topic">
+        <view class="topic-left">
+          <text class="hottopic">热门话题</text>
+          <view class="iconfont icon-liebiaoye-remenxuanxiang"></view>
+        </view>
+
+        <view class="topic-right">
+          <text class="gengduo">查看更多 ></text>
+        </view>
+
+
+      </view>
+
+      <!-- <view class="topic-bottom">
+        <image src="/assets/images/huati1.png" mode="" class="huati1" />
+        <image src="/assets/images/huati2.png" mode="" class="huati2" />
+        <image src="/assets/images/huati3.png" mode="" class="huati3" />
+      </view> -->
+
+      <view class="qa-slider">
+      <scroll-view class="scroll-container" scroll-x="true" enhanced="true" show-scrollbar="false">
+        <view class="card-list">
+          <view 
+            class="qa-card" 
+            wx:for="{{qaCategories}}" 
+            wx:key="id"
+            style="background-color: {{item.bgColor}}"
+            bindtap="onCategoryTap"
+            data-id="{{item.id}}"
+          >
+            <view class="card-content">
+              <view class="card-title">{{item.title}}</view>
+              <view class="card-desc">{{item.desc}}</view>
+              
+              <view class="card-footer">
+                <view class="user-avatars">
+                  <image 
+                    class="avatar" 
+                    wx:for="{{item.users}}" 
+                    wx:key="*this" 
+                    wx:for-item="avatar"
+                    src="{{avatar}}"
+                  />
+                </view>
+                <view class="participant-count">{{item.count}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="recommend">
+      <view class="recommend-top">
+        <view class="recommend-top-left">
+
+          <text class="tuijian">推荐</text>
+          <text class="faxian">发现</text>
+        </view>
+        <view class="recommend-top-right">
+          <text class="zuixin">最新</text>
+          <text class="zuire">最热</text>
+        </view>
+      </view>
+
+      <!-- 动态发布的帖子列表 -->
+      <view wx:for="{{communityPosts}}" wx:key="id" class="dynamic-post">
+        <view class="user">
+          <view class="user-top">
+            <image src="{{item.userAvatar}}" mode="aspectFill" binderror="onImageError" />
+            <view class="uxer-left">
+              <text class="name">{{item.userName}}</text>
+              <text class="time">{{item.time}}</text>
+            </view>
+            <view class="user-right">
+              <view class="post-menu-btn" bindtap="showPostMenu" data-index="{{index}}">
+                <text class="iconfont icon-gengduo"></text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="content">
+          <view class="content-top">
+            <text>{{item.title}}</text>
+          </view>
+          <view class="content-bottom">
+            <text class="neirong">{{item.content}}</text>
+          </view>
+        </view>
+
+        <!-- 图片展示 -->
+        <view class="picture" wx:if="{{item.images && item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:for-item="imageUrl" wx:key="*this" src="{{imageUrl}}" mode="aspectFill" binderror="onImageError" />
+        </view>
+
+        <!-- 标签展示 -->
+        <view class="tags-container" wx:if="{{item.tags && item.tags.length > 0}}">
+          <view wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag-item-display">
+            <text class="iconfont icon-topic_F"></text>
+            <text class="tag-text-display">{{tag}}</text>
+          </view>
+        </view>
+
+        <view class="bottom">
+          <view class="order-itemm">
+            <view class="iconfont icon-feiji"></view>
+            <text>{{item.shares}}</text>
+          </view>
+          <view class="order-itemm">
+            <view class="iconfont icon-zixun2"></view>
+            <text>{{item.comments}}</text>
+          </view>
+          <view class="order-itemm" bindtap="toggleDynamicLike" data-index="{{index}}">
+            <view class="iconfont {{item.isLiked ? 'icon-aixin' : 'icon-qingganshuxing'}}"></view>
+            <text>{{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+
+      <navigator url="/pages/Pets/users/users">
+        <view class="user">
+          <view class="user-top">
+            <image src="https://gd-hbimg.huaban.com/18a9c47851e8b8634882e5c51af8d0bae301974dd043-9k8Vv0_fw480webp" mode="" binderror="onImageError" />
+            <view class="uxer-left">
+              <text class="name">淋雨的猫</text>
+              <text class="time">11:12 12:03</text>
+            </view>
+
+
+            <view class="user-right">
+              <text class="guanzhu {{postLinyuIsFollowed ? 'followed' : ''}}" bindtap="toggleFollow" data-postid="Linyu" data-username="淋雨的猫">
+                {{postLinyuIsFollowed ? '已关注' : '关注'}}
+              </text>
+            </view>
+          </view>
+        </view>
+
+        <view class="content">
+          <view class="content-top">
+            <text>我家猫咪的日常：温柔与调皮的平衡
+            </text>
+          </view>
+          <view class="content-bottom">
+            <text class="neirong">每天和猫咪相处，都是一次奇妙的体验。它们有时温柔得像一缕阳光，有时又调皮得让人哭笑不得。今天，我的猫咪又给我上了一课..</text>
+          </view>
+        </view>
+
+        <view class="picture">
+          <image src="https://gd-hbimg.huaban.com/7ae113c0ab399344f03395156ff210e07a0929e7ddf9b-p0OWw9_fw480webp" mode="" binderror="onImageError" />
+          <image src="https://gd-hbimg.huaban.com/2679c858cada3935708de80c59146a283aa7525946db8-UKA2rb_fw480webp" mode="" binderror="onImageError" />
+        </view>
+
+        <!-- 淋雨的猫帖子标签 -->
+        <view class="tags-container">
+          <view class="tag-item-display">
+            <text class="iconfont icon-topic_F"></text>
+            <text class="tag-text-display">猫咪日常</text>
+          </view>
+          <view class="tag-item-display">
+            <text class="iconfont icon-topic_F"></text>
+            <text class="tag-text-display">萌宠分享</text>
+          </view>
+        </view>
+
+        <view class="bottom">
+          <view class="order-itemm" bindtap="onBottomNavTap" data-url="/pages/share/index">
+            <view class="iconfont icon-feiji"></view>
+            <text>{{postLinyuShares}}</text>
+          </view>
+          <view class="order-itemm" bindtap="onBottomNavTap" data-url="/pages/comment/index">
+            <view class="iconfont icon-zixun2"></view>
+            <text>{{postLinyuComments}}</text>
+          </view>
+          <view class="order-itemm" bindtap="toggleLike" data-postid="Linyu">
+            <view class="iconfont {{postLinyuIsLiked ? 'icon-aixin' : 'icon-qingganshuxing'}}"></view>
+            <text>{{postLinyuLikes}}</text>
+          </view>
+        </view>
+
+      </navigator>
+    </view>
+
+
+    <view class="question">
+      <view class="question-top">
+        <text class="wen">问</text>
+        <text class="beikao">如何正确训练狗狗的社交行为？</text>
+      </view>
+
+      <view class="question-two">
+        <image src="https://gd-hbimg.huaban.com/90da0e966e4ef52d84530ccf5a1f3714e9fd0cf8e071-InBm1h_fw480webp" mode="" binderror="onImageError" />
+        <view class="question-two-qne">
+          <text class="feiyan">宠物训练师</text>
+          <text class="time">3小时前</text>
+        </view>
+      </view>
+
+      <view class="question-three">
+        <text class="neirong">我的狗狗很活泼但是对陌生人和其他狗狗总是很紧张，不知道该如何帮助它建立良好的社交技能和信心。希望能得到一些专业的训练建议...</text>
+      </view>
+
+      <!-- 问答帖子标签 -->
+      <view class="tags-container">
+        <view class="tag-item-display">
+          <text class="iconfont icon-topic_F"></text>
+          <text class="tag-text-display">宠物训练</text>
+        </view>
+        <view class="tag-item-display">
+          <text class="iconfont icon-topic_F"></text>
+          <text class="tag-text-display">狗狗生活</text>
+        </view>
+      </view>
+
+      <view class="question-five">
+        <view class="order-item" wx:for="{{initpanel}}" wx:key="title">
+          <view class="iconfont {{item.iconfont}}"></view>
+          <text>{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="recommend-two">
+
+      <view class="user-top">
+        <image src="https://gd-hbimg.huaban.com/a17e2f0b02999b41d4e0ef65bbf38b857eb94ae4c597-zRwQUm_fw480webp" mode="" binderror="onImageError" />
+        <view class="uxer-left">
+          <text class="name">爱吃烧烤</text>
+          <text class="time">11:12 11:03</text>
+        </view>
+
+        <view class="user-right">
+          <text class="guanzhu {{postAichishaoIsFollowed ? 'followed' : ''}}" bindtap="toggleFollow" data-postid="Aichishao" data-username="爱吃烧烤">
+            {{postAichishaoIsFollowed ? '已关注' : '关注'}}
+          </text>
+        </view>
+      </view>
+      <view class="contentt">
+        <view class="contentt-top">
+          <text>宠物的陪伴：温暖与治愈</text>
+        </view>
+        <view class="contentt-bottom">
+          <text class="neirongg">生活中总有一些瞬间让人感到疲惫，但当我的宠物靠近时，所有的烦恼都会瞬间消散。它们用无声的陪伴抚慰心灵，用温暖的眼神驱散阴霾...</text>
+        </view>
+      </view>
+
+      <view class="pictures">
+        <view class="picture-one">
+          <image src="https://gd-hbimg.huaban.com/cc56d4210cd94ae0c58ef77632ec7ad0221fbd5c62f2f-oUWqmi_fw480webp" mode="" binderror="onImageError" />
+        </view>
+        <view class="picture-two">
+          <image src="https://gd-hbimg.huaban.com/0aff6f811ab033f7a6c62aba456c1a11a240c91b299ea-SMzVb6_fw480webp" mode="" binderror="onImageError" />
+        </view>
+        <view class="picture-three">
+          <image src="https://gd-hbimg.huaban.com/583df2ebdeb0d7ef424360709e29082e293d33c716ff0-b6ATzg_fw480webp" mode="" binderror="onImageError" />
+          <view class="wenzi">+8</view>
+        </view>
+      </view>
+
+      <!-- 爱吃烧烤帖子标签 -->
+      <view class="tags-container">
+        <view class="tag-item-display">
+          <text class="iconfont icon-topic_F"></text>
+          <text class="tag-text-display">宠物陪伴</text>
+        </view>
+        <view class="tag-item-display">
+          <text class="iconfont icon-topic_F"></text>
+          <text class="tag-text-display">温暖治愈</text>
+        </view>
+        <view class="tag-item-display">
+          <text class="iconfont icon-topic_F"></text>
+          <text class="tag-text-display">萌宠分享</text>
+        </view>
+      </view>
+
+      <view class="bottom">
+        <view class="order-itemm" bindtap="onBottomNavTap" data-url="/pages/share/index">
+          <view class="iconfont icon-feiji"></view>
+          <text>{{postAichishaoShares}}</text>
+        </view>
+        <view class="order-itemm" bindtap="onBottomNavTap" data-url="/pages/comment/index">
+          <view class="iconfont icon-zixun2"></view>
+          <text>{{postAichishaoComments}}</text>
+        </view>
+        <view class="order-itemm" bindtap="toggleLike" data-postid="Aichishao">
+          <view class="iconfont {{postAichishaoIsLiked ? 'icon-aixin' : 'icon-qingganshuxing'}}"></view>
+          <text>{{postAichishaoLikes}}</text>
+        </view>
+      </view>
+
+    </view>
+  </block>
+
+
+  <block wx:if="{{currentTab === 'followed'}}">
+    <!-- 关注页面内容 -->
+    <view class="followed-container">
+      <view wx:for="{{followedContent}}" wx:key="id" class="followed-item">
+        <block wx:if="{{item.type === 'post'}}">
+          <view class="user-top">
+            <image src="https://gd-hbimg.huaban.com/18a9c47851e8b8634882e5c51af8d0bae301974dd043-9k8Vv0_fw480webp" mode="aspectFill" binderror="onImageError" />
+            <view class="uxer-left">
+              <text class="name">{{item.userName}}</text>
+              <text class="time">{{item.time}}</text>
+            </view>
+            <view class="user-right">
+              <text class="guanzhu {{item.isFollowed ? 'followed' : ''}}" bindtap="toggleFollow" data-index="{{index}}" data-type="{{item.type}}">
+                {{item.isFollowed ? '已关注' : '关注'}}
+              </text>
+            </view>
+          </view>
+          <view class="content">
+            <view class="content-top">
+              <text>{{item.title}}</text>
+            </view>
+            <view class="content-bottom">
+              <text class="neirong">{{item.content}}</text>
+            </view>
+          </view>
+          <view class="picture" wx:if="{{item.images && item.images.length > 0}}">
+            <image wx:for="{{item.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" />
+          </view>
+          <!-- 关注页面帖子标签 -->
+          <view class="tags-container" wx:if="{{item.tags && item.tags.length > 0}}">
+            <view wx:for="{{item.tags}}" wx:key="*this" class="tag-item-display">
+              <text class="iconfont icon-topic_F"></text>
+              <text class="tag-text-display">{{item}}</text>
+            </view>
+          </view>
+          <view class="bottom">
+            <view class="order-itemm">
+              <view class="iconfont icon-feiji"></view>
+              <text>{{item.shares}}</text>
+            </view>
+            <view class="order-itemm">
+              <view class="iconfont icon-zixun2"></view>
+              <text>{{item.comments}}</text>
+            </view>
+            <view class="order-itemm" bindtap="toggleLike" data-type="{{item.type}}" data-index="{{index}}">
+              <view class="iconfont {{item.isLiked ? 'icon-aixin' : 'icon-qingganshuxing'}}"></view>
+              <text>{{item.likes}}</text>
+            </view>
+          </view>
+        </block>
+
+        <block wx:if="{{item.type === 'question'}}">
+          <view class="question-top">
+            <text class="wen">问</text>
+            <text class="beikao">{{item.questionTitle}}</text>
+          </view>
+          <view class="question-two">
+            <image src="https://gd-hbimg.huaban.com/90da0e966e4ef52d84530ccf5a1f3714e9fd0cf8e071-InBm1h_fw480webp" mode="aspectFill" binderror="onImageError" />
+            <view class="question-two-qne">
+              <text class="feiyan">{{item.userName}}</text>
+              <text class="time">{{item.time}}</text>
+            </view>
+          </view>
+          <view class="question-three">
+            <text class="neirong">{{item.questionContent}}</text>
+          </view>
+          <!-- 关注页面问答标签 -->
+          <view class="tags-container" wx:if="{{item.tags && item.tags.length > 0}}">
+            <view wx:for="{{item.tags}}" wx:key="*this" class="tag-item-display">
+              <text class="iconfont icon-topic_F"></text>
+              <text class="tag-text-display">{{item}}</text>
+            </view>
+          </view>
+          <view class="question-five">
+            <view class="order-item">
+              <view class="iconfont icon-feiji"></view>
+              <text>{{item.shares}}</text>
+            </view>
+            <view class="order-item">
+              <view class="iconfont icon-zixun2"></view>
+              <text>{{item.comments}}</text>
+            </view>
+            <view class="order-item">
+              <view class="iconfont icon-qingganshuxing"></view>
+              <text>{{item.likes}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+  </view>
+
+  <!-- 右下角浮动添加按钮 -->
+  <view class="floating-add-btn" bindtap="addPost">
+    <text class="add-icon">+</text>
+  </view>
+
+  <!-- 删除帖子确认弹窗 -->
+  <view class="delete-modal-mask" wx:if="{{showDeleteModal}}" bindtap="closeDeleteModal">
+    <view class="delete-modal" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">删除帖子</text>
+      </view>
+      <view class="modal-content">
+        <text class="modal-text">确定要删除这条帖子吗？删除后无法恢复。</text>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel-btn" bindtap="closeDeleteModal">
+          <text>取消</text>
+        </view>
+        <view class="modal-btn confirm-btn" bindtap="deletePost">
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

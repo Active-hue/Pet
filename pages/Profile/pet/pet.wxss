@@ -1,0 +1,271 @@
+/* pages/Profile/pet/pet.wxss */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f1feeb;
+    padding-bottom: 150rpx; /* 为底部按钮区域腾出空间 */
+    padding-top: 100rpx; /* 为固定的 tab-bar 腾出空间 */
+}
+  
+  .tab-bar {
+    display: flex;
+    width: 100%;
+    background-color: white;
+    border-bottom: 1rpx solid #f0f0f0;
+    position: fixed; /* 固定在顶部 */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100; /* 确保在其他元素之上 */
+    padding: 20rpx 0; /* 减少垂直内边距 */
+}
+  
+  .tab-item {
+    padding: 10rpx 0;
+    font-size: 32rpx;
+    color: #666;
+    flex: 1; /* 均匀分布 */
+    text-align: center; /* 文字居中 */
+  }
+  
+  .tab-item.active {
+    color: #333;
+    font-weight: bold;
+  }
+
+  .tab-underline {
+    position: absolute; /* 绝对定位 */
+    bottom: 0; /* 贴在选项卡底部 */
+    left: 0; /* 初始位置从左侧开始 */
+    height: 4rpx;
+    background-color: #4ec6b8;
+    border-radius: 2rpx;
+    transition: left 0.3s ease, width 0.3s ease; /* 平滑过渡 */
+}
+  
+  .content-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0;
+  }
+  
+  .empty-pet-image {
+    width: 400rpx;
+    height: 400rpx;
+    margin-bottom: 30rpx;
+    display: block;
+  }
+  
+  .empty-pet-text {
+    font-size: 32rpx;
+  }
+  
+  .add-pet-section {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: white;
+    padding: 30rpx;
+    box-sizing: border-box;
+    border-top-left-radius: 50rpx;
+    border-top-right-radius: 50rpx;
+    box-shadow: 0 -5rpx 10rpx rgba(0, 0, 0, 0.05);
+    z-index: 99;
+  }
+  
+  .add-pet-btn {
+    width: 90% !important;
+    background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+    color: white;
+    border-radius: 50rpx;
+    font-size: 36rpx;
+    height: 90rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    box-shadow: none;
+  }
+
+  /* 宠物列表样式 */
+  .pets-list {
+    padding: 40rpx 0;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pet-card {
+    background-color: white;
+    border-radius: 20rpx;
+    margin-bottom: 30rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    width: 90%;
+    margin: 0 auto 30rpx auto;
+    box-sizing: border-box;
+  }
+
+  /* 宠物卡片上半部分 - 头像和信息 */
+  .pet-card-top {
+    display: flex;
+    align-items: center;
+    padding: 30rpx 40rpx;
+  }
+
+  .pet-avatar {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 60rpx;
+    margin-right: 30rpx;
+  }
+
+  .pet-info {
+    flex: 1;
+  }
+
+  .pet-name {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8rpx;
+  }
+
+  .pet-subtitle {
+    font-size: 28rpx;
+    color: #999;
+  }
+
+  .pet-arrow {
+    font-size: 32rpx;
+    color: #ccc;
+    margin-left: 20rpx;
+  }
+
+  /* 分隔线 */
+  .pet-card-divider {
+    height: 1rpx;
+    background-color: #f0f0f0;
+    margin: 0 40rpx;
+  }
+
+  /* 宠物卡片下半部分 - 进入家庭按钮 */
+  .pet-card-bottom {
+    padding: 30rpx 40rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .enter-home-btn {
+    background: linear-gradient(to right, #4ec6b8, #a0e4dc);
+    color: white;
+    padding: 20rpx 30rpx;
+    border-radius: 50rpx;
+    font-size: 28rpx;
+    font-weight: bold;
+    text-align: center;
+    width: 160rpx;
+  }
+
+  .more-options {
+    width: 80rpx;
+    height: 50rpx;
+    background-color: #f5f5f5;
+    border-radius: 25rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .dots {
+    font-size: 32rpx;
+    color: #999;
+    font-weight: bold;
+  }
+
+  /* 底部弹窗样式 */
+  .action-sheet-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+
+  .action-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: white;
+    border-top-left-radius: 40rpx;
+    border-top-right-radius: 40rpx;
+    z-index: 1001;
+    animation: slide-up 0.3s ease-out;
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .action-sheet-content {
+    padding: 40rpx 0 20rpx 0;
+  }
+
+  .action-item {
+    display: flex;
+    align-items: center;
+    padding: 30rpx 60rpx;
+    border-bottom: 1rpx solid #f5f5f5;
+  }
+
+  .action-item:last-child {
+    border-bottom: none;
+  }
+
+  .action-icon {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 40rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 30rpx;
+    font-size: 40rpx;
+  }
+
+  .edit-icon {
+    background-color: #e3f2fd;
+    color: #2196f3;
+  }
+
+  .delete-icon {
+    background-color: #ffebee;
+    color: #f44336;
+  }
+
+  .action-text {
+    font-size: 32rpx;
+    color: #333;
+  }
+
+  .action-cancel {
+    padding: 30rpx 0;
+    text-align: center;
+    border-top: 20rpx solid #f5f5f5;
+    font-size: 32rpx;
+    color: #666;
+  }

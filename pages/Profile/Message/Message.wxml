@@ -1,0 +1,70 @@
+<!--pages/Profile/Message/Message.wxml-->
+<view class="message-container">
+  <!-- 标签页切换 -->
+  <view class="tab-container">
+    <view 
+      class="tab-item {{activeTab === 'likes' ? 'active' : ''}}" 
+      data-tab="likes"
+      bindtap="switchTab"
+    >
+      点赞/评论
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'system' ? 'active' : ''}}" 
+      data-tab="system"
+      bindtap="switchTab"
+    >
+      系统消息
+    </view>
+  </view>
+
+  <!-- 点赞/评论内容 -->
+  <view class="content-container" wx:if="{{activeTab === 'likes'}}">
+    <view wx:if="{{likeMessages.length === 0}}" class="empty-state">
+      <!-- 空状态插图 -->
+      <view class="empty-illustration">
+        <image 
+          class="empty-image" 
+          src="https://i.mji.rip/2025/09/23/de5ee457d2ab44b76b7c1691d458fabd.png" 
+          mode="aspectFit"
+        ></image>
+      </view>
+      
+      <!-- 空状态文字 -->
+      <view class="empty-text">还没有人点赞评论你创建的记录哦</view>
+      
+      <!-- 邀请按钮 -->
+      <view class="invite-button" bindtap="inviteFamilyLike">
+        邀请家人亲友点赞
+      </view>
+    </view>
+
+    <!-- 消息列表（当有消息时显示） -->
+    <view wx:if="{{likeMessages.length > 0}}" class="message-list">
+      <view wx:for="{{likeMessages}}" wx:key="id" class="message-item">
+        <!-- 这里可以添加具体的消息项内容 -->
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统消息内容 -->
+  <view class="content-container" wx:if="{{activeTab === 'system'}}">
+    <view wx:if="{{systemMessages.length === 0}}" class="empty-state">
+      <!-- 空状态插图 -->
+      <view class="empty-illustration">
+        <image 
+          class="empty-image" 
+          src="https://i.mji.rip/2025/09/23/de5ee457d2ab44b76b7c1691d458fabd.png" 
+          mode="aspectFit"
+        ></image>
+      </view>
+      <view class="empty-text">暂无系统消息</view>
+    </view>
+
+    <view wx:if="{{systemMessages.length > 0}}" class="message-list">
+      <view wx:for="{{systemMessages}}" wx:key="id" class="message-item">
+        <!-- 这里可以添加具体的系统消息项内容 -->
+      </view>
+    </view>
+  </view>
+</view>

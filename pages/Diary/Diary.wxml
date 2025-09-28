@@ -1,0 +1,227 @@
+<view class="record-container">
+    <!-- 自定义导航栏 -->
+    <custom-nav-bar title="美好的回忆长廊"></custom-nav-bar>
+    
+    <!-- 搜索框 -->
+    <view class="record-search-bar">
+      <view class="search-input-wrap">
+        <text class="iconfont icon-sousuo"></text>
+        <input class="search-input" placeholder="搜索/你要查看的食物..." />
+        <text class="iconfont icon-paizhaopian"></text>
+      </view>
+      <text class="iconfont icon-shiliangzhinengduixiang101"></text>
+      <!-- <text class="iconfont icon-chart searchbar-action"></text> -->
+    </view>
+
+    <!-- 金刚区
+    <view class="kingkong-bar">
+      <view class="kingkong-item">
+        <text class="iconfont icon-daocha kingkong-icon"></text>
+        <text class="kingkong-text">美味轻食</text>
+      </view>
+      <view class="kingkong-item">
+        <text class="iconfont icon-paihangbang- kingkong-icon"></text>
+        <text class="kingkong-text">排行榜</text>
+      </view>
+      <view class="kingkong-item">
+        <text class="iconfont icon-jiankang kingkong-icon"></text>
+        <text class="kingkong-text">健康挑战</text>
+      </view>
+      <view class="kingkong-item">
+        <text class="iconfont icon-ceping_cepingliebiao_icon_huoyan kingkong-icon"></text>
+        <text class="kingkong-text">健康测评</text>
+      </view>
+    </view> -->
+
+    <view class="fox-container">
+      <image class="fox-img" src="https://s21.ax1x.com/2025/05/21/pExyOij.png" mode="widthFix" />
+    </view>
+
+    <!-- 体重记录模块 -->
+    <view class="weight-card">
+      <view class="weight-header">
+        <view class="weight-title">最新体重</view>
+      </view>
+      <view class="weight-main">
+        <view class="weight-row" bindtap="showCurrentWeightPicker">
+          <view class="weight-value">{{weight}}<text class="weight-unit">公斤</text></view>
+          <icon class="iconfont icon-yanjing" />
+        </view>
+        <view class="weight-progress-bar" style="margin-top: 32rpx;">
+          <view class="weight-progress-bg"></view>
+          <view class="weight-progress-inner" style="width:{{percent}}%"></view>
+          <view class="weight-progress-bubble" style="left:{{percent}}%">{{percent}}%</view>
+        </view>
+      </view>
+      <view class="weight-footer">
+        <view class="weight-footer-item">
+          <view class="weight-footer-label">初始</view>
+          <view class="weight-footer-value">{{weightInit}}公斤</view>
+        </view>
+        <view class="weight-footer-item weight-footer-item-right" bindtap="onEditWeight" data-type="target">
+          <view class="weight-footer-label">目标<icon class="" /></view>
+          <view class="weight-footer-value">{{weightTarget}}公斤</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 体重选择弹窗 - 使用add页面的样式 -->
+    <view class="weight-picker-mask" wx:if="{{showWeightPicker}}" bindtap="hideAddWeightPicker"></view>
+    <view class="weight-picker-panel" wx:if="{{showWeightPicker}}">
+      <view class="picker-header">
+        <text class="picker-title">{{isSelectingTargetWeight ? '修改目标体重' : '修改最新体重'}}</text>
+        <icon type="clear" size="20" bindtap="hideAddWeightPicker"></icon>
+      </view>
+      <view class="ruler-picker-wrap">
+        <scroll-view scroll-x class="ruler-scroll" scroll-left="{{scrollLeft}}" bindscroll="onRulerScrollAdd">
+          <view class="ruler-scale">
+            <block wx:for="{{rulerNumbers}}" wx:key="item">
+              <view class="ruler-tick {{item % 10 === 0 ? 'large' : (item % 5 === 0 ? 'medium' : '')}}">
+                <view class="ruler-line"></view>
+                <text wx:if="{{item % 10 === 0}}" class="ruler-num">{{item}}</text>
+              </view>
+            </block>
+          </view>
+        </scroll-view>
+        <view class="ruler-indicator"></view>
+      </view>
+      <view class="current-weight">
+        <text class="current-weight-value">{{selectedWeight}}</text>
+        <text class="current-weight-unit">kg</text>
+      </view>
+      <button class="manual-input-btn" bindtap="saveSelectedWeight">保存</button>
+    </view>
+
+    <view class="diet-section-green">
+      <view class="diet-card-white">
+        <view class="diet-header">
+          <text class="diet-title">记饮食</text>
+          <view class="diet-suggestion-wrap">
+            <image class="diet-suggestion-avatar-large" src="https://s21.ax1x.com/2025/05/21/pExybdg.png" mode="widthFix" />
+            <view class="diet-suggestion-btn">查看饮食建议</view>
+          </view>
+        </view>
+        <view class="diet-img-wrap">
+          <image class="diet-main-img-full" src="https://s21.ax1x.com/2025/05/21/pExyzQ0.png" mode="widthFix" />
+        </view>
+        <view class="diet-custom-row">
+          <view class="diet-custom-col">
+            <text class="diet-custom-title">专属定制食谱</text>
+            <text class="diet-custom-desc">3078056 人正在使用</text>
+          </view>
+          <view class="diet-custom-btn">去了解</view>
+        </view>
+      </view>
+      <view class="intake-card-white">
+        <view class="intake-header">
+          <view class="intake-left-col">
+            <view class="intake-title-row">
+              <text class="intake-title">今日还可摄入</text>
+              <text class="intake-help">?</text>
+            </view>
+            <view class="intake-energy-row">
+              <text class="intake-energy-value">2528</text>
+              <text class="intake-energy-unit">千卡</text>
+            </view>
+          </view>
+          <view class="intake-nutrients">
+            <view class="intake-nutrient">
+              <text class="intake-nutrient-title">碳水</text>
+              <view class="intake-nutrient-bar"></view>
+              <text class="intake-nutrient-value">0/379克</text>
+            </view>
+            <view class="intake-nutrient">
+              <text class="intake-nutrient-title">蛋白质</text>
+              <view class="intake-nutrient-bar"></view>
+              <text class="intake-nutrient-value">0/95克</text>
+            </view>
+            <view class="intake-nutrient">
+              <text class="intake-nutrient-title">脂肪</text>
+              <view class="intake-nutrient-bar"></view>
+              <text class="intake-nutrient-value">0/70克</text>
+            </view>
+          </view>
+        </view>
+        <view class="intake-divider"></view>
+        <view class="intake-meals">
+          <view class="intake-meal">
+            <text class="iconfont icon-zhuanxiangzaocan1 intake-meal-icon"></text>
+            <view>+早餐</view>
+            <view class="intake-meal-desc">未记录</view>
+          </view>
+          <view class="intake-meal">
+            <text class="iconfont icon-wucan intake-meal-icon"></text>
+            <view>+午餐</view>
+            <view class="intake-meal-desc">未记录</view>
+          </view>
+          <view class="intake-meal">
+            <text class="iconfont icon-wancan intake-meal-icon"></text>
+            <view>+晚餐</view>
+            <view class="intake-meal-desc">未记录</view>
+          </view>
+          <view class="intake-meal">
+            <text class="iconfont icon-zhuanxiangzaocan intake-meal-icon"></text>
+            <view>+加餐</view>
+            <view class="intake-meal-desc">未记录</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="record-bottom-row">
+      <view class="record-bottom-card water-card">
+        <view class="fox-card-float">
+          <image class="fox-card-img" src="https://s21.ax1x.com/2025/05/21/pExyXJs.png" mode="widthFix" />
+        </view>
+        <navigator url="/pages/Diary/water/water">
+            <view class="card-content">
+          <view class="water-title">记饮水</view>
+          <view class="water-info-row">
+            <view class="mini-cup-container">
+              <view class="mini-cup">
+                <view class="mini-water" style="height: {{waterHeight}}%; transition: height 0.3s ease-in-out;"></view>
+              </view>
+            </view>
+            <view class="water-need-box">
+              <text class="water-need-label">还需饮用</text>
+              <text class="water-need-value">{{remainingWater}}毫升</text>
+            </view>
+          </view>
+          <view class="water-add-btn" bindtap="navigateToWater" wx:if="{{drunkWater === 0}}">+ 添加记录</view>
+          <view class="water-amount-display" bindtap="navigateToWater" wx:else>
+            <text class="water-amount-value">{{drunkWater}}</text>
+            <text class="water-amount-unit">毫升</text>
+          </view>
+          <view class="water-add-desc">今日已饮用</view>
+        </view>
+        </navigator>
+        
+      </view>
+      <view class="record-bottom-card sport-card">
+        <view class="fox-card-float">
+          <image class="fox-card-img" src="https://s21.ax1x.com/2025/05/21/pExyqoQ.png" mode="widthFix" />
+        </view>
+        <navigator url="/pages/Diary/sport/sport">
+            <view class="card-content">
+          <view class="sport-title">记运动</view>
+          <view class="sport-info-row">
+            <text class="iconfont icon-paobu sport-icon"></text>
+            <view class="sport-need-box">
+              <text class="sport-need-label">还需消耗</text>
+              <text class="sport-need-value">{{remainingCalories}}千卡</text>
+            </view>
+          </view>
+          <view class="sport-add-btn" bindtap="navigateToSport" wx:if="{{doneCalories === 0}}">+ 添加记录</view>
+          <view class="sport-amount-display" bindtap="navigateToSport" wx:else>
+            <text class="sport-amount-value">{{doneCalories}}</text>
+            <text class="sport-amount-unit">千卡</text>
+          </view>
+          <view class="sport-add-desc">今日已消耗</view>
+        </view>
+        </navigator>
+        
+        
+      </view>
+    </view>
+
+  </view> 

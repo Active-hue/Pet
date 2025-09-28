@@ -1,0 +1,221 @@
+/* pages/Profile/record/record.wxss */
+.container {
+    padding: 20rpx;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+  }
+  
+  /* 顶部标题 */
+  .header {
+    text-align: center;
+    margin-bottom: 30rpx;
+  }
+  
+  .header-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* 记录类型选择 */
+  .record-types {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40rpx;
+    gap: 20rpx;
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+.type-card {
+  flex: 1;
+  background: #ffece7;  /* 新的背景色 */
+  border-radius: 20rpx;
+  padding: 35rpx 20rpx;  /* 增加高度 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.type-card.active {
+  background: #ffece7;  /* 选中时保持相同背景色 */
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.15);
+}
+
+.type-card .type-text {
+  font-size: 26rpx;
+  color: #915543;  /* 新的字体颜色 */
+  font-weight: 500;
+  text-align: left;
+}
+
+.type-card.active .type-text {
+  color: #915543;  /* 选中时保持相同颜色 */
+  font-weight: bold;
+}
+
+.type-card .iconfont {
+  font-size: 40rpx;  /* 增大图标尺寸 */
+  color: #915543;  /* 图标颜色 */
+}
+
+.type-card.active .iconfont {
+  color: #915543;  /* 选中时保持相同颜色 */
+}
+  
+  /* 区域标题 */
+  .section {
+    margin-bottom: 30rpx;
+  }
+  
+  .section-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20rpx;
+    padding-left: 10rpx;
+  }
+  
+/* 记录分类网格 */
+.record-category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.category-card {
+  width: calc(50% - 15rpx) !important;
+  margin-bottom: 20rpx;
+  border-radius: 20rpx;
+  padding: 35rpx 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.category-card:active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.15);
+}
+
+.category-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  text-align: left;
+}
+
+.category-card .iconfont {
+  font-size: 40rpx;
+}
+
+/* 健康记录卡片 */
+.health-card {
+  background: #e8f5f3;  /* 浅青色背景 */
+}
+
+.health-card .category-text {
+  color: #2d5a5a;  /* 深青色文字 */
+}
+
+.health-card .iconfont {
+  color: #2d5a5a;  /* 深青色图标 */
+}
+
+/* 清洁记录卡片 */
+.clean-card {
+  background: #f2f9ff;  /* 浅蓝色背景 */
+}
+
+.clean-card .category-text {
+  color: #1e5aa8;  /* 深蓝色文字 */
+}
+
+.clean-card .iconfont {
+  color: #1e5aa8;  /* 深蓝色图标 */
+}
+  
+  /* 记录列表 */
+  .records-list {
+    background: white;
+    border-radius: 20rpx;
+    overflow: hidden;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  }
+  
+  .record-item {
+    padding: 30rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+    position: relative;
+  }
+  
+  .record-item:last-child {
+    border-bottom: none;
+  }
+  
+  .record-date {
+    font-size: 24rpx;
+    color: #999;
+    margin-bottom: 10rpx;
+  }
+  
+  .record-content {
+    font-size: 28rpx;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 15rpx;
+  }
+  
+  .record-type-tag {
+    position: absolute;
+    top: 30rpx;
+    right: 30rpx;
+    padding: 8rpx 16rpx;
+    border-radius: 20rpx;
+    font-size: 20rpx;
+    color: white;
+  }
+  
+  .record-type-tag.all {
+    background: #007aff;
+  }
+  
+  .record-type-tag.casual {
+    background: #34c759;
+  }
+  
+  .record-type-tag.important {
+    background: #ff3b30;
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    text-align: center;
+    padding: 80rpx 40rpx;
+    background: white;
+    border-radius: 20rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  }
+  
+  .empty-text {
+    font-size: 32rpx;
+    color: #999;
+    display: block;
+    margin-bottom: 20rpx;
+  }
+  
+  .empty-tip {
+    font-size: 24rpx;
+    color: #ccc;
+    display: block;
+    line-height: 1.5;
+  }

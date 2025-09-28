@@ -1,0 +1,17 @@
+<!--pages/Profile/record/casually/casually.wxml-->
+<view class="container">
+  <!-- 空状态内容 -->
+  <view class="empty-state">
+    <image 
+      class="empty-image"
+      src="https://i.mji.rip/2025/09/07/26be4fa8ee3036c3df9f2ce0685f4224.png" 
+      mode="aspectFit"
+    ></image>
+    <text class="empty-text">随手记下每个句（沙）爱（雕）瞬间</text>
+  </view>
+
+  <!-- 右下角浮动添加按钮 -->
+  <view class="floating-add-btn" bindtap="addRecord">
+    <text class="add-icon">+</text>
+  </view>
+</view>

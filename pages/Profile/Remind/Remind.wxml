@@ -1,0 +1,53 @@
+<!--pages/Profile/Remind/Remind.wxml-->
+<view class="container">
+  <!-- 有提醒时显示提醒列表 -->
+  <view wx:if="{{hasReminders}}" class="reminder-list">
+    <view wx:for="{{reminderList}}" wx:key="id" class="reminder-item">
+      <view class="reminder-content">
+        <!-- 左侧宠物头像 -->
+        <view class="pet-avatar-container">
+          <image 
+            class="pet-avatar" 
+            src="{{item.pets && item.pets.length > 0 ? item.pets[0].avatar : 'https://gd-hbimg.huaban.com/be6bb2020ee279f7c51694664e0e71ce83cd38f42835-67Bkpo_fw480webp'}}" 
+            mode="aspectFill"
+          ></image>
+        </view>
+        
+        <!-- 中间内容区域 -->
+        <view class="reminder-info">
+          <view class="reminder-title">{{item.name}}</view>
+          <view class="reminder-details">
+            <text class="reminder-pet" wx:if="{{item.pets && item.pets.length > 0}}">
+              {{item.pets.length > 1 ? item.pets[0].name + '等' + item.pets.length + '只' : item.pets[0].name}}
+            </text>
+            <text class="reminder-type" wx:if="{{item.type}}">{{item.type}}</text>
+          </view>
+          <view class="reminder-time">
+            <text>{{item.date}} {{item.selectedTime}}</text>
+            <text class="reminder-cycle">{{item.cycle}}</text>
+          </view>
+        </view>
+        
+        <!-- 右下角删除按钮 -->
+        <view class="delete-action" bindtap="deleteReminder" data-id="{{item.id}}">
+          <text class="delete-icon">🗑️</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态内容 -->
+  <view wx:else class="empty-state">
+    <image 
+      class="empty-image"
+      src="https://i.mji.rip/2025/09/21/4db1812fe7393bfcf629b32f1b368f20.png" 
+      mode="aspectFit"
+    ></image>
+    <text class="empty-text">添加提醒计划，更好地照顾我~</text>
+  </view>
+
+  <!-- 右下角浮动添加按钮 -->
+  <view class="floating-add-btn" bindtap="addReminder">
+    <text class="add-icon">+</text>
+  </view>
+</view>

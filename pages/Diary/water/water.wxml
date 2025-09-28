@@ -1,0 +1,142 @@
+<!--pages/Diary/water/water.wxml-->
+<scroll-view scroll-y="true" enhanced="true" show-scrollbar="false" class="container">
+  <!-- 顶部导航（不使用） -->
+  <view class="header"></view>
+
+  <!-- 主要内容区域 -->
+  <view class="content-wrapper">
+    <view class="main-container">
+      <!-- 进度信息 -->
+      <view class="progress-info">
+        <view class="amount-section">
+          <text class="remaining-amount">{{remainingWater}}</text>
+          <text class="unit">毫升</text>
+        </view>
+        <view class="progress-text">
+          <text class="today">今日</text>
+          <text class="still-need">还需饮用</text>
+        </view>
+        <!-- 进度条 -->
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{(drunkWater/dailyTarget)*100}}%"></view>
+        </view>
+        <!-- 圆形进度条 -->
+        <view class="circular-progress">
+          <canvas canvas-id="progressCanvas" class="progress-canvas"></canvas>
+        </view>
+      </view>
+      
+      <!-- 杯子背景区域 -->
+      <view class="cup-background">
+        <!-- 杯子外形 -->
+        <view class="cup">
+          <!-- 水位 -->
+          <view class="water" style="height: {{waterHeight}}%; transition: height 0.8s ease-in-out;">
+            <view class="water-surface"></view>
+          </view>
+          
+          <!-- 小猫装饰 -->
+          <view class="cat-decoration">
+            <view class="cat-head">
+              <view class="cat-ears">
+                <view class="ear left"></view>
+                <view class="ear right"></view>
+              </view>
+              <view class="cat-face">
+                <view class="eye left"></view>
+                <view class="eye right"></view>
+                <view class="nose"></view>
+                <view class="mouth"></view>
+              </view>
+            </view>
+            <view class="cat-paws">
+              <view class="paw left"></view>
+              <view class="paw right"></view>
+            </view>
+          </view>
+          
+          <!-- 杯子把手 -->
+          <view class="cup-handle"></view>
+        </view>
+        
+        <!-- 记录饮水按钮 -->
+        <view class="record-section">
+          <text class="record-label">已饮用</text>
+          <view class="add-water-btn" bindtap="showAddWaterModal">
+            <text class="add-icon">+</text>
+            <text class="add-text">点击记录饮水</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部：饮水记录区域（标题 + 内容） -->
+  <view class="records-section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-text">饮水记录</text>
+        <image class="title-icon" src="" mode="aspectFit"></image>
+      </view>
+      <view class="section-more" bindtap="goToMoreRecords">
+        <text class="more-text">更多</text>
+        <text class="more-icon">></text>
+      </view>
+    </view>
+
+    <!-- 无饮水记录显示区域 -->
+    <view class="empty-record-container" wx:if="{{!waterRecords.length}}">
+      <image class="empty-record-image" src="https://i.mji.rip/2025/09/10/2c5c2f79beac9f26ce4e52a510d2293f.png" mode="aspectFit"></image>
+      <text class="empty-record-text">今日还没有记录过饮水哦～</text>
+    </view>
+    
+    <!-- 有饮水记录显示区域 -->
+    <view class="water-records-list" wx:else>
+      <view class="record-item-wrapper" wx:for="{{waterRecords}}" wx:key="id">
+        <view class="record-swipe-container" 
+              bindtouchstart="onTouchStart" 
+              bindtouchmove="onTouchMove" 
+              bindtouchend="onTouchEnd"
+              data-id="{{item.id}}" 
+              data-index="{{index}}">
+          <view class="delete-btn" bindtap="deleteRecord" data-id="{{item.id}}" data-amount="{{item.amount}}">删除</view>
+          <view class="water-record-item" style="transform: translateX({{item.translateX || 0}}rpx); transition: transform {{item.transition ? '0.3s' : '0s'}};">
+            <view class="record-time">{{item.time}}</view>
+            <view class="record-content">
+              <view class="record-label">水</view>
+              <view class="record-amount">{{item.amount}}<text class="record-unit">毫升</text></view>
+            </view>
+            <view class="record-formula">{{item.amount}}毫升*100%=<text class="highlight">{{item.amount}}毫升</text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  </view>
+
+</scroll-view>
+
+<!-- 添加饮水弹窗 -->
+<view class="modal {{showModal ? 'show' : ''}}" bindtap="hideModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">记录饮水</text>
+      <view class="close-btn" bindtap="hideModal">×</view>
+    </view>
+    <view class="modal-body">
+      <view class="amount-input">
+        <input type="number" placeholder="请输入饮水量" bindinput="onAmountInput" value="{{inputAmount}}" />
+        <text class="input-unit">毫升</text>
+      </view>
+      <view class="quick-amounts">
+        <view class="quick-btn" bindtap="selectQuickAmount" data-amount="100">100ml</view>
+        <view class="quick-btn" bindtap="selectQuickAmount" data-amount="200">200ml</view>
+        <view class="quick-btn" bindtap="selectQuickAmount" data-amount="300">300ml</view>
+        <view class="quick-btn" bindtap="selectQuickAmount" data-amount="500">500ml</view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <view class="btn cancel" bindtap="hideModal">取消</view>
+      <view class="btn confirm" bindtap="confirmAddWater">确认</view>
+    </view>
+  </view>
+</view>

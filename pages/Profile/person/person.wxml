@@ -1,0 +1,41 @@
+<!--pages/Profile/person/person.wxml-->
+<view class="container">
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <!-- 编辑资料按钮 -->
+      <view class="edit-btn" bindtap="onEditProfile">
+        <text>编辑资料</text>
+      </view>
+      
+      <!-- 用户头像 -->
+      <view class="avatar-container">
+        <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      </view>
+      
+      <!-- 用户名 -->
+      <view class="username">{{userInfo.nickname}}</view>
+      
+      <!-- 位置信息 -->
+      <view class="location" wx:if="{{userInfo.location}}">
+        <text class="iconfont2 icon-address"></text>
+        <text class="location-text">{{userInfo.location}}</text>
+      </view>
+      <!-- 没有位置时只显示坐标图标 -->
+      <view class="location" wx:else>
+        <text class="iconfont2 icon-address"></text>
+      </view>
+    </view>
+    
+    <!-- 我关注的宠物 -->
+    <view class="pets-section" bindtap="onViewFollowedPets">
+      <view class="pets-header">
+        <text class="iconfont2 icon-chongwu pets-icon"></text>
+        <text class="pets-title">我关注的宠物</text>
+        <text class="pets-count">{{followedPets.length}}</text>
+        <text class="arrow-right">></text>
+      </view>
+    </view>
+  </view>
+</view>

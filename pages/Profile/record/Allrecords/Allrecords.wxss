@@ -1,0 +1,310 @@
+/* pages/Profile/record/Allrecords/Allrecords.wxss */
+
+.container {
+    padding: 20rpx;
+    background-color: #f1feeb;
+    min-height: 100vh;
+  }
+  
+  /* 记录列表 */
+  .records-list {
+    padding: 0 10rpx;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .record-item {
+    display: flex;
+    margin-bottom: 40rpx;
+    position: relative;
+    min-height: 200rpx;
+  }
+  
+  /* 时间轴左侧 */
+  .timeline-left {
+    width: 40rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 10rpx;
+    position: relative;
+  }
+  
+  .timeline-dot {
+    width: 20rpx;
+    height: 20rpx;
+    background-color: #ff6b6b;
+    border-radius: 50%;
+    border: 4rpx solid #fff;
+    box-shadow: 0 0 0 2rpx #ff6b6b;
+    z-index: 2;
+    position: relative;
+  }
+  
+  .timeline-line {
+    width: 4rpx;
+    background-color: #e9ecef;
+    position: absolute;
+    top: 30rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    height: calc(100% + 40rpx);
+    z-index: 1;
+  }
+  
+  /* 记录内容区域 */
+  .record-content {
+    flex: 1;
+  }
+  
+  /* 记录头部 */
+  .record-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15rpx;
+  }
+  
+  .record-type-tag {
+    background-color: #86eadb;
+      color: #487070;
+    font-size: 24rpx;
+    font-weight: bold;
+    padding: 8rpx 16rpx;
+    border-radius: 20rpx;
+    margin-right: 20rpx;
+  }
+  
+  .record-time {
+    font-size: 26rpx;
+    color: #666;
+  }
+  
+  /* 记录卡片 */
+  .record-card {
+    background-color: #fff;
+    border-radius: 16rpx;
+    padding: 30rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+    border: 1rpx solid #f0f0f0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* 宠物信息行 */
+  .pet-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20rpx;
+  }
+  
+  .pet-avatar {
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    margin-right: 20rpx;
+    border: 2rpx solid #f0f0f0;
+  }
+  
+  .pet-name {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* 记录文本 */
+  .record-text {
+    margin-bottom: 25rpx;
+  }
+  
+  .record-text text {
+    font-size: 30rpx;
+    color: #333;
+    line-height: 1.6;
+  }
+  
+  /* 记录底部 */
+  .record-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* 用户信息 */
+  .user-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .user-name {
+    font-size: 26rpx;
+    color: #666;
+    margin-right: 10rpx;
+  }
+  
+  .publish-text {
+    font-size: 26rpx;
+    color: #999;
+  }
+  
+  /* 操作按钮 */
+  .action-buttons {
+    display: flex;
+    align-items: center;
+  }
+  
+  .action-btn {
+    display: flex;
+    align-items: center;
+    margin-left: 30rpx;
+    padding: 10rpx 15rpx;
+    transition: all 0.3s ease;
+  }
+  
+  .action-btn:active {
+    transform: scale(0.95);
+  }
+  
+  .action-btn .iconfont {
+    font-size: 28rpx;
+    color: #666;
+    margin-right: 8rpx;
+  }
+  
+  .action-text {
+    font-size: 24rpx;
+    color: #666;
+  }
+  
+  /* 点赞按钮激活状态 */
+  .like-btn.liked {
+    /* 移除背景色 */
+  }
+  
+  .like-btn.liked .iconfont {
+    color: #ff6b6b;
+  }
+  
+  .like-btn.liked .action-text {
+    color: #ff6b6b;
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100rpx 40rpx;
+    text-align: center;
+  }
+  
+  .empty-pet-image {
+    width: 400rpx;
+    height: 400rpx;
+    margin-bottom: 30rpx;
+    display: block;
+  }
+  
+  .empty-text {
+    font-size: 32rpx;
+    color: #666;
+    margin-bottom: 20rpx;
+  }
+  
+  .empty-tip {
+    font-size: 28rpx;
+    color: #999;
+  }
+  
+  /* 体重记录模块样式 */
+  /* 体重记录保持和大事记一样的颜色 */
+  
+  /* 体重记录头部 - 移除特殊布局 */
+  
+  /* 体重信息显示 */
+  .weight-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20rpx;
+  }
+  
+  .weight-info .pet-avatar {
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    margin-right: 20rpx;
+    border: 2rpx solid #f0f0f0;
+  }
+  
+  .weight-info .pet-name {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    margin-right: 20rpx;
+  }
+  
+  .weight-info .month-text {
+    font-size: 24rpx;
+    color: #999;
+    margin-left: 10rpx;
+  }
+  
+  /* 体重数据显示 */
+  .weight-data {
+    margin-bottom: 25rpx;
+    background-color: #f8f9fa;
+    border: 1rpx solid #e9ecef;
+    border-radius: 8rpx;
+    padding: 15rpx 20rpx;
+    display: flex;
+    align-items: center;
+  }
+  
+  .weight-data .weight-label {
+    font-size: 30rpx;
+    color: #333;
+    margin-right: 10rpx;
+  }
+  
+  .weight-data .weight-value {
+    font-size: 26rpx;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  /* 响应式适配 */
+  @media (max-width: 375px) {
+    .record-card {
+      padding: 25rpx;
+    }
+    
+    .pet-avatar {
+      width: 50rpx;
+      height: 50rpx;
+    }
+    
+    .pet-name {
+      font-size: 30rpx;
+    }
+    
+    .record-text text {
+      font-size: 28rpx;
+    }
+    
+    .weight-info .pet-avatar {
+      width: 50rpx;
+      height: 50rpx;
+    }
+    
+    .weight-info .pet-name {
+      font-size: 30rpx;
+    }
+    
+    .weight-data .weight-label {
+      font-size: 28rpx;
+    }
+    
+    .weight-data .weight-value {
+      font-size: 24rpx;
+    }
+  }

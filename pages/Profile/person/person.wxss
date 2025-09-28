@@ -1,0 +1,123 @@
+/* pages/Profile/person/person.wxss */
+
+.container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #e4fae4 0%, #FFFFFF 50%);
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    overflow-x: hidden;
+    align-items: stretch !important;
+    padding: 0 !important;
+    justify-content: flex-start !important;
+  }
+  
+  .main-content {
+    padding: 0rpx 40rpx;
+    /* margin-top: 20rpx; */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  
+  /* 用户信息卡片 */
+  .user-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20rpx;
+    padding: 50rpx 40rpx;
+    margin: 50rpx 0 30rpx 0;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* 编辑资料按钮 */
+  .edit-btn {
+    position: absolute;
+    top: 20rpx;
+    right: 30rpx;
+    background: rgba(128, 128, 128, 0.6);
+    color: white;
+    padding: 16rpx 24rpx;
+    border-radius: 30rpx;
+    font-size: 24rpx;
+  }
+  
+  /* 用户头像 */
+  .avatar-container {
+    margin: 50rpx 0 30rpx 0;
+  }
+  
+  .avatar {
+    width: 180rpx;
+    height: 180rpx;
+    border-radius: 90rpx;
+    border: 6rpx solid #87CEEB;
+  }
+  
+/* 用户名 */
+.username {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 30rpx 0;
+}
+  
+  /* 位置信息 */
+  .location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25rpx;
+  }
+  
+  .location-icon {
+    font-size: 32rpx;
+    margin-right: 12rpx;
+  }
+  
+  .location-text {
+    font-size: 32rpx;
+    color: #666;
+  }
+  
+  /* 我关注的宠物区域 */
+  .pets-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20rpx;
+    margin: 20rpx 0;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .pets-header {
+    display: flex;
+    align-items: center;
+    padding: 40rpx;
+  }
+  
+  .pets-icon {
+    font-size: 48rpx;
+    margin-right: 20rpx;
+  }
+  
+  .pets-title {
+    font-size: 36rpx;
+    color: #333;
+    flex: 1;
+  }
+  
+  .pets-count {
+    font-size: 32rpx;
+    color: #999;
+    margin-right: 15rpx;
+  }
+  
+  .arrow-right {
+    font-size: 32rpx;
+    color: #999;
+  }

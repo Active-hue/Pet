@@ -1,0 +1,413 @@
+/* pages/Pets/users/users.wxss */
+.recommend {
+    width: 100%;
+    background-color: transparent;
+    margin-bottom: 20rpx;
+  }
+  
+  /* 帖子样式 */
+  .recommend navigator {
+    background-color: #ffffff;
+    /* 移除阴影 */
+    border-radius: 10rpx;
+    width: 90%;
+    margin: 20rpx auto;
+    padding: 20rpx;
+  }
+  
+  .user-top {
+    width: 100%;
+    height: 80rpx;
+    margin-top: 10rpx;
+    display: flex;
+  }
+  
+  .user-top image {
+    width: 70rpx;
+    height: 70rpx;
+    border-radius: 100%;
+  }
+  
+  .uxer-left {
+    display: flex;
+    flex-direction: column;
+    padding-left: 20rpx;
+    flex-grow: 1;
+  }
+  
+  .uxer-left .name {
+    font-size: 26rpx;
+  }
+  
+  .uxer-left .time {
+    font-size: 22rpx;
+    color: #505558;
+    padding-top: 7rpx;
+  }
+  
+  .user-right {
+    margin: auto;
+    margin-right: 10rpx;
+  }
+  
+  .user-right .guanzhu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #7ee3d7;
+    padding: 6rpx 16rpx;
+    color: #7ee3d7;
+    background-color: #ffffff;
+    border-radius: 18rpx;
+    font-size: 24rpx;
+    min-width: 80rpx;
+    height: 42rpx;
+    line-height: 5rpx;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+  
+  .user-right .guanzhu.followed {
+    background-color: #7ee3d7;
+    color: white;
+    border-color: #7ee3d7;
+  }
+  
+  .content {
+    margin: 10rpx 0;
+  }
+  
+  .content-top {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .content-bottom {
+    margin-top: 10rpx;
+  }
+  
+  .content-bottom .neirong {
+    color: #9c9c9c;
+    font-size: 25rpx;
+  }
+  
+  .picture {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10rpx;
+  }
+  
+  .picture image {
+    width: 320rpx;
+    height: 290rpx;
+    border-radius: 15rpx;
+  }
+  
+  .seek {
+    width: 90%;
+    margin: 20rpx auto;
+    display: flex;
+  }
+  
+  .seek-one {
+    width: 130rpx;
+    border: 1px solid white;
+    padding: 0rpx 8rpx;
+    background-color: #ece7fd;
+    text-align: center;
+    border-radius: 12rpx;
+    margin-right: 20rpx;
+  }
+  
+  .seek .iconfont {
+    color: #7E73FF;
+    font-size: 27rpx;
+  }
+  
+  .seek-name {
+    font-size: 20rpx;
+    color: #7E73FF;
+    margin-left: 5rpx;
+  }
+  
+  .bottom {
+    width: 75%;
+    margin: 30rpx auto;
+    display: flex;
+    justify-content: space-around;
+  }
+  
+  .bottom .order-itemm {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  
+  .bottom .iconfont2 {
+    font-size: 30rpx;
+  }
+  
+  .bottom text {
+    color: #8a8a8a;
+    font-size: 26rpx;
+    margin-left: 6rpx;
+  }
+  
+  /* 帖子下方的操作栏 */
+  .post-actions {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 20rpx 0;
+    background-color: #fff;
+    /* 移除上方的分隔线 */
+    /* border-top: 1rpx solid #eee; */
+  }
+  
+  .post-actions .action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #666;
+  }
+  
+  .post-actions .action-item .iconfont {
+    font-size: 70rpx;
+    margin-bottom: 10rpx;
+  }
+  
+  .post-actions .action-item.reward .iconfont {
+    color: #ffc107; /* 打赏图标的颜色 */
+  }
+  
+  .post-actions .action-item.wechat .iconfont {
+    color: #07c160; /* 微信图标的颜色 */
+  }
+  
+  .post-actions .action-item.refresh .iconfont {
+    color: #4CAF50; /* 刷新图标的颜色 */
+  }
+  
+  .post-actions .action-item.notice .iconfont {
+    color: #2196F3; /* 通知图标的颜色 */
+  }
+  
+  .post-actions .action-item.image .iconfont {
+    color: #9C27B0; /* 图片图标的颜色 */
+  }
+  
+  /* 分割线 */
+  .divider {
+    width: 100%;
+    height: 10rpx;
+    background-color: #f5f5f5;
+  }
+  
+  /* 转发、评论、点赞模块 */
+  .interaction-stats {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #fff;
+    padding: 20rpx 0;
+  }
+  
+  .interaction-stats .interaction-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #666;
+  }
+  
+  .interaction-stats .interaction-item text {
+    font-size: 28rpx;
+    margin-bottom: 10rpx;
+  }
+  
+  .interaction-stats .interaction-item .count {
+    font-size: 32rpx;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  /* 交互标签栏 */
+  .interaction-tabs {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #fff;
+    padding: 20rpx 0;
+    position: relative;
+  }
+  
+  .interaction-tabs .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #666;
+    font-size: 28rpx;
+    position: relative;
+    padding-bottom: 10rpx;
+  }
+  
+  .interaction-tabs .tab-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2rpx;
+    background-color: #ff6b6b;
+    transition: width 0.3s ease;
+  }
+  
+  .interaction-tabs .tab-item.active::after {
+    width: 100%;
+  }
+  
+  .interaction-tabs .tab-item.active {
+    color: #000;
+  }
+  
+  /* 交互内容区域 */
+  .interaction-content {
+    background-color: #fff;
+  }
+  
+  .interaction-list {
+    padding: 20rpx;
+  }
+  
+  .interaction-item {
+    display: flex;
+    align-items: flex-start; /* 保持顶部对齐 */
+    margin-bottom: 20rpx;
+    padding-bottom: 20rpx;
+    border-bottom: 1rpx solid #eee;
+  }
+
+  /* Likes-only layout */
+  .like-item {
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .interaction-item .like-section {
+    display: flex;
+    align-items: center;
+    color: #666;
+  }
+  
+  .interaction-item .like-section .like-text {
+    margin-right: 10rpx;
+    font-size: 28rpx;
+  }
+  
+  .interaction-item .like-section .iconfont {
+    font-size: 40rpx;
+    color: #999;
+  }
+  
+  .interaction-item:last-child {
+    border-bottom: none;
+  }
+  
+  .interaction-item .avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    margin-right: 20rpx;
+  }
+  
+  .interaction-item .item-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .interaction-item .username {
+    font-size: 28rpx;
+    color: #666;
+    font-weight: normal;
+    margin-bottom: 10rpx;
+  }
+  
+  .interaction-item .content {
+    font-size: 32rpx;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 20rpx; /* 保持内容与时间的间距 */
+  }
+  
+  .interaction-item .time {
+    font-size: 24rpx;
+    color: #999;
+    margin-bottom: 15rpx; /* 时间与交互图标的间距 */
+  }
+  
+  .interaction-item .time-and-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .interaction-item .interaction-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* 图标靠右对齐 */
+  }
+  
+  .interaction-item .interaction-actions .iconfont {
+    font-size: 40rpx;
+    color: #999;
+    margin-left: 20rpx;
+  }
+  
+  .more-forward {
+    text-align: center;
+    padding: 20rpx;
+    color: #666;
+    font-size: 28rpx;
+    border-top: 1rpx solid #eee;
+  }
+  
+  .more-forward text {
+    font-size: 30rpx;
+    /* color: #ff6b6b; */
+  }
+  
+  .more-comment {
+    text-align: center;
+    padding: 20rpx;
+    color: #666;
+    font-size: 28rpx;
+    border-top: 1rpx solid #eee;
+  }
+  
+  .more-comment text {
+    /* color: #ff6b6b; */
+    font-size: 30rpx;
+  }
+  
+  .more-like {
+    text-align: center;
+    padding: 20rpx;
+    color: #666;
+    font-size: 28rpx;
+    border-top: 1rpx solid #eee;
+  }
+  
+  .more-like text {
+    color: #000;
+    font-size: 30rpx;
+  }
+  
+  /* Likes specific description styling */
+  .like-description {
+    font-size: 24rpx;
+    color: #999;
+    margin-top: 6rpx;
+  }

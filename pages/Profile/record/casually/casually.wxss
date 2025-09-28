@@ -1,0 +1,56 @@
+/* pages/Profile/record/casually/casually.wxss */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f1feeb;
+    position: relative;
+    padding-top: 20rpx; /* 为导航栏腾出少量空间 */
+  }
+  
+  /* 空状态样式 */
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0;
+  }
+  
+  .empty-image {
+    width: 400rpx;
+    height: 400rpx;
+    margin-bottom: 40rpx;
+    display: block;
+  }
+  
+  .empty-text {
+    font-size: 32rpx;
+    color: #999;
+    text-align: center;
+    line-height: 1.5;
+  }
+  
+  /* 右下角浮动添加按钮 */
+  .floating-add-btn {
+    position: fixed;
+    right: 60rpx;
+    bottom: 120rpx;
+    width: 120rpx;
+    height: 120rpx;
+    background: linear-gradient(135deg, #98f2e7, #4ec6b8);
+    border-radius: 60rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8rpx 20rpx rgba(152, 242, 231, 0.3);
+    z-index: 100;
+  }
+  
+  .add-icon {
+    font-size: 48rpx;
+    color: white;
+    font-weight: bold;
+    line-height: 1;
+  }

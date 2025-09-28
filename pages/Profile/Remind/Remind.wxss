@@ -1,0 +1,164 @@
+/* pages/Profile/Remind/Remind.wxss */
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #e8ffe2;
+    position: relative;
+    padding: 20rpx 0 160rpx 0; /* 只保留上下padding，移除左右padding */
+    width: 100vw; /* 确保容器占满屏幕宽度 */
+    box-sizing: border-box;
+  }
+
+/* 提醒列表样式 */
+.reminder-list {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  width: 95%;
+}
+
+.reminder-item {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  margin: 0 10rpx 20rpx 10rpx;
+  border: 1rpx solid #e0e0e0;
+  overflow: hidden;
+  width: calc(100% - 20rpx);
+  box-sizing: border-box;
+}
+
+.reminder-content {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  position: relative;
+}
+
+.pet-avatar-container {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 25rpx;
+  flex-shrink: 0;
+}
+
+.pet-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2rpx solid #4ec6b8;
+}
+
+.reminder-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* 防止文字溢出 */
+}
+
+.reminder-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reminder-details {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+  gap: 15rpx;
+}
+
+.reminder-pet {
+  font-size: 26rpx;
+  color: #4ec6b8;
+  line-height: 1.2;
+  margin-top: -27rpx; /* 向下微调对齐 */
+}
+
+.reminder-type {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.2;
+}
+
+.reminder-time {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.reminder-cycle {
+  background-color: #f5f5f5;
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+}
+
+.delete-action {
+  position: absolute;
+  bottom: 15rpx;
+  right: 15rpx;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-icon {
+  font-size: 32rpx;
+  color: #ef4444;
+}
+  
+  /* 空状态样式 */
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0;
+  }
+  
+  .empty-image {
+    width: 400rpx;
+    height: 400rpx;
+    margin-bottom: 40rpx;
+    display: block;
+  }
+  
+  .empty-text {
+    font-size: 32rpx;
+    color: #999;
+    text-align: center;
+    line-height: 1.5;
+  }
+  
+  /* 右下角浮动添加按钮 */
+  .floating-add-btn {
+    position: fixed;
+    right: 60rpx;
+    bottom: 120rpx;
+    width: 120rpx;
+    height: 120rpx;
+    background: linear-gradient(135deg, #98f2e7, #4ec6b8);
+    border-radius: 60rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8rpx 20rpx rgba(152, 242, 231, 0.3);
+    z-index: 100;
+  }
+  
+  .add-icon {
+    font-size: 48rpx;
+    color: white;
+    font-weight: bold;
+    line-height: 1;
+  }

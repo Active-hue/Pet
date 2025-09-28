@@ -1,0 +1,781 @@
+/* pages/index/emotion/emotion.wxss */
+
+.emotion-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding: 20rpx;
+}
+
+/* 基础信息区 */
+.pet-info-section {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.pet-basic-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  justify-content: flex-start;
+}
+
+.pet-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  margin-right: 20rpx;
+  border: 2rpx solid #4ec6b8;
+}
+
+.pet-details {
+  flex: 1;
+}
+
+.pet-name-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.pet-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.pet-switch-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.switch-btn {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 25rpx;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.switch-btn:active {
+  background: #e0e0e0;
+  transform: scale(0.95);
+}
+
+.switch-icon {
+  font-size: 28rpx;
+  color: #666;
+  font-weight: bold;
+}
+
+.pet-indicator {
+  font-size: 24rpx;
+  color: #999;
+  margin: 0 5rpx;
+}
+
+.pet-meta {
+  display: flex;
+  gap: 20rpx;
+}
+
+.pet-breed, .pet-age {
+  font-size: 26rpx;
+  color: #666;
+  background-color: #f0f0f0;
+  padding: 8rpx 16rpx;
+  border-radius: 15rpx;
+}
+
+.today-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.mood-display, .activity-display {
+  flex: 1;
+  text-align: center;
+}
+
+.mood-label, .activity-label {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.mood-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.mood-emoji {
+  font-size: 40rpx;
+}
+
+.mood-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.activity-progress {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  justify-content: center;
+}
+
+.progress-bar {
+  width: 120rpx;
+  height: 12rpx;
+  background-color: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #4ec6b8;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+.activity-percentage {
+  font-size: 26rpx;
+  color: #4ec6b8;
+  font-weight: bold;
+}
+
+/* 趋势分析区 */
+.trend-section {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.time-range-display {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background-color: #f0f0f0;
+  border-radius: 15rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+
+/* 图表容器 */
+.chart-container {
+  margin-bottom: 40rpx;
+}
+
+.chart-title {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 20rpx;
+  font-weight: bold;
+}
+
+/* 折线图样式 */
+.line-chart {
+  display: flex;
+  height: 280rpx;
+  position: relative;
+}
+
+.y-axis {
+  width: 60rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-right: 10rpx;
+}
+
+.y-label {
+  font-size: 20rpx;
+  color: #999;
+  line-height: 1;
+}
+
+.chart-area {
+  flex: 1;
+  position: relative;
+  border-left: 2rpx solid #e0e0e0;
+  border-bottom: 2rpx solid #e0e0e0;
+}
+
+.grid-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.grid-line {
+  position: absolute;
+  width: 100%;
+  height: 1rpx;
+  background-color: #f0f0f0;
+}
+
+.grid-line:nth-child(1) { top: 0%; }
+.grid-line:nth-child(2) { top: 25%; }
+.grid-line:nth-child(3) { top: 50%; }
+.grid-line:nth-child(4) { top: 75%; }
+.grid-line:nth-child(5) { top: 100%; }
+
+.lines-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.line-segment {
+  position: absolute;
+  height: 4rpx;
+  background-color: #4ec6b8;
+  transform-origin: left center;
+  border-radius: 2rpx;
+  box-shadow: 0 1rpx 4rpx rgba(78, 198, 184, 0.3);
+  z-index: 1;
+  pointer-events: none; /* 防止影響點擊事件 */
+}
+
+.points-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.data-point {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  z-index: 3;
+}
+
+.point-circle {
+  width: 16rpx;
+  height: 16rpx;
+  background-color: #4ec6b8;
+  border: 3rpx solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2rpx 8rpx rgba(78, 198, 184, 0.3);
+}
+
+.point-value {
+  position: absolute;
+  top: -35rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18rpx;
+  color: #4ec6b8;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 2rpx 6rpx;
+  border-radius: 6rpx;
+}
+
+.x-axis {
+  position: absolute;
+  bottom: -30rpx;
+  width: 100%;
+  height: 20rpx;
+}
+
+.x-label {
+  position: absolute;
+  font-size: 20rpx;
+  color: #999;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+
+/* 情绪分布 */
+.mood-distribution {
+  margin-top: 30rpx;
+}
+
+.mood-stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 30rpx 0;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.mood-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 120rpx;
+}
+
+.mood-progress-ring {
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 15rpx;
+}
+
+.ring-bg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.ring-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  mask: radial-gradient(circle at center, transparent 35rpx, black 35rpx);
+  -webkit-mask: radial-gradient(circle at center, transparent 35rpx, black 35rpx);
+}
+
+.ring-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 70rpx;
+  height: 70rpx;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.ring-emoji {
+  font-size: 24rpx;
+  margin-bottom: 2rpx;
+}
+
+.ring-percent {
+  font-size: 16rpx;
+  color: #666;
+  font-weight: bold;
+}
+
+.mood-name {
+  font-size: 22rpx;
+  color: #333;
+  text-align: center;
+}
+
+.pie-chart-container {
+  margin-top: 20rpx;
+}
+
+.pie-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-color {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+}
+
+.legend-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 记录列表区 */
+.records-section {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.add-record-btn {
+  width: 50rpx;
+  height: 50rpx;
+  background-color: #4ec6b8;
+  border-radius: 25rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-icon {
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.records-list {
+  margin-top: 20rpx;
+}
+
+.record-item {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-time {
+  width: 100rpx;
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+  background-color: #f8f8f8;
+  border-radius: 10rpx;
+  padding: 10rpx 0;
+  height: fit-content;
+}
+
+.record-content {
+  flex: 1;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.record-activity {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.record-mood {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background-color: #f0f8ff;
+  padding: 8rpx 12rpx;
+  border-radius: 15rpx;
+}
+
+.record-emoji {
+  font-size: 24rpx;
+}
+
+.record-mood-text {
+  font-size: 22rpx;
+  color: #4ec6b8;
+}
+
+.record-description {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 空状态 */
+.empty-records {
+  text-align: center;
+  padding: 60rpx 20rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.6;
+  display: block;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 智能建议区 */
+.suggestions-section {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.suggestions-list {
+  margin-top: 20rpx;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15rpx;
+  padding: 20rpx;
+  background-color: #f8f9fa;
+  border-radius: 15rpx;
+  margin-bottom: 15rpx;
+}
+
+.suggestion-item:last-child {
+  margin-bottom: 0;
+}
+
+.suggestion-icon {
+  font-size: 32rpx;
+  width: 40rpx;
+  text-align: center;
+}
+
+.suggestion-content {
+  flex: 1;
+}
+
+.suggestion-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.suggestion-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 功能操作区 */
+.actions-section {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #000000;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background-color: #f8f9fa;
+  border-radius: 15rpx;
+}
+
+.action-btn:active {
+  background-color: #e9ecef;
+}
+
+.action-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  width: 90%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-form {
+  padding: 30rpx;
+}
+
+.form-row {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background-color: #f8f8f8;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 120rpx;
+  padding: 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background-color: #f8f8f8;
+  resize: none;
+}
+
+/* 选项芯片 */
+.activity-options, .mood-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.option-chip, .mood-chip {
+  padding: 15rpx 25rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 25rpx;
+  font-size: 26rpx;
+  color: #666;
+  background-color: #f8f8f8;
+}
+
+.option-chip.selected, .mood-chip.selected {
+  background-color: #4ec6b8;
+  color: #ffffff;
+  border-color: #4ec6b8;
+}
+
+.mood-chip {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.mood-chip-emoji {
+  font-size: 24rpx;
+}
+
+.mood-chip-text {
+  font-size: 24rpx;
+}
+
+/* 弹窗按钮 */
+.modal-actions {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 88rpx;
+  border: none;
+  font-size: 28rpx;
+  border-radius: 0;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.cancel-btn {
+  background-color: #f8f8f8;
+  color: #666;
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.confirm-btn {
+  background-color: #4ec6b8;
+  color: #ffffff;
+}

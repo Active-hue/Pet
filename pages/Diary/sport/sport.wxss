@@ -1,0 +1,716 @@
+/* 主容器 */
+.container {
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 40rpx 20rpx 140rpx 20rpx;
+    overflow-y: visible;
+    position: relative;
+  }
+  
+  .content-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+  }
+  
+  /* 外层正方形容器 */
+  .tablet-container {
+    width: 680rpx;
+    height: 680rpx;
+    margin: 0 auto;
+    background: #4ECDC4;
+    border-radius: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin-bottom: 40rpx;
+    border: 1.5px black solid;
+  }
+  
+  /* 内层长方形平板 */
+  .tablet-container::before {
+    content: '';
+    position: absolute;
+    width: 600rpx;
+    height: 440rpx;
+    background: #fff;
+    border-radius: 24rpx;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+  
+  /* 平板内容容器 */
+  .tablet-content {
+    position: relative;
+    width: 640rpx;
+    height: 580rpx;
+    z-index: 2;
+    border-radius: 24rpx;
+    overflow: hidden;
+    background: #fff;
+    border: 1.5px black solid;
+  }
+  
+  /* 平板头部 */
+  .tablet-header {
+    background: #f8f8f8;
+    padding: 16rpx 30rpx;
+  }
+  
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12rpx;
+  }
+  
+  .time-info {
+    font-size: 24rpx;
+    color: #333;
+    font-weight: bold;
+    letter-spacing: 1rpx;
+  }
+  
+  .signal-battery {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+  }
+  
+  .signal-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3rpx;
+  }
+  
+  .bar {
+    width: 4rpx;
+    height: 16rpx;
+    background: #ccc;
+    border-radius: 1rpx;
+  }
+  
+  .bar.active {
+    background: #333;
+  }
+  
+  .battery {
+    width: 40rpx;
+    height: 20rpx;
+    border: 2rpx solid #333;
+    border-radius: 4rpx;
+    position: relative;
+  }
+  
+  .battery::after {
+    content: '';
+    position: absolute;
+    right: -4rpx;
+    top: 6rpx;
+    width: 2rpx;
+    height: 8rpx;
+    background: #333;
+    border-radius: 0 2rpx 2rpx 0;
+  }
+  
+  .battery-level {
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff9500 0%, #ffad33 100%);
+    border-radius: 2rpx;
+  }
+  
+  .header-divider {
+    width: 100%;
+    height: 2rpx;
+    background: #ddd;
+  }
+  
+  /* 数据展示区域 */
+  .data-section {
+    display: flex;
+    padding: 30rpx 40rpx;
+    position: relative;
+  }
+  
+   .data-item {
+     flex: 1;
+     text-align: center;
+   }
+   
+   .data-row {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 12rpx;
+     margin-bottom: 12rpx;
+   }
+   
+   .data-icon {
+     width: 32rpx;
+     height: 32rpx;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     position: relative;
+     font-size: 28rpx;
+     color: #4ECDC4;
+   }
+   
+   /* 运动图标 - 圆形带内圆 */
+   .sport-icon-circle {
+     width: 32rpx;
+     height: 32rpx;
+     border: 3rpx solid #4ECDC4;
+     border-radius: 50%;
+     background: transparent;
+   }
+   
+   .sport-icon-inner {
+     width: 16rpx;
+     height: 16rpx;
+     background: #4ECDC4;
+     border-radius: 50%;
+   }
+   
+   /* 热量图标 - 心形 */
+   .calorie-icon-heart {
+     width: 32rpx;
+     height: 32rpx;
+   }
+   
+   .heart-shape {
+     width: 24rpx;
+     height: 22rpx;
+     position: relative;
+     transform: rotate(-45deg);
+   }
+   
+   .heart-shape::before,
+   .heart-shape::after {
+     content: '';
+     width: 12rpx;
+     height: 19rpx;
+     position: absolute;
+     left: 12rpx;
+     transform: rotate(-45deg);
+     background: #4ECDC4;
+     border-radius: 12rpx 12rpx 0 0;
+     transform-origin: 0 100%;
+   }
+   
+   .heart-shape::after {
+     left: 0;
+     transform: rotate(45deg);
+     transform-origin: 100% 100%;
+   }
+   
+   .data-label {
+     font-size: 24rpx;
+     color: #999;
+     margin-left: -6rpx;
+   }
+  
+  .data-value {
+    font-size: 48rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .data-unit {
+    font-size: 24rpx;
+    font-weight: normal;
+    color: #666;
+  }
+  
+  .data-divider {
+    width: 2rpx;
+    height: 80rpx;
+    background: #eee;
+    margin: 0 40rpx;
+    align-self: center;
+  }
+  
+  /* 图表区域 */
+  .chart-section {
+    position: relative;
+    height: 240rpx;
+    background: #fff;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+  }
+  
+  /* 图表图片样式 */
+  .chart-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  
+  /* 运动背景区域 */
+  .sport-background {
+    position: relative;
+    width: 100%;
+    height: 280rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* 进度圆环 */
+  .progress-circle {
+    position: relative;
+    width: 150rpx;
+    height: 150rpx;
+    z-index: 2;
+  }
+  
+  .canvas {
+    width: 150rpx;
+    height: 150rpx;
+  }
+  
+  .progress-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  
+  .center-text {
+    font-size: 24rpx;
+    color: #666;
+    margin-bottom: 4rpx;
+  }
+  
+  .center-value {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* 跑步装饰 */
+  .running-decoration {
+    position: absolute;
+    right: 40rpx;
+    top: 20rpx;
+    z-index: 1;
+  }
+  
+  .running-icon {
+    font-size: 120rpx;
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  /* 记录区域 */
+  .record-section {
+    position: absolute;
+    bottom: 20rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+  }
+  
+  .record-text {
+    font-size: 24rpx;
+    color: #666;
+  }
+  
+  .record-btn {
+    width: 60rpx;
+    height: 60rpx;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .record-btn .iconfont {
+    font-size: 32rpx;
+    color: #4ECDC4;
+  }
+  
+  /* 记录区域样式 */
+  .records-section {
+    width: 92%;
+    margin: 0 auto;
+    position: relative;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20rpx;
+  }
+  
+  .section-title {
+    display: flex;
+    align-items: center;
+  }
+  
+  .title-text {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .section-more {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+  }
+  
+  .more-text {
+    font-size: 28rpx;
+    color: #999;
+  }
+  
+  .more-icon {
+    font-size: 24rpx;
+    color: #999;
+  }
+  
+  /* 空记录状态 */
+  .empty-record-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60rpx 20rpx;
+    /* background: #f9f9f9; */
+    /* border-radius: 16rpx; */
+   
+  }
+  
+  .empty-record-image {
+    width: 160rpx;
+    height: 160rpx;
+    margin-bottom: 20rpx;
+    opacity: 1;
+  }
+  
+  .empty-record-text {
+    font-size: 30rpx;
+    color: #999;
+  }
+  
+  /* 运动记录列表 */
+  .sport-records-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .record-item-wrapper {
+    width: 100%;
+  }
+  
+  .record-swipe-container {
+    width: 100%;
+    height: 160rpx;
+    position: relative;
+    overflow: hidden;
+    background: #4ECDC4;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+  }
+  
+  .sport-record-item {
+    width: 100%;
+    height: 160rpx;
+    padding: 20rpx;
+    background: #fff;
+    border-radius: 16rpx;
+    border: 1px solid #333;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    border: 1.5px black solid;
+  }
+  
+  .delete-btn {
+    position: absolute;
+    top: 50%;
+    right: 30rpx;
+    transform: translateY(-50%);
+    width: 80rpx;
+    height: 60rpx;
+    background-color: transparent;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8rpx;
+    font-size: 28rpx;
+    z-index: 1;
+    font-weight: bold;
+  }
+  
+  .record-time {
+    font-size: 28rpx;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  .record-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8rpx 0;
+  }
+  
+  .record-label {
+    font-size: 32rpx;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  .record-exercise-time {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #4ECDC4;
+  }
+  
+  .record-unit {
+    font-size: 24rpx;
+    color: #999;
+    margin-left: 4rpx;
+  }
+  
+  .record-formula {
+    font-size: 24rpx;
+    color: #999;
+    text-align: right;
+    margin-top: 8rpx;
+    line-height: 1.2;
+  }
+  
+  .highlight {
+    color: #4ECDC4;
+  }
+  
+  /* 模态框样式 */
+  .modal-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+  
+  .modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600rpx;
+    background: #fff;
+    border-radius: 20rpx;
+    z-index: 1001;
+    overflow: hidden;
+  }
+  
+  .modal-content {
+    width: 100%;
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40rpx 40rpx 20rpx;
+    border-bottom: 1rpx solid #eee;
+  }
+  
+  .modal-title {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .modal-close {
+    font-size: 48rpx;
+    color: #999;
+    cursor: pointer;
+  }
+  
+  .modal-body {
+    padding: 40rpx;
+  }
+
+  .calorie-info {
+    background: #f8f9fa;
+    padding: 16rpx 20rpx;
+    border-radius: 12rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .calorie-label {
+    font-size: 26rpx;
+    color: #666;
+    text-align: center;
+    display: block;
+  }
+  
+  .calorie-preview {
+    background: #e8f5e8;
+    padding: 12rpx 20rpx;
+    border-radius: 8rpx;
+    margin: 16rpx 0;
+    text-align: center;
+  }
+  
+  .preview-text {
+    font-size: 28rpx;
+    color: #4ECDC4;
+    font-weight: bold;
+  }
+  
+  .input-section {
+    margin-bottom: 40rpx;
+  }
+  
+  .input-label {
+    font-size: 28rpx;
+    color: #333;
+    margin-bottom: 16rpx;
+    display: block;
+  }
+  
+  .input-row {
+    display: flex;
+    align-items: center;
+    border: 2rpx solid #eee;
+    border-radius: 12rpx;
+    padding: 0 20rpx;
+  }
+  
+  .time-input {
+    flex: 1;
+    height: 80rpx;
+    font-size: 32rpx;
+    color: #333;
+  }
+  
+  .input-unit {
+    font-size: 28rpx;
+    color: #999;
+    margin-left: 16rpx;
+  }
+  
+  .quick-actions {
+    margin-top: 30rpx;
+  }
+  
+  .quick-title {
+    font-size: 28rpx;
+    color: #333;
+    margin-bottom: 20rpx;
+    display: block;
+  }
+  
+  .quick-buttons {
+    display: flex;
+    gap: 16rpx;
+    flex-wrap: wrap;
+  }
+  
+  .quick-btn {
+    padding: 16rpx 24rpx;
+    border: 2rpx solid #eee;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    color: #666;
+    background: #f9f9f9;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .quick-btn.active {
+    border-color: #4ECDC4;
+    background: #4ECDC4;
+    color: #fff;
+  }
+  
+  .modal-footer {
+    display: flex;
+    border-top: 1rpx solid #eee;
+  }
+  
+  .modal-btn {
+    flex: 1;
+    padding: 32rpx 0;
+    text-align: center;
+    font-size: 32rpx;
+    cursor: pointer;
+  }
+  
+  .modal-btn.cancel {
+    color: #999;
+    border-right: 1rpx solid #eee;
+  }
+  
+  .modal-btn.confirm {
+    color: #4ECDC4;
+    font-weight: bold;
+  }
+  
+/* 固定底部记录按钮 */
+.fixed-record-btn {
+  position: fixed;
+  bottom: 30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680rpx;
+  height: 100rpx;
+  background: #4ECDC4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  z-index: 100;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  border-radius: 50rpx;
+  margin-bottom: env(safe-area-inset-bottom);
+}
+  
+  .record-icon {
+    font-size: 36rpx;
+    color: #fff;
+  }
+  
+  .record-text {
+    font-size: 32rpx;
+    color: #fff;
+    font-weight: bold;
+  }

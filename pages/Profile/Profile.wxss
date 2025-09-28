@@ -1,0 +1,296 @@
+page {
+    background-color: #f5f5f5;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .container {
+    display: flex;
+    flex-direction: column;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Profile页面始终使用明亮主题 */
+
+  /* 集成的导航栏图标样式 */
+  .integrated-navbar-icons {
+    position: absolute;
+    top: var(--status-bar-height, 44rpx);
+    right: 30rpx;
+    display: flex;
+    gap: 30rpx;
+    z-index: 1000;
+  }
+
+  .navbar-icon {
+    font-size: 40rpx;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .profile-top-content {
+    width: 100%;
+    background: linear-gradient(to bottom, #8df2e6, #f5f5f5);
+    padding-top: calc(var(--status-bar-height, 44rpx) + 30rpx) !important; /* 为状态栏和图标留出空间 */
+    padding-bottom: 20rpx !important;
+    position: relative; /* 为绝对定位的图标提供定位上下文 */
+    flex-shrink: 0; /* 防止被压缩 */
+  }
+  
+  .header {
+    width: 100%;
+    background-color: transparent !important;
+    padding: 100rpx 0 0 0 !important; /* 增加顶部间距 */
+    margin: 0 !important;
+    position: relative !important;
+  }
+  
+  .switch-account {
+    position: absolute !important;
+    top: 15rpx !important; /* 调整此值使其在顶部更精确 */
+    right: 30rpx !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 100 !important;
+  }
+  
+  .switch-account-icon {
+    font-size: 32rpx !important;
+    /* color: #666; */
+    margin-right: 8rpx !important;
+  }
+  
+  .switch-account-text {
+    font-size: 28rpx !important;
+    color: #44a095 !important;
+  }
+  
+  .avatar-section {
+    display: flex !important;
+    align-items: center !important;
+    padding-top: 0 !important; /* 移除 avatar-section 自身的顶部填充，由 profile-top-content 控制 */
+    margin-top: 20rpx !important; /* 调整头像部分的顶部间距 */
+    margin-bottom: 20rpx !important;
+  }
+  
+  .avatar-container {
+    position: relative !important;
+    width: 150rpx !important;
+    height: 150rpx !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    margin-right: 30rpx !important;
+    margin-left: 30rpx !important;
+    margin-top: 0 !important; /* 确保没有额外的顶部间距 */
+    padding: 0 !important;
+    background-color: transparent !important;
+    line-height: normal !important;
+  }
+  
+  .avatar-container::after {
+    border: none !important;
+  }
+  
+  .avatar {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  
+  .upload-text {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    color: white !important;
+    font-size: 24rpx !important;
+    padding: 0 !important;
+    z-index: 10 !important;
+  }
+  
+  .user-info {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  
+  .username {
+    font-size: 36rpx !important;
+    font-weight: bold !important;
+    margin-bottom: 10rpx !important;
+  }
+  
+  .username-input {
+    font-size: 36rpx !important;
+    font-weight: bold !important;
+    margin-bottom: 10rpx !important;
+    color: #333 !important;
+    border: none !important; /* 移除 input 默认边框 */
+    background-color: transparent !important; /* 移除 input 默认背景 */
+    padding: 0 !important;
+    line-height: normal !important; /* 移除 input 默认行高 */
+  }
+  
+  .nursery-official {
+    font-size: 30rpx;
+    color: #666;
+  }
+  
+  .nursery-official-btn {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    border-radius: 20rpx !important;
+    padding: 8rpx 15rpx !important;
+    margin-top: 10rpx !important;
+    width: 200rpx !important;
+  }
+  
+  .nursery-official-text {
+    font-size: 28rpx;
+    color: #333;
+    text-align: center; /* 文字居中 */
+  }
+  
+  .nursery-official-arrow {
+    font-size: 24rpx;
+    color: #666;
+    margin-left: 5rpx;
+  }
+    
+    .stats-section {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      background-color: transparent; /* 移除 stats-section 自身背景色 */
+      padding: 30rpx 0;
+    }
+    
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .stat-number {
+      font-size: 48rpx;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10rpx;
+    }
+    
+    .stat-label {
+      font-size: 28rpx;
+      color: #666;
+    }
+    
+    .menu-section {
+      width: 100%;
+      background-color: white;
+      margin-top: 20rpx;
+    }
+    
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30rpx;
+      border-bottom: 1rpx solid #f0f0f0;
+    }
+    
+    .menu-label {
+      font-size: 32rpx;
+      color: #333;
+    }
+    
+    .menu-arrow {
+      color: #999;
+      font-size: 36rpx;
+    }
+
+    /* 常用功能模块样式 */
+    .functions-section {
+      width: 100%;
+      margin-top: 30rpx;
+      padding: 0 30rpx;
+      flex-shrink: 0; /* 防止被压缩 */
+    }
+
+    .functions-title {
+      font-size: 40rpx;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 30rpx;
+      text-align: left;
+      margin-left: 40rpx;
+    }
+
+    .functions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 35rpx;
+      width: 100%;
+      max-width: 600rpx;
+      margin: 0 auto;
+      padding: 0 20rpx;
+    }
+
+    .function-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10rpx 10rpx;
+      border-radius: 16rpx;
+      transition: all 0.3s ease;
+      margin-top: -10rpx;
+    }
+
+    .function-item:active {
+      transform: scale(0.95);
+      background-color: #f8f9fa;
+    }
+
+    .function-icon {
+      width: 100rpx;
+      height: 100rpx;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56rpx;
+      margin-bottom: 15rpx;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+    }
+
+    /* iconfont 图标样式 */
+    .function-item .iconfont {
+      width: 100rpx;
+      height: 100rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50rpx;
+      /* margin-bottom: 1rpx; */
+      color: #666;
+    }
+
+     
+     .function-label {
+       font-size: 28rpx;
+       color: #333;
+       text-align: center;
+       font-weight: 500;
+       white-space: nowrap;
+       transition: color 0.3s ease;
+     }
+
+     /* Profile页面保持明亮主题，移除暗色模式样式 */
+    

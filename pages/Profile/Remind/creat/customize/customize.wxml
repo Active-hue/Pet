@@ -1,0 +1,285 @@
+<!--pages/Profile/Remind/creat/customize/customize.wxml-->
+<view class="container">
+  <!-- 第一个模块：基本信息 -->
+  <view class="form-section basic-info-section">
+    <!-- 提醒宠物 -->
+    <view class="form-item">
+      <text class="form-label">提醒宠物</text>
+      <view class="form-value" bindtap="selectPet">
+        <text class="value-text">{{selectedPet || 'hh'}}</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <!-- 提醒名称 -->
+    <view class="form-item">
+      <text class="form-label">提醒名称</text>
+      <view class="form-value">
+        <input class="value-input" placeholder="填写提醒名称" value="{{reminderName}}" bindinput="onReminderNameInput"/>
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <!-- 提醒类型 -->
+    <view class="form-item last-item">
+      <text class="form-label">提醒类型</text>
+      <view class="form-value" bindtap="selectReminderType">
+        <text class="value-text placeholder">{{selectedReminderType || '请选择提醒类型'}}</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第二个模块：时间设置 -->
+  <view class="form-section time-setting-section">
+    <!-- 计划日期 -->
+    <view class="form-item">
+      <text class="form-label">计划日期</text>
+      <view class="form-value" bindtap="selectDate">
+        <text class="value-text">{{selectedDate || '2025.09.26'}}</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <!-- 计划周期 -->
+    <view class="form-item">
+      <text class="form-label">计划周期</text>
+      <view class="form-value" bindtap="selectCycle">
+        <text class="value-text">{{selectedCycle || '单次计划'}}</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <!-- 提醒时间 -->
+    <view class="form-item">
+      <text class="form-label">提醒时间</text>
+      <view class="time-selector">
+        <view class="time-btn {{timeType === 'today' ? 'active' : ''}}" bindtap="selectTimeType" data-type="today">
+          <text>{{selectedAdvanceDays || '当天'}}</text>
+        </view>
+        <view class="time-btn {{timeType === 'custom' ? 'active' : ''}}" bindtap="selectTimeType" data-type="custom">
+          <text>{{selectedTime || '19:00'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提醒预览（在第二个模块内） -->
+    <view class="reminder-preview">
+      <text class="preview-text">我们将会于{{selectedDate || '2025年09月26日'}}{{selectedTime || '19:00'}}提醒您</text>
+    </view>
+  </view>
+
+  <!-- 第三个模块：温馨提示 -->
+  <view class="form-section tip-section tips-section">
+    <view class="tip-content-wrapper">
+      <view class="tip-header">
+        <view class="tip-dot"></view>
+        <text class="tip-title">温馨提示</text>
+      </view>
+      <text class="tip-content">可自定义设置任意提醒名称，记得选择提醒类型哦~</text>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-btn" bindtap="saveReminder">
+    <text>保存</text>
+  </view>
+
+  <!-- 宠物选择弹框 -->
+  <view class="pet-selector-mask" wx:if="{{showPetSelector}}" bindtap="closePetSelector"></view>
+  <view class="pet-selector-modal" wx:if="{{showPetSelector}}">
+    <view class="pet-selector-header">
+      <text class="cancel-btn" bindtap="closePetSelector">取消</text>
+      <text class="modal-title">选择提醒宠物</text>
+      <view></view>
+    </view>
+    
+    <view class="pet-selector-content">
+      <text class="pet-selector-subtitle">该事项是针对哪只/哪些宠物的？可多选</text>
+      
+      <!-- 有宠物时显示宠物列表 -->
+      <view class="pet-list" wx:if="{{petList.length > 0}}">
+        <view 
+          wx:for="{{petList}}" 
+          wx:key="name" 
+          class="pet-item"
+          bindtap="selectSpecificPet"
+          data-pet="{{item}}"
+        >
+          <view class="selection-indicator-left">
+            <view class="checkmark-circle {{item.isSelected ? 'selected' : ''}}">
+              <text class="checkmark" wx:if="{{item.isSelected}}">✓</text>
+            </view>
+          </view>
+          <view class="pet-avatar-container">
+            <image class="pet-avatar" src="{{item.avatarUrl || item.avatar}}" mode="aspectFill"></image>
+          </view>
+          <text class="pet-name">{{item.name}}</text>
+        </view>
+      </view>
+      
+      <!-- 没有宠物时显示空状态 -->
+      <view class="empty-state" wx:else>
+        <view class="empty-icon">🐾</view>
+        <text class="empty-text">暂无宠物</text>
+        <text class="empty-desc">请先在首页添加宠物</text>
+        <view class="add-pet-btn" bindtap="goToAddPet">
+          <text>添加宠物</text>
+        </view>
+      </view>
+      
+      <!-- 底部确定按钮 -->
+      <view class="pet-selector-confirm-btn" bindtap="confirmPetSelection">
+        <text>确定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提醒类型选择弹框 -->
+  <view class="reminder-type-modal {{showReminderTypeSelector ? 'show' : ''}}" bindtap="closeReminderTypeSelector">
+    <view class="reminder-type-modal-content" catchtap="stopPropagation">
+      <view class="reminder-type-modal-header">
+        <text class="reminder-type-modal-cancel" bindtap="closeReminderTypeSelector">取消</text>
+        <text class="reminder-type-modal-title">提醒类型</text>
+      </view>
+      
+      <text class="reminder-type-selector-subtitle">该提醒事项是属于以下哪个类型的？</text>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="reminder-type-picker-container">
+        <picker-view class="reminder-type-picker-view" value="{{reminderTypePickerValue}}" bindchange="onReminderTypePickerChange">
+          <picker-view-column>
+            <view wx:for="{{reminderTypeOptions}}" wx:key="index" class="reminder-type-picker-item">
+              {{item}}
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="reminder-type-modal-footer">
+        <button class="reminder-type-confirm-btn" bindtap="confirmReminderTypeSelection">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期选择弹框 -->
+  <view class="date-modal {{showDateSelector ? 'show' : ''}}" bindtap="closeDateSelector">
+    <view class="date-modal-content" catchtap="stopPropagation">
+      <view class="date-modal-header">
+        <text class="date-modal-cancel" bindtap="closeDateSelector">取消</text>
+        <text class="date-modal-title">计划日期</text>
+      </view>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="date-picker-container">
+        <picker-view class="date-picker-view" value="{{datePickerValue}}" bindchange="onDatePickerChange">
+          <picker-view-column>
+            <view wx:for="{{yearOptions}}" wx:key="index" class="date-picker-item">
+              {{item}}年
+            </view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{monthOptions}}" wx:key="index" class="date-picker-item">
+              {{item}}月
+            </view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{dayOptions}}" wx:key="index" class="date-picker-item">
+              {{item}}日
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="date-modal-footer">
+        <button class="date-confirm-btn" bindtap="confirmDateSelection">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 周期选择弹框 -->
+  <view class="cycle-modal {{showCycleSelector ? 'show' : ''}}" bindtap="closeCycleSelector">
+    <view class="cycle-modal-content" catchtap="stopPropagation">
+      <view class="cycle-modal-header">
+        <text class="cycle-modal-cancel" bindtap="closeCycleSelector">取消</text>
+        <text class="cycle-modal-title">选择计划周期</text>
+      </view>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="cycle-picker-container">
+        <picker-view class="cycle-picker-view" value="{{cyclePickerValue}}" bindchange="onCyclePickerChange">
+          <picker-view-column>
+            <view wx:for="{{cycleOptions}}" wx:key="index" class="cycle-picker-item">
+              {{item}}
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="cycle-modal-footer">
+        <button class="cycle-confirm-btn" bindtap="confirmCycleSelection">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提前天数选择弹框 -->
+  <view class="advance-days-modal {{showAdvanceDaysSelector ? 'show' : ''}}" bindtap="closeAdvanceDaysSelector">
+    <view class="advance-days-modal-content" catchtap="stopPropagation">
+      <view class="advance-days-modal-header">
+        <text class="advance-days-modal-cancel" bindtap="closeAdvanceDaysSelector">取消</text>
+        <text class="advance-days-modal-title">选择提前天数</text>
+      </view>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="advance-days-picker-container">
+        <picker-view class="advance-days-picker-view" value="{{advanceDaysPickerValue}}" bindchange="onAdvanceDaysPickerChange">
+          <picker-view-column>
+            <view wx:for="{{advanceDaysOptions}}" wx:key="index" class="advance-days-picker-item">
+              {{item}}
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="advance-days-modal-footer">
+        <button class="advance-days-confirm-btn" bindtap="confirmAdvanceDaysSelection">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 时间选择弹框 -->
+  <view class="time-modal {{showTimeSelector ? 'show' : ''}}" bindtap="closeTimeSelector">
+    <view class="time-modal-content" catchtap="stopPropagation">
+      <view class="time-modal-header">
+        <text class="time-modal-cancel" bindtap="closeTimeSelector">取消</text>
+        <text class="time-modal-title">提醒时间</text>
+      </view>
+      
+      <!-- 时分标签 -->
+      <view class="time-labels">
+        <text class="time-label">时</text>
+        <text class="time-label">分</text>
+      </view>
+      
+      <!-- 滚动选择器区域 -->
+      <view class="time-picker-container">
+        <picker-view class="time-picker-view" value="{{timePickerValue}}" bindchange="onTimePickerChange">
+          <picker-view-column>
+            <view wx:for="{{hourOptions}}" wx:key="index" class="time-picker-item">
+              {{item}}
+            </view>
+          </picker-view-column>
+          <picker-view-column>
+            <view wx:for="{{minuteOptions}}" wx:key="index" class="time-picker-item">
+              {{item}}
+            </view>
+          </picker-view-column>
+        </picker-view>
+      </view>
+      
+      <view class="time-modal-footer">
+        <button class="time-confirm-btn" bindtap="confirmTimeSelection">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

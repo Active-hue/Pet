@@ -1,0 +1,446 @@
+/* 页面样式 */
+page {
+    height: 100%;
+    overflow-y: auto;
+  }
+  
+  /* 首页容器样式 */
+  .index-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 100rpx; /* 为tabbar预留空间 */
+  }
+  
+  /* 集成的导航栏图标样式 */
+  .integrated-navbar-icons {
+    position: fixed;
+    top: var(--status-bar-height, 44rpx);
+    right: 30rpx;
+    display: flex;
+    gap: 30rpx;
+    z-index: 1000;
+  }
+  
+  .navbar-icon {
+    font-size: 40rpx;
+    color: rgba(51, 51, 51, 0.8);
+  }
+  
+  .add-header {
+      display: flex;
+      align-items: center;
+      padding: calc(var(--status-bar-height, 44rpx) + 100rpx) 30rpx 20rpx 30rpx;
+      background: linear-gradient(180deg, #88f5e8 0%, #c3ddda 100%);
+      margin-bottom: 20rpx;
+      position: relative;
+    }
+    .add-title {
+      font-size: 40rpx;
+      font-weight: bold;
+      color: #333;
+    }
+    .add-plus {
+      font-size: 36rpx;
+      color: #333;
+      margin-left: 15rpx;
+    }
+    
+    /* 宠物名字列表样式 */
+    .pet-names-scroll {
+      flex: 1;
+      white-space: nowrap;
+    }
+    
+    .pet-name-item {
+      display: inline-block;
+      padding: 8rpx 15rpx;
+      margin-right: 20rpx;
+      transition: all 0.3s ease;
+    }
+    
+    .pet-name-item.active {
+      transform: scale(1.1);
+    }
+    
+    .pet-name-text {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    /* 内联加号样式 */
+    .add-plus-inline {
+      font-size: 32rpx;
+      color: #333;
+    }
+    
+    .pet-cards {
+      margin: 20rpx 20rpx 30rpx 20rpx;
+    }
+    
+    .pet-swiper {
+      height: 240rpx; /* 增加高度以确保底部边框完整显示：头像(100rpx) + 内边距(40rpx) + pet-days区域(80rpx) + 边框空间(20rpx) */
+    }
+    
+    .pet-swiper swiper-item {
+      padding: 0; /* 移除左右间距，防止内容被挤压 */
+      box-sizing: border-box;
+    }
+    
+    /* 公共样式 */
+    .pet-card, .add-pet-card {
+      background-color: #ffffff;
+      border-radius: 20rpx;
+      padding: 20rpx;
+      border: 1rpx solid #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      box-sizing: border-box;
+    }
+    
+    /* swiper中的宠物卡片样式 */
+    .pet-card {
+      margin-bottom: 0; /* 在swiper中移除底部边距，避免被截断 */
+      height: calc(100% - 4rpx); /* 让卡片充满swiper-item的高度，但留出边框空间 */
+      width: 100%; /* swiper中需要占满宽度 */
+    }
+    
+    /* 独立的添加宠物卡片样式 */
+    .add-pet-card {
+      margin: 20rpx 20rpx 30rpx 20rpx; /* 设置合适的边距 */
+      height: auto; /* 自动高度 */
+    }
+    
+    .pet-content, .add-pet-content {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background-color: transparent;
+    }
+    
+    .pet-avatar, .add-pet-avatar {
+      width: 100rpx;
+      height: 100rpx;
+      margin-right: 30rpx;
+      border-radius: 100%;
+      border: 2rpx solid #4ec6b8;
+    }
+    
+    .pet-info, .add-pet-info {
+      display: flex;
+      flex-direction: column;
+      background-color: transparent;
+      flex: 1;
+    }
+    
+    .pet-name-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5rpx;
+    }
+    
+    .pet-name, .add-pet-title {
+      font-size: 36rpx;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .pet-details-row {
+      display: flex;
+      align-items: center;
+    }
+    
+    .pet-breed {
+      font-size: 24rpx;
+      color: #666;
+      margin-right: 15rpx;
+    }
+    
+    .pet-age {
+      font-size: 24rpx;
+      color: #4ec6b8;
+      background: rgba(78, 198, 184, 0.1);
+      padding: 4rpx 12rpx;
+      border-radius: 12rpx;
+      margin-right: 15rpx;
+    }
+    
+    .pet-constellation {
+      font-size: 24rpx;
+      color: #666;
+    }
+    
+    .add-pet-desc {
+      font-size: 24rpx;
+      color: #666;
+      margin-top: 8rpx;
+    }
+    
+    .pet-arrow {
+      font-size: 36rpx;
+      color: #ccc;
+      margin-left: 10rpx;
+    }
+    
+    .pet-days, .add-pet-days {
+      margin-top: 20rpx; /* 减少上边距 */
+      padding-top: 15rpx; /* 减少上内边距 */
+      border-top: 1rpx solid rgba(0, 0, 0, 0.1);
+      width: 100%;
+      text-align: center;
+      font-size: 26rpx; /* 稍微减小字体 */
+      color: #666;
+      line-height: 1.2; /* 设置行高 */
+    }
+    
+    .pet-menu {
+      display: flex;
+      justify-content: space-around;
+      padding: 20rpx 30rpx;
+      background-color: #fff;
+      border-radius: 20rpx;
+      margin: 20rpx 20rpx 40rpx 20rpx;
+      border: 1rpx solid #000000;
+    }
+    
+    .pet-menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .pet-menu-image {
+      width: 80rpx;
+      height: 80rpx;
+      margin-bottom: 10rpx;
+    }
+    
+    .pet-menu-text {
+      font-size: 24rpx;
+      color: #333;
+    }
+    
+    .today-reminders {
+      background-color: #fff;
+      border-radius: 20rpx;
+      margin: 20rpx 20rpx 40rpx 20rpx;
+      padding: 25rpx;
+      border: 1rpx solid #000000;
+    }
+    
+    .reminders-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20rpx;
+    }
+    
+    .reminders-title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .reminders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20rpx;
+    }
+    
+    .reminder-item {
+      display: flex;
+      align-items: center;
+      padding: 20rpx;
+      border-radius: 15rpx;
+      background-color: #f9f9f9;
+    }
+    
+    .high-priority {
+      background-color: rgba(255, 87, 51, 0.1);
+    }
+    
+    .reminder-icon {
+      width: 60rpx;
+      height: 60rpx;
+      border-radius: 50%;
+      background-color: #4ec6b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20rpx;
+    }
+    
+    .high-priority .reminder-icon {
+      background-color: #ff5733;
+    }
+    
+    .reminder-icon text {
+      color: white;
+      font-size: 32rpx;
+    }
+    
+    .reminder-pet-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2rpx solid white;
+    }
+    
+    .reminder-content {
+      flex: 1;
+    }
+    
+    .reminder-text {
+      font-size: 28rpx;
+      color: #333;
+      display: block;
+      margin-bottom: 5rpx;
+    }
+    
+    .reminder-time {
+      font-size: 24rpx;
+      color: #999;
+    }
+    
+    .no-reminders {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40rpx 0;
+    }
+    
+    .no-reminders text:first-child {
+      font-size: 60rpx;
+      color: #4ec6b8;
+      margin-bottom: 20rpx;
+    }
+    
+    .no-reminders-text {
+      font-size: 28rpx;
+      color: #999;
+    }
+    
+    .pet-mood-activity {
+      background-color: #fff;
+      border-radius: 20rpx;
+      margin: 20rpx 20rpx 160rpx 20rpx;
+      padding: 25rpx;
+      border: 1rpx solid #000000;
+    }
+    
+    .mood-header {
+      margin-bottom: 20rpx;
+    }
+    
+    .mood-title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .pet-mood-card {
+      display: flex;
+      background-color: #f9f9f9;
+      border-radius: 15rpx;
+      padding: 20rpx;
+    }
+    
+    .pet-mood-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 20rpx;
+    }
+    
+    .pet-mood-avatar image {
+      width: 80rpx;
+      height: 80rpx;
+      border-radius: 50%;
+      margin-bottom: 10rpx;
+    }
+    
+    .pet-mood-details {
+      flex: 1;
+    }
+    
+    .mood-status {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15rpx;
+    }
+    
+    .mood-emoji {
+      font-size: 32rpx;
+      margin-right: 10rpx;
+    }
+    
+    .mood-text {
+      font-size: 26rpx;
+      color: #666;
+    }
+    
+    .activity-bar {
+      display: flex;
+      align-items: center;
+      margin-top: 20rpx;
+    }
+    
+    .activity-label {
+      font-size: 24rpx;
+      color: #333;
+      margin-right: 15rpx;
+      width: 80rpx;
+    }
+    
+    .activity-progress {
+      flex: 1;
+      height: 12rpx;
+      background-color: #f0f0f0;
+      border-radius: 6rpx;
+      overflow: hidden;
+      margin-right: 15rpx;
+    }
+    
+    .activity-level {
+      height: 100%;
+      background-color: #4ec6b8;
+      border-radius: 6rpx;
+    }
+    
+    .activity-percentage {
+      font-size: 24rpx;
+      color: #4ec6b8;
+      font-weight: bold;
+    }
+    
+    /* 宠物情绪与活跃度的空状态样式 */
+    .empty-mood-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60rpx 40rpx;
+      text-align: center;
+    }
+    
+    .empty-mood-icon {
+      font-size: 100rpx;
+      margin-bottom: 30rpx;
+      opacity: 0.6;
+    }
+    
+    .empty-mood-title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 15rpx;
+    }
+    
+    .empty-mood-subtitle {
+      font-size: 26rpx;
+      color: #999;
+      line-height: 1.4;
+    }

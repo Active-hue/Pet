@@ -1,0 +1,171 @@
+<!--pages/index/Encyclopedia/Encyclopedia.wxml-->
+<view class="encyclopedia-container">
+  <!-- 顶部导航栏 -->
+  <view class="top-nav-bar">
+    <!-- 搜索框 -->
+    <view class="search-bar">
+      <text class="iconfont icon-sousuo search-icon"></text>
+      <input class="search-input" placeholder="搜索品种 / 疾病 / 关键词" bindinput="onSearchInput" value="{{searchInput}}" />
+    </view>
+
+    <!-- Tab 栏切换 -->
+    <scroll-view scroll-x class="tab-bar">
+      <view 
+        wx:for="{{tabs}}" 
+        wx:key="id" 
+        class="tab-item {{item.id === activeTab ? 'active' : ''}}" 
+        bindtap="onTabTap" 
+        data-id="{{item.id}}"
+      >
+        {{item.name}}
+      </view>
+      <view class="tab-underline" style="left: {{underlineLeft}}px; width: {{underlineWidth}}px;"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 页面主体内容 -->
+  <view class="content-body">
+    <!-- 基础信息 Tab -->
+    <block wx:if="{{activeTab === 'basicInfo'}}">
+      <view class="section-title">分类卡片</view>
+      <scroll-view scroll-x class="category-scroll-view">
+        <view 
+          wx:for="{{basicInfoCategories}}" 
+          wx:key="id" 
+          class="category-card {{item.id === activeBasicInfoCategory ? 'active' : ''}}" 
+          bindtap="onBasicInfoCategoryTap" 
+          data-id="{{item.id}}"
+        >
+          <image class="category-image" src="{{item.image}}"></image>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+
+      <view class="section-title">品种百科</view>
+      <view wx:if="{{filteredPets.length > 0}}" class="pet-list">
+        <view wx:for="{{filteredPets}}" wx:key="id" class="pet-card" bindtap="onPetCardTap" data-id="{{item.id}}">
+          <image class="pet-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="pet-info">
+            <text class="pet-name">{{item.name}}</text>
+            <text class="pet-description">{{item.description}}</text>
+            <view class="detail-button-custom" bindtap="onPetCardTap">查看详情</view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-list">
+        <text class="iconfont icon-kongbai"></text>
+        <text class="empty-text">暂无相关宠物</text>
+      </view>
+    </block>
+
+    <!-- 养护指南 Tab -->
+    <block wx:if="{{activeTab === 'careGuide'}}">
+      <view class="section-title">饮食营养</view>
+      <view class="care-section">
+        <view wx:for="{{careGuide.diet}}" wx:key="index" class="care-item">
+          <text class="care-item-title">{{item.title}}</text>
+          <text class="care-item-content">{{item.content}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">日常护理</view>
+      <view class="care-section">
+        <view wx:for="{{careGuide.dailyCare}}" wx:key="index" class="care-item-image-text">
+          <image class="care-image" src="{{item.image}}"></image>
+          <text class="care-text">{{item.text}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">疾病预防</view>
+      <view class="care-section">
+        <view wx:for="{{careGuide.diseasePrevention}}" wx:key="index" class="care-item">
+          <text class="care-item-title">{{item.title}}</text>
+          <text class="care-item-content">{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 行为训练 Tab -->
+    <block wx:if="{{activeTab === 'behaviorTraining'}}">
+      <view class="section-title">行为解读</view>
+      <view class="behavior-section">
+        <view wx:for="{{behaviorTraining.interpretation}}" wx:key="index" class="behavior-item">
+          <text class="behavior-item-title">{{item.title}}</text>
+          <text class="behavior-item-content">{{item.content}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">训练技巧</view>
+      <view class="training-grid">
+        <view wx:for="{{behaviorTraining.techniques}}" wx:key="index" class="training-card">
+          <image class="training-image" src="{{item.image}}"></image>
+          <text class="training-title">{{item.title}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">情绪观察</view>
+      <view class="behavior-section">
+        <view wx:for="{{behaviorTraining.emotionObservation}}" wx:key="index" class="behavior-item">
+          <text class="behavior-item-title">{{item.title}}</text>
+          <text class="behavior-item-content">{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 趣味知识 Tab -->
+    <block wx:if="{{activeTab === 'funFacts'}}">
+      <view class="section-title">宠物冷知识</view>
+      <view class="fun-fact-list">
+        <view wx:for="{{funFacts.coldKnowledge}}" wx:key="index" class="fun-fact-item">
+          <text class="fun-fact-text">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">趣味榜单</view>
+      <view class="ranking-list">
+        <view wx:for="{{funFacts.rankings}}" wx:key="index" class="ranking-item">
+          <text class="ranking-title">{{item.title}}</text>
+          <text class="ranking-content">{{item.content}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">精选文章/视频推荐</view>
+      <view class="recommendation-list">
+        <view wx:for="{{funFacts.recommendations}}" wx:key="index" class="recommendation-item">
+          <image class="recommendation-image" src="{{item.image}}"></image>
+          <view class="recommendation-info">
+            <text class="recommendation-title">{{item.title}}</text>
+            <text class="recommendation-source">{{item.source}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 急救手册 Tab -->
+    <block wx:if="{{activeTab === 'firstAid'}}">
+      <view class="section-title">中毒处理</view>
+      <view class="first-aid-section">
+        <view wx:for="{{firstAid.poisoning}}" wx:key="index" class="first-aid-item">
+          <text class="first-aid-title">{{item.title}}</text>
+          <text class="first-aid-content">{{item.content}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">外伤包扎方法</view>
+      <view class="first-aid-section">
+        <view wx:for="{{firstAid.woundCare}}" wx:key="index" class="first-aid-item-image-text">
+          <image class="first-aid-image" src="{{item.image}}"></image>
+          <text class="first-aid-text">{{item.text}}</text>
+        </view>
+      </view>
+
+      <view class="section-title">窒息/呕吐/中暑急救步骤</view>
+      <view class="first-aid-section">
+        <view wx:for="{{firstAid.emergencySteps}}" wx:key="index" class="first-aid-item">
+          <text class="first-aid-title">{{item.title}}</text>
+          <text class="first-aid-content">{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

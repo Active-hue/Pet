@@ -1,0 +1,36 @@
+@import "/assets/font.wxss";
+/**app.wxss**/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
+
+/* 全局按钮样式 - 影响原生组件 */
+page {
+  --weui-BG-0: #84dad0;
+  --weui-BRAND: #84dad0;
+  --weui-LINK: #84dad0;
+  --weui-BTN-PRIMARY-BG: #84dad0;
+}
+
+/* 自定义ActionSheet确定按钮颜色 */
+button[class*="weui-actionsheet__action"] {
+  background-color: #84dad0 !important;
+  color: white !important;
+}
+
+button[class*="weui-btn_primary"] {
+  background-color: #84dad0 !important;
+  border-color: #84dad0 !important;
+}
+
+/* 自定义picker确定按钮颜色 */
+.picker-confirm-btn {
+  background-color: #84dad0 !important;
+  color: white !important;
+} 

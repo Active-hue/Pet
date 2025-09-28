@@ -1,0 +1,75 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/Diary/Diary",
+    "pages/Pets/Pets",
+    "pages/Profile/Profile",
+    "pages/Pets/users/users",
+    "pages/index/add/add",
+    "pages/Profile/pet/pet",
+    "pages/index/Encyclopedia/Encyclopedia",
+    "pages/index/food/food",
+    "pages/index/health/health",
+    "pages/index/Interaction/Interaction",
+    "pages/Diary/water/water",
+    "pages/Diary/sport/sport",
+    "pages/Profile/record/record",
+    "pages/Profile/record/Chronicle/Chronicle",
+    "pages/Profile/record/Allrecords/Allrecords",
+    "pages/Profile/record/casually/casually",
+    "pages/Profile/Remind/Remind",
+    "pages/Pets/addPost/addPost",
+    "pages/Profile/Family/Family",
+    "pages/Profile/Message/Message",
+    "pages/Profile/Knowledge/Knowledge",
+    "pages/Profile/Setting/Setting",
+    "pages/Profile/Family/MemberDetail/MemberDetail",
+    "pages/Profile/person/person",
+    "pages/Profile/person/edit/edit",
+    "pages/index/emotion/emotion",
+    "pages/Profile/Remind/creat/creat",
+    "pages/Profile/Remind/creat/customize/customize"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "爱宠记录",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666",
+    "selectedColor": "#7e73ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/images/index.png",
+        "selectedIconPath": "/images/indexx.png"
+      },
+      {
+        "pagePath": "pages/Pets/Pets",
+        "text": "社区",
+        "iconPath": "/images/familly.png",
+        "selectedIconPath": "/images/familyy.png"
+      },
+      {
+        "pagePath": "pages/Diary/Diary",
+        "text": "记录",
+        "iconPath": "/images/Diary.png",
+        "selectedIconPath": "/images/Diaryy.png"
+      },
+      {
+        "pagePath": "pages/Profile/Profile",
+        "text": "我的",
+        "iconPath": "/images/my.png",
+        "selectedIconPath": "/images/myy.jpg"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

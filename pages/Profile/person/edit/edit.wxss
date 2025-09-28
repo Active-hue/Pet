@@ -1,0 +1,560 @@
+/* pages/Profile/person/edit/edit.wxss */
+@import "/assets/font.wxss";
+
+  .container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #e4fae4 0%, #FFFFFF 50%);
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    overflow-x: hidden;
+    align-items: stretch !important;
+    padding: 0 !important;
+    justify-content: flex-start !important;
+  }
+  
+  .main-content {
+    padding: 0rpx 40rpx;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  
+  /* 头像编辑区域 */
+  .avatar-section {
+    padding: 40rpx 0 40rpx 0;
+    text-align: center;
+  }
+  
+  .avatar-container {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .avatar-btn {
+    position: relative;
+    display: inline-block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .avatar-btn::after {
+    border: none;
+  }
+  
+  .avatar {
+    width: 200rpx;
+    height: 200rpx;
+    border-radius: 100rpx;
+    border: 6rpx solid #87CEEB;
+  }
+  
+  .edit-icon {
+    position: absolute;
+    bottom: 10rpx;
+    right: 60rpx;
+    width: 60rpx;
+    height: 60rpx;
+    background: #84dad0;
+    border-radius: 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+    z-index: 10;
+  }
+  
+  .edit-icon .iconfont {
+    font-size: 32rpx;
+    color: #333;
+  }
+  
+  .edit-icon .iconfont2 {
+    font-size: 32rpx;
+    color: #333;
+  }
+  
+  /* 表单区域 */
+  .form-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20rpx;
+    margin-bottom: 30rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .form-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+  }
+  
+  .form-item:last-child {
+    border-bottom: none;
+  }
+  
+  .form-label {
+    font-size: 36rpx;
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .form-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  
+  .form-value {
+    font-size: 32rpx;
+    color: #333;
+    margin-right: 20rpx;
+  }
+  
+  .form-value.placeholder {
+    color: #333;
+  }
+  
+  .arrow-right {
+    font-size: 32rpx;
+    color: #999;
+  }
+  
+  /* 信息展示区域 */
+  .info-section {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20rpx;
+    margin-bottom: 40rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+  }
+  
+  .info-item:last-child {
+    border-bottom: none;
+  }
+  
+  .info-label {
+    font-size: 36rpx;
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .info-value {
+    font-size: 32rpx;
+    color: #666;
+  }
+  
+  .info-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  
+  /* 保存按钮区域 */
+  .save-section {
+    padding: 20rpx 0 60rpx 0;
+  }
+  
+  .save-btn {
+    width: 100%;
+    height: 100rpx;
+    background: #84dad0;
+    border-radius: 50rpx;
+    border: none;
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* box-shadow: 0 4rpx 20rpx rgba(255, 215, 0, 0.3); */
+  }
+  
+  .save-btn:active {
+    background: #84dad0;
+    transform: scale(0.98);
+  }
+  
+  /* 性别选择弹窗样式 */
+  .gender-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .gender-modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .gender-modal-content {
+    width: 100%;
+    background: white;
+    border-radius: 20rpx 20rpx 0 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .gender-modal.show .gender-modal-content {
+    transform: translateY(0);
+  }
+  
+  .gender-modal-header {
+    padding: 30rpx 40rpx 20rpx 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+  }
+  
+  .gender-modal-cancel {
+    font-size: 32rpx;
+    color: #999;
+  }
+  
+  /* 滚动选择器容器 */
+  .picker-container {
+    position: relative;
+    height: 480rpx;
+    margin: 40rpx 0;
+    padding: 30rpx 0;
+  }
+  
+  .picker-view {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* 隐藏picker-view默认的分割线 */
+  .picker-view picker-view-column {
+    border: none !important;
+  }
+  
+  .picker-view picker-view-column::after,
+  .picker-view picker-view-column::before {
+    display: none !important;
+  }
+  
+  .picker-item {
+    height: 120rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    color: #333;
+    border: none !important;
+    position: relative;
+    background: transparent !important;
+  }
+  
+  .picker-item::after,
+  .picker-item::before {
+    display: none !important;
+    border: none !important;
+  }
+  
+  /* 移除外侧指示器线 */
+  .picker-indicator {
+    display: none;
+  }
+  
+  .gender-modal-footer {
+    padding: 40rpx 20rpx;
+    padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  }
+  
+  .gender-confirm-btn {
+    width: 100% !important;
+    height: 100rpx;
+    background: #84dad0 !important;
+    border-radius: 50rpx;
+    border: none !important;
+    font-size: 36rpx;
+    font-weight: bold;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+  
+  .gender-confirm-btn::after {
+    border: none !important;
+  }
+  
+  .gender-confirm-btn:active {
+    background: #7bc4ba;
+    transform: scale(0.98);
+  }
+  
+  /* 生日选择弹窗样式 */
+  .birthday-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .birthday-modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .birthday-modal-content {
+    width: 100%;
+    background: white;
+    border-radius: 20rpx 20rpx 0 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .birthday-modal.show .birthday-modal-content {
+    transform: translateY(0);
+  }
+  
+  .birthday-modal-header {
+    padding: 30rpx 40rpx 20rpx 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .birthday-modal-cancel {
+    font-size: 32rpx;
+    color: #999;
+  }
+  
+  .birthday-modal-title {
+    font-size: 36rpx;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  /* 生日滚动选择器容器 */
+  .birthday-picker-container {
+    position: relative;
+    height: 480rpx;
+    margin: 40rpx 0;
+    padding: 30rpx 0;
+  }
+  
+  .birthday-picker-view {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* 隐藏picker-view默认的分割线 */
+  .birthday-picker-view picker-view-column {
+    border: none !important;
+  }
+  
+  .birthday-picker-view picker-view-column::after,
+  .birthday-picker-view picker-view-column::before {
+    display: none !important;
+  }
+  
+  .birthday-picker-item {
+    height: 120rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    color: #333;
+    border: none !important;
+    position: relative;
+    background: transparent !important;
+  }
+  
+  .birthday-picker-item::after,
+  .birthday-picker-item::before {
+    display: none !important;
+    border: none !important;
+  }
+  
+  .birthday-modal-footer {
+    padding: 40rpx 20rpx;
+    padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  }
+  
+  .birthday-confirm-btn {
+    width: 100% !important;
+    height: 100rpx;
+    background: #84dad0 !important;
+    border-radius: 50rpx;
+    border: none !important;
+    font-size: 36rpx;
+    font-weight: bold;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+  
+  .birthday-confirm-btn::after {
+    border: none !important;
+  }
+  
+  .birthday-confirm-btn:active {
+    background: #7bc4ba;
+    transform: scale(0.98);
+  }
+  
+  /* 地区选择弹窗样式 */
+  .location-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .location-modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .location-modal-content {
+    width: 100%;
+    background: white;
+    border-radius: 20rpx 20rpx 0 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .location-modal.show .location-modal-content {
+    transform: translateY(0);
+  }
+  
+  .location-modal-header {
+    padding: 30rpx 40rpx 20rpx 40rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .location-modal-cancel {
+    font-size: 32rpx;
+    color: #999;
+  }
+  
+  .location-modal-title {
+    font-size: 36rpx;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  /* 地区滚动选择器容器 */
+  .location-picker-container {
+    position: relative;
+    height: 480rpx;
+    margin: 40rpx 0;
+    padding: 30rpx 0;
+  }
+  
+  .location-picker-view {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* 隐藏picker-view默认的分割线 */
+  .location-picker-view picker-view-column {
+    border: none !important;
+  }
+  
+  .location-picker-view picker-view-column::after,
+  .location-picker-view picker-view-column::before {
+    display: none !important;
+  }
+  
+  .location-picker-item {
+    height: 120rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36rpx;
+    color: #333;
+    border: none !important;
+    position: relative;
+    background: transparent !important;
+  }
+  
+  .location-picker-item::after,
+  .location-picker-item::before {
+    display: none !important;
+    border: none !important;
+  }
+  
+  .location-modal-footer {
+    padding: 40rpx 20rpx;
+    padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  }
+  
+  .location-confirm-btn {
+    width: 100% !important;
+    height: 100rpx;
+    background: #84dad0 !important;
+    border-radius: 50rpx;
+    border: none !important;
+    font-size: 36rpx;
+    font-weight: bold;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+  
+  .location-confirm-btn::after {
+    border: none !important;
+  }
+  
+  .location-confirm-btn:active {
+    background: #7bc4ba;
+    transform: scale(0.98);
+  }

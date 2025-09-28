@@ -1,0 +1,663 @@
+/* pages/Diary/water/water.wxss */
+.container {
+    min-height: 100vh;
+    height: auto;
+    background: #fff;
+    padding: 20rpx 0 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: visible;
+    position: relative;
+  }
+  
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+  }
+  
+/* 顶部导航（占位隐藏） */
+.header {
+  display: none;
+}
+
+.title-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.title-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 10rpx;
+}
+
+/* 底部标题行 */
+.section-header {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+}
+
+.section-more {
+  display: flex;
+  align-items: center;
+  color: #999;
+}
+
+.more-text {
+  font-size: 28rpx;
+}
+
+.more-icon {
+  font-size: 28rpx;
+  margin-left: 6rpx;
+}
+
+/* 无饮水记录显示区域 */
+.records-section {
+  width: 92%;
+  margin: 0 auto;
+  position: relative;
+  margin-top: 50rpx;
+  z-index: 100;
+  padding-bottom: 20rpx;
+}
+
+.empty-record-container {
+  width: 100%;
+  margin: 20rpx 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 有饮水记录样式 */
+.water-records-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 20rpx;
+  margin-bottom: 100rpx;
+  padding-bottom: 50rpx;
+}
+
+.record-item-wrapper {
+  width: 100%;
+  margin-bottom: 20rpx;
+}
+
+.record-swipe-container {
+  width: 100%;
+  height: 160rpx;
+  position: relative;
+  overflow: hidden;
+  background: #ff6b81;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.water-record-item {
+  width: 100%;
+  height: 160rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1px solid #333;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 50%;
+  right: 30rpx;
+  transform: translateY(-50%);
+  width: 80rpx;
+  height: 60rpx;
+  background-color: transparent;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  z-index: 1;
+  font-weight: bold;
+}
+
+.record-time {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.record-time::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 28rpx;
+  background: #4ECDC4;
+  border-radius: 4rpx;
+}
+
+.record-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.record-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.record-amount {
+  font-size: 40rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.record-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 4rpx;
+}
+
+.record-formula {
+  font-size: 24rpx;
+  color: #999;
+  text-align: right;
+  margin-top: 8rpx;
+  line-height: 1.2;
+}
+
+.highlight {
+  color: #4ECDC4;
+}
+
+.empty-record-image {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-record-text {
+  font-size: 32rpx;
+  color: #666;
+  text-align: center;
+}
+  
+  
+  /* 主要内容区域 */
+  .main-container {
+    width: 85%;
+    margin: 0 auto 5rpx;
+    background: #fff;
+    border-radius: 24rpx;
+    padding: 40rpx 30rpx 20rpx;
+    border: 2rpx solid #000;
+    position: relative;
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+  
+  .progress-info {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 30rpx;
+    position: relative;
+  }
+  
+  .amount-section {
+    display: flex;
+    align-items: baseline;
+    flex-shrink: 0;
+  }
+  
+  .remaining-amount {
+    font-size: 72rpx;
+    font-weight: bold;
+    color: #4ECDC4;
+    line-height: 1;
+  }
+  
+  .unit {
+    font-size: 28rpx;
+    color: #999;
+    margin-left: 4rpx;
+  }
+  
+  .progress-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 20rpx;
+  }
+  
+  .today {
+    font-size: 28rpx;
+    /* color: #333; */
+    margin-bottom: 4rpx;
+  }
+  
+  .still-need {
+    font-size: 28rpx;
+    /* color: #333; */
+  }
+  
+  /* 进度条 */
+  .progress-bar {
+    position: absolute;
+    bottom: -20rpx;
+    left: 0;
+    right: 120rpx;
+    height: 8rpx;
+    background: #f0f0f0;
+    border-radius: 4rpx;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: #4ECDC4;
+    border-radius: 4rpx;
+    transition: width 0.8s ease-in-out;
+  }
+  
+  /* 圆形进度条 */
+  .circular-progress {
+    width: 100rpx;
+    height: 100rpx;
+    position: relative;
+    flex-shrink: 0;
+  }
+  
+  .progress-canvas {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* 杯子背景区域 */
+  
+.cup-background {
+  background: radial-gradient(circle, #4ECDC4 2rpx, transparent 2rpx);
+  background-size: 20rpx 20rpx;
+  background-position: 0 0, 10rpx 10rpx;
+  border-radius: 20rpx;
+  padding: 70rpx 40rpx 30rpx;
+  position: relative;
+  min-height: 600rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+  
+  /* 杯子样式 */
+  .cup {
+    width: 300rpx;
+    height: 360rpx;
+    background: #fff;
+    border-radius: 0 0 80rpx 80rpx;
+    position: relative;
+    border: 6rpx solid #333;
+    border-top: none;
+    overflow: visible;
+    box-shadow: inset 0 -10rpx 20rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  /* 水位样式 */
+  .water {
+    position: absolute;
+    bottom: 6rpx;
+    left: 6rpx;
+    width: calc(100% - 12rpx);
+    background: linear-gradient(180deg, #87CEEB 0%, #4ECDC4 100%);
+    border-radius: 0 0 74rpx 74rpx;
+    overflow: hidden;
+    max-height: calc(100% - 6rpx);
+  }
+  
+  .water-surface {
+    position: absolute;
+    top: -6rpx;
+    left: 0;
+    right: 0;
+    height: 12rpx;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: wave 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes wave {
+    0% { transform: scaleX(0.8) translateY(0); }
+    100% { transform: scaleX(1.2) translateY(-2rpx); }
+  }
+  
+/* 小猫装饰 */
+.cat-decoration {
+  position: absolute;
+  top: -60rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+}
+  
+  .cat-head {
+    width: 80rpx;
+    height: 60rpx;
+    background: #FF8C69;
+    border-radius: 40rpx 40rpx 30rpx 30rpx;
+    position: relative;
+    border: 3rpx solid #333;
+  }
+  
+  .cat-ears {
+    position: absolute;
+    top: -20rpx;
+    width: 100%;
+  }
+  
+  .ear {
+    width: 24rpx;
+    height: 24rpx;
+    background: #FF8C69;
+    border: 3rpx solid #333;
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+  }
+  
+  .ear.left {
+    left: 8rpx;
+    transform: rotate(-20deg);
+  }
+  
+  .ear.right {
+    right: 8rpx;
+    transform: rotate(20deg);
+  }
+  
+  .cat-face {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .eye {
+    width: 8rpx;
+    height: 8rpx;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: -8rpx;
+  }
+  
+  .eye.left {
+    left: -12rpx;
+  }
+  
+  .eye.right {
+    right: -12rpx;
+  }
+  
+  .nose {
+    width: 6rpx;
+    height: 4rpx;
+    background: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: -3rpx;
+  }
+  
+  .mouth {
+    width: 16rpx;
+    height: 8rpx;
+    border: 2rpx solid #333;
+    border-top: none;
+    border-radius: 0 0 50% 50%;
+    position: absolute;
+    top: 6rpx;
+    left: -8rpx;
+  }
+  
+  .cat-paws {
+    position: absolute;
+    top: 50rpx;
+    width: 120rpx;
+    left: -20rpx;
+  }
+  
+  .paw {
+    width: 20rpx;
+    height: 30rpx;
+    background: #FF8C69;
+    border: 3rpx solid #333;
+    border-radius: 10rpx;
+    position: absolute;
+  }
+  
+  .paw.left {
+    left: 20rpx;
+    transform: rotate(-10deg);
+  }
+  
+  .paw.right {
+    right: 20rpx;
+    transform: rotate(10deg);
+  }
+  
+  /* 杯子把手 */
+  .cup-handle {
+    position: absolute;
+    right: -66rpx;
+    top: 80rpx;
+    width: 60rpx;
+    height: 120rpx;
+    border: 6rpx solid #333;
+    border-left: none;
+    border-radius: 0 60rpx 60rpx 0;
+    background: transparent;
+  }
+  
+  /* 记录区域 */
+  .record-section {
+    margin-top: 20rpx;
+    text-align: center;
+  }
+  
+  .record-label {
+    font-size: 28rpx;
+    color: #666;
+    display: block;
+    margin-bottom: 10rpx;
+  }
+  
+  .add-water-btn {
+    background: #fff;
+    border: 2rpx dashed #4ECDC4;
+    border-radius: 16rpx;
+    padding: 20rpx 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12rpx;
+  }
+  
+  .add-icon {
+    font-size: 32rpx;
+    color: #4ECDC4;
+    font-weight: bold;
+  }
+  
+  .add-text {
+    font-size: 28rpx;
+    color: #4ECDC4;
+  }
+  
+  
+  /* 弹窗样式 */
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .modal.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .modal-content {
+    width: 600rpx;
+    background: #fff;
+    border-radius: 24rpx;
+    overflow: hidden;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+  }
+  
+  .modal.show .modal-content {
+    transform: scale(1);
+  }
+  
+  .modal-header {
+    padding: 40rpx 30rpx 20rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1rpx solid #eee;
+  }
+  
+  .modal-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .close-btn {
+    width: 60rpx;
+    height: 60rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40rpx;
+    color: #999;
+  }
+  
+  .modal-body {
+    padding: 40rpx 30rpx;
+  }
+  
+  .amount-input {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    margin-bottom: 40rpx;
+  }
+  
+  .amount-input input {
+    flex: 1;
+    height: 80rpx;
+    border: 2rpx solid #eee;
+    border-radius: 12rpx;
+    padding: 0 20rpx;
+    font-size: 32rpx;
+  }
+  
+  .input-unit {
+    font-size: 28rpx;
+    color: #666;
+  }
+  
+  .quick-amounts {
+    display: flex;
+    gap: 20rpx;
+    flex-wrap: wrap;
+  }
+  
+  .quick-btn {
+    flex: 1;
+    min-width: 120rpx;
+    height: 60rpx;
+    background: #f8f9fa;
+    border-radius: 12rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28rpx;
+    color: #666;
+    border: 2rpx solid transparent;
+  }
+  
+  .quick-btn:active {
+    background: #4ECDC4;
+    color: #fff;
+    border-color: #4ECDC4;
+  }
+  
+  .modal-footer {
+    padding: 20rpx 30rpx 40rpx;
+    display: flex;
+    gap: 20rpx;
+  }
+  
+  .btn {
+    flex: 1;
+    height: 80rpx;
+    border-radius: 12rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32rpx;
+  }
+  
+  .btn.cancel {
+    background: #f8f9fa;
+    color: #666;
+  }
+  
+  .btn.confirm {
+    background: #4ECDC4;
+    color: #fff;
+  }

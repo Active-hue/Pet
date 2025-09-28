@@ -1,0 +1,285 @@
+/* pages/Profile/Family/MemberDetail/MemberDetail.wxss */
+
+.member-detail-container {
+    min-height: 100vh;
+    background: #f5f5f5;
+    padding: 0;
+  }
+  
+  /* 顶部绿色渐变区域 */
+  .yellow-top-section {
+    background: linear-gradient(180deg, #4ECDC4 0%, #7EDDD6 50%, #A8E6E1 100%);
+    border-bottom-right-radius: 80rpx;
+    padding-bottom: 0;
+  }
+  
+  /* 顶部宠物信息卡片 */
+  .pet-header {
+    padding: 60rpx 40rpx 40rpx;
+    display: flex;
+    align-items: center;
+  }
+  
+  .pet-avatar-container {
+    margin-right: 30rpx;
+  }
+  
+  .pet-avatar {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4rpx solid #ffffff;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .pet-info {
+    flex: 1;
+  }
+  
+  .pet-name {
+    font-size: 48rpx;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 12rpx;
+  }
+  
+  .pet-breed {
+    font-size: 28rpx;
+    color: #666666;
+  }
+  
+  /* 标签页切换 */
+  .tab-container {
+    background: #f5f5f5;
+    padding: 0 40rpx;
+    padding-top: 40rpx;
+  }
+  
+  .tab-buttons {
+    display: flex;
+    position: relative;
+  }
+  
+  .tab-button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20rpx 0;
+    position: relative;
+  }
+  
+  .tab-text {
+    font-size: 32rpx;
+    color: #999999;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .tab-button.active .tab-text {
+    color: #333333;
+    font-weight: 600;
+  }
+  
+  .tab-underline {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60rpx;
+    height: 6rpx;
+    background: #4ecdc4;
+    border-radius: 3rpx;
+  }
+  
+  /* 提示信息 */
+  .tip-text {
+    padding: 30rpx 40rpx;
+    font-size: 28rpx;
+    color: #999999;
+    text-align: center;
+    background: #f5f5f5;
+  }
+  
+  /* 内容区域 */
+  .content-area {
+    background: #f5f5f5;
+    padding: 0 40rpx;
+    min-height: calc(100vh - 600rpx);
+  }
+  
+  .tab-content {
+    padding-bottom: 40rpx;
+  }
+  
+  /* 用户统计卡片 - 整体模块 */
+  .owner-stats-card {
+    background: #ffffff;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    margin-bottom: 30rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  }
+  
+  .owner-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+  }
+  
+  .owner-avatar-container {
+    margin-right: 24rpx;
+  }
+  
+  .owner-avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background: #f0f0f0;
+  }
+  
+  .owner-details {
+    flex: 1;
+  }
+  
+  .owner-name {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 8rpx;
+  }
+  
+  .owner-role {
+    font-size: 26rpx;
+    color: #999999;
+  }
+  
+  .arrow-icon {
+    font-size: 32rpx;
+    color: #cccccc;
+  }
+  
+  /* 分隔线 */
+  .divider-line {
+    height: 1rpx;
+    background: #f0f0f0;
+    margin: 20rpx 0;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* 统计信息 - 无额外背景 */
+  .stats-section {
+    /* 统计信息现在是整体卡片的一部分，不需要额外的背景和圆角 */
+  }
+  
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15rpx 0;
+  }
+  
+  .stats-row:first-child {
+    padding-top: 0;
+  }
+  
+  .stats-row:last-child {
+    padding-bottom: 0;
+  }
+  
+  .stats-label {
+    font-size: 28rpx;
+    color: #666666;
+  }
+  
+  .stats-value {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #333333;
+  }
+  
+  /* 空状态 */
+  .empty-state {
+    padding: 100rpx 0;
+    text-align: center;
+  }
+  
+  .empty-text {
+    font-size: 28rpx;
+    color: #999999;
+  }
+  
+  /* 亲友团空状态 */
+  .friends-empty-state {
+    padding: 40rpx 0;
+    text-align: center;
+  }
+  
+  .friends-tip-text {
+    font-size: 28rpx;
+    color: #999999;
+    line-height: 40rpx;
+    margin-bottom: 60rpx;
+    padding: 0 40rpx;
+  }
+  
+  .friends-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40rpx;
+  }
+  
+  .friends-image {
+    width: 400rpx;
+    height: 300rpx;
+  }
+  
+  .friends-empty-text {
+    font-size: 32rpx;
+    color: #666666;
+    font-weight: 500;
+  }
+  
+  /* 底部邀请按钮 */
+  .bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30rpx 40rpx;
+    padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+    background: #f5f5f5;
+  }
+  
+  .invite-button {
+    background: #4ECDC4;
+    border-radius: 50rpx;
+    padding: 28rpx 0;
+    text-align: center;
+    box-shadow: 0 8rpx 24rpx rgba(78, 205, 196, 0.3);
+  }
+  
+  .invite-button:active {
+    background: #3bb5ae;
+    transform: scale(0.98);
+  }
+  
+  .button-text {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  
+  /* 字体图标 */
+  .iconfont {
+    font-family: 'iconfont';
+  }
+  
+  .icon-arrow-right::before {
+    content: '\e614';
+  }
